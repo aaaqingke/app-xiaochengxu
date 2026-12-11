@@ -41,7 +41,6 @@
       <text class="filter__caret">▾</text>
     </view>
   </view>
-  </view>
 
   <!-- 课程列表 -->
   <view class="list pad">
