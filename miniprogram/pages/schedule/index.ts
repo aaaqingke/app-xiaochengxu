@@ -57,6 +57,11 @@ Page({
     booking: false,
     remindTpl: '',
     groups: [] as any[],
+    spaceRooms: ['四明别墅教室', '愚园坊教室'],
+    spaceRoom: '四明别墅教室',
+    slots: [] as any[],
+    selHours: [] as number[],
+    selText: '' as any,
     expandedId: '',
   },
 
@@ -210,6 +215,7 @@ Page({
       filterActive: true,
     });
     this.loadCourses();
+    if (index === 2) this.loadSlots();
   },
 
   onRoomTap(e: any) {

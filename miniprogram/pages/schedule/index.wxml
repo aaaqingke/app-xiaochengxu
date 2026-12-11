@@ -49,6 +49,30 @@
     <view class="filter" bindtap="openFilter">{{onlyAvailable ? '只看有位' : '全部课程'}} ▾</view>
   </view>
 
+  <!-- 场地：时段预约 -->
+  <view class="pad" wx:if="{{activeType === 2}}">
+    <view class="room-tabs">
+      <view class="room-tab {{spaceRoom === item ? 'is-on' : ''}}" wx:for="{{spaceRooms}}" wx:key="*this" data-room="{{item}}" bindtap="onSpaceRoom">{{item}}</view>
+    </view>
+
+    <view class="slot-grid">
+      <view
+        class="slot {{item.status}} {{selText.indexOf(item.timeText) >= 0 ? 'is-sel' : ''}}"
+        wx:for="{{slots}}"
+        wx:key="hour"
+        data-hour="{{item.hour}}"
+        data-status="{{item.status}}"
+        bindtap="onSlotTap"
+      >{{item.timeText}}</view>
+    </view>
+    <view class="slot-tip">每格 1 小时 · 消耗 1 课时 · 可连选</view>
+  </view>
+
+  <view class="space-bar" wx:if="{{activeType === 2 && selHours.length > 0}}">
+    <view class="space-bar__info">已选 {{selHours.length}} 小时 · 扣 {{selHours.length}} 课时</view>
+    <view class="space-bar__btn" bindtap="onSpaceBook">预约</view>
+  </view>
+
   <!-- 私教教练筛选 -->
   <scroll-view class="tchips" wx:if="{{activeType === 1}}" scroll-x enhanced show-scrollbar="{{false}}" enable-flex>
     <view class="tchips__inner">
@@ -83,7 +107,7 @@
   </view>
 
   <!-- 课程列表 -->
-  <view class="list pad" wx:if="{{activeType !== 1}}">
+  <view class="list pad" wx:if="{{activeType === 0}}">
     <view class="list__head">{{dateLabel}} · 共 {{courses.length}} 节</view>
 
     <view class="empty" wx:if="{{!loading && courses.length === 0}}">
