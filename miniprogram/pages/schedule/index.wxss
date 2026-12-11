@@ -518,3 +518,14 @@
   color: var(--c-primary);
   font-weight: 500;
 }
+
+.tchips { width: 100%; height: 76rpx; margin-top: 12rpx; white-space: nowrap; }
+.tchips__inner { display: inline-flex; padding: 0 40rpx; }
+.tchip {
+  height: 56rpx; padding: 0 26rpx; margin-right: 14rpx;
+  border-radius: 28rpx; background: #fff; border: 1rpx solid var(--c-line);
+  color: var(--c-text3); font-size: 22rpx;
+  display: flex; align-items: center; flex: none;
+}
+.tchip.is-on { background: var(--c-primary-bg); border-color: transparent; color: var(--c-primary); font-weight: 500; }
+.filter__summary { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

@@ -35,6 +35,13 @@
   </scroll-view>
 
   <!-- 筛选 -->
+  <scroll-view class="tchips" wx:if="{{activeType === 1}}" scroll-x enhanced show-scrollbar="{{false}}" enable-flex>
+    <view class="tchips__inner">
+      <view class="tchip {{teacherId === '' ? 'is-on' : ''}}" data-id="" bindtap="onTeacherChip">全部教练</view>
+      <view class="tchip {{teacherId === item.id ? 'is-on' : ''}}" wx:for="{{teachers}}" wx:key="id" data-id="{{item.id}}" bindtap="onTeacherChip">{{item.name}}</view>
+    </view>
+  </scroll-view>
+
   <view class="filters pad">
     <view class="filter filter--all {{filterActive ? 'is-on' : ''}}" bindtap="openFilter">
       <text class="filter__summary">{{filterSummary}}</text>

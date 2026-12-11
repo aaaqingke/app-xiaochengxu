@@ -240,6 +240,17 @@ Page({
     this.setData({ 'draft.typeId': e.currentTarget.dataset.key });
   },
 
+  onTeacherChip(e: any) {
+    const id = e.currentTarget.dataset.id || '';
+    const t2 = this.data.teachers.find((x: any) => x.id === id);
+    this.setData({
+      teacherId: id,
+      filterTeacherLabel: id ? (t2 ? t2.name : '教练') : '全部教练',
+      filterActive: !!(id || this.data.room),
+    });
+    this.loadCourses();
+  },
+
   onDraftRoom(e: any) {
     this.setData({ 'draft.room': e.currentTarget.dataset.room || '' });
   },
