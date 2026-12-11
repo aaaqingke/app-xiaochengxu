@@ -36,10 +36,7 @@
 
   <!-- 筛选 -->
 
-  <view class="roomrow" wx:if="{{activeType === 2}}">
-    <view class="tchip {{room === '' ? 'is-on' : ''}}" data-room="" bindtap="onRoomChip">全部场地</view>
-    <view class="tchip {{room === '四明别墅教室' ? 'is-on' : ''}}" data-room="四明别墅教室" bindtap="onRoomChip">四明别墅</view>
-    <view class="tchip {{room === '愚园坊教室' ? 'is-on' : ''}}" data-room="愚园坊教室" bindtap="onRoomChip">愚园坊</view>
+
   </view>
 
   <!-- 团课筛选 -->
