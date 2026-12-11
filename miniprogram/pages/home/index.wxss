@@ -482,3 +482,23 @@
   opacity: 0.07;
   transform: rotate(-12deg);
 }
+
+/* ===== 统一栅格：左右 40rpx，区块间距 24rpx ===== */
+.pad { padding-left: 40rpx; padding-right: 40rpx; box-sizing: border-box; }
+.section { margin: 24rpx 0 0; }
+.section:first-of-type { margin-top: 24rpx; }
+.info, .prods, .teachers { width: 100%; box-sizing: border-box; }
+.prods__inner, .teachers__inner { padding: 0 40rpx; }
+.card, .info { border-radius: 24rpx; margin: 0; }
+.info { margin-top: 0; }
+.prod { width: 470rpx; }
+
+/* 区块间距再收：24 → 12rpx */
+.section { margin: 12rpx 0 0; }
+.section__head { padding-bottom: 2rpx; }
+.section__title { font-size: 26rpx; }
+.prods { height: 194rpx; }
+.prods__inner { padding: 0 40rpx 2rpx; }
+.prod { padding: 10rpx; }
+.prod__cover { width: 156rpx; height: 156rpx; }
+.teachers { margin-top: 2rpx; }
