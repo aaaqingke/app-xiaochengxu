@@ -120,7 +120,7 @@
   border-radius: 50%;
   background: var(--m-primary);
   color: #fff;
-  font-size: 44rpx;
+  font-size: 48rpx;
   display: flex;
   align-items: center;
   justify-content: center;

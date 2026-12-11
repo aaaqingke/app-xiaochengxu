@@ -54,7 +54,7 @@
   border-radius: 130rpx 130rpx 0 0;
 }
 .card__brand {
-  font-size: 19rpx;
+  font-size: 20rpx;
   letter-spacing: 7rpx;
   opacity: 0.75;
 }
@@ -72,7 +72,7 @@
   align-items: baseline;
 }
 .card__num {
-  font-size: 88rpx;
+  font-size: 48rpx;
   font-weight: 600;
   line-height: 1;
   letter-spacing: 2rpx;
@@ -104,8 +104,8 @@
   padding: 32rpx 0;
 }
 .stat__cell { flex: 1; text-align: center; }
-.stat__num { font-size: 44rpx; font-weight: 600; color: var(--c-primary); }
-.stat__label { margin-top: 6rpx; font-size: 21rpx; color: var(--c-text3); }
+.stat__num { font-size: 48rpx; font-weight: 600; color: var(--c-primary); }
+.stat__label { margin-top: 6rpx; font-size: 20rpx; color: var(--c-text3); }
 .stat__split { width: 1rpx; height: 56rpx; background: var(--c-line); }
 
 .list {
@@ -117,7 +117,7 @@
   justify-content: space-between;
   align-items: center;
   height: 100rpx;
-  font-size: 27rpx;
+  font-size: 26rpx;
   border-bottom: 1rpx solid var(--c-line);
 }
 .list__row:last-child { border-bottom: none; }
@@ -126,6 +126,6 @@
 .note {
   margin-top: 32rpx;
   text-align: center;
-  font-size: 21rpx;
+  font-size: 20rpx;
   color: var(--c-text3);
 }

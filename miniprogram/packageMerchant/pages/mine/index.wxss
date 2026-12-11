@@ -6,7 +6,7 @@
   padding: 48rpx 32rpx 64rpx;
 }
 .head__name {
-  font-size: 40rpx;
+  font-size: 36rpx;
   font-weight: 600;
 }
 .head__sub {
@@ -79,7 +79,7 @@
 .staff__name { font-size: 26rpx; }
 .staff__account { margin-top: 2rpx; font-size: 20rpx; color: var(--m-text3); }
 .staff__role {
-  font-size: 19rpx;
+  font-size: 20rpx;
   padding: 3rpx 12rpx;
   border-radius: 6rpx;
   background: var(--m-line);

@@ -11,7 +11,7 @@
   align-items: center;
 }
 .card__title {
-  font-size: 34rpx;
+  font-size: 32rpx;
   font-weight: 600;
 }
 .card__sub {

@@ -183,7 +183,7 @@ page {
   border-radius: 30rpx;
   background: #F4F1EB;
   color: var(--m-text3);
-  font-size: 23rpx;
+  font-size: 22rpx;
   text-align: center;
   transition: background .18s ease, color .18s ease, transform .14s ease-out;
 }

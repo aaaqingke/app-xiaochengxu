@@ -50,7 +50,7 @@
   padding-bottom: 8rpx;
 }
 .venue__name {
-  font-size: 40rpx;
+  font-size: 36rpx;
   font-weight: 600;
   letter-spacing: 1rpx;
 }
@@ -135,7 +135,7 @@
 }
 .teacher__initial {
   color: #fff;
-  font-size: 52rpx;
+  font-size: 48rpx;
   font-weight: 300;
   letter-spacing: 2rpx;
 }
@@ -377,7 +377,7 @@
 }
 .prod__price {
   color: #C0615A;
-  font-size: 40rpx;
+  font-size: 36rpx;
   font-weight: 700;
   letter-spacing: 0.5rpx;
 }
@@ -412,13 +412,13 @@
 .buy-sheet.is-show { transform: translateY(0); }
 .buy-sheet__handle { width: 72rpx; height: 8rpx; border-radius: 4rpx; background: #EDE9E3; margin: 0 auto 24rpx; }
 .buy-sheet__title { font-size: 32rpx; font-weight: 600; text-align: center; }
-.buy-sheet__price { margin-top: 12rpx; text-align: center; color: #C0615A; font-size: 40rpx; font-weight: 700; }
+.buy-sheet__price { margin-top: 12rpx; text-align: center; color: #C0615A; font-size: 36rpx; font-weight: 700; }
 .buy-sheet__validity { margin-left: 14rpx; font-size: 22rpx; color: #9E9891; font-weight: 400; }
 .buy-sheet__qr { display: block; width: 300rpx; height: 300rpx; margin: 28rpx auto 0; border-radius: 16rpx; background: #F7F4EE; }
 .buy-sheet__tip { margin-top: 20rpx; text-align: center; font-size: 22rpx; color: #9E9891; }
 .buy-sheet__wx { margin-top: 8rpx; text-align: center; font-size: 28rpx; font-weight: 600; letter-spacing: 1rpx; }
 .buy-sheet__btns { display: flex; margin-top: 32rpx; }
-.buy-sheet__btn { flex: 1; height: 88rpx; border-radius: 44rpx; display: flex; align-items: center; justify-content: center; font-size: 27rpx; background: #F7F4EE; color: #6B6661; }
+.buy-sheet__btn { flex: 1; height: 88rpx; border-radius: 44rpx; display: flex; align-items: center; justify-content: center; font-size: 26rpx; background: #F7F4EE; color: #6B6661; }
 .buy-sheet__btn--primary { margin-left: 20rpx; background: #7A8B7B; color: #fff; }
 
 /* ===== 首页纵向压缩：一屏看到教练团队 ===== */
@@ -436,12 +436,12 @@
 .prod__cover { width: 168rpx; height: 168rpx; }
 .prod__name { font-size: 26rpx; }
 .prod__validity { margin-top: 6rpx; font-size: 20rpx; }
-.prod__price { font-size: 34rpx; }
+.prod__price { font-size: 32rpx; }
 .prod__btn { padding: 8rpx 26rpx; font-size: 22rpx; }
 .teacher__avatar { width: 132rpx; height: 132rpx; }
 .teacher { width: 140rpx; margin-right: 28rpx; }
 .teacher__name { margin-top: 12rpx; font-size: 24rpx; }
-.teacher__cert { margin-top: 4rpx; width: 140rpx; font-size: 18rpx; }
+.teacher__cert { margin-top: 4rpx; width: 140rpx; font-size: 20rpx; }
 
 /* 课程卡下方空隙收紧 */
 .prods { height: 208rpx; }
@@ -450,12 +450,12 @@
 .prod__cover { width: 160rpx; height: 160rpx; }
 .section { margin-top: 10rpx; }
 .section__head { padding-top: 0; padding-bottom: 4rpx; }
-.section__title { font-size: 27rpx; }
+.section__title { font-size: 26rpx; }
 
 /* 场馆卡片：名称 + 信息合并 */
 .info { padding: 24rpx 26rpx 8rpx; border-radius: 24rpx; box-shadow: 0 8rpx 24rpx rgba(46,43,40,.05); }
 .info__name { font-size: 32rpx; font-weight: 600; letter-spacing: .5rpx; }
-.info__title { padding: 14rpx 0 2rpx; font-size: 21rpx; color: var(--c-text3); letter-spacing: 1rpx; }
+.info__title { padding: 14rpx 0 2rpx; font-size: 20rpx; color: var(--c-text3); letter-spacing: 1rpx; }
 .info__row { height: 64rpx; }
 
 /* 场馆卡：去掉分隔线 + 角落小花点缀 */
@@ -472,13 +472,13 @@
 .info__deco--a {
   right: -12rpx;
   top: -18rpx;
-  font-size: 150rpx;
+  font-size: 48rpx;
   transform: rotate(18deg);
 }
 .info__deco--b {
   right: 96rpx;
   top: 96rpx;
-  font-size: 54rpx;
+  font-size: 48rpx;
   opacity: 0.07;
   transform: rotate(-12deg);
 }
@@ -504,14 +504,14 @@
 .teachers { margin-top: 2rpx; }
 
 /* banner 文案缩小 */
-.banner__slogan { font-size: 40rpx !important; letter-spacing: 1rpx; line-height: 1.25; }
-.banner__sub { margin-top: 8rpx; font-size: 18rpx !important; letter-spacing: 3rpx; opacity: .85; }
+.banner__slogan { font-size: 36rpx !important; letter-spacing: 1rpx; line-height: 1.25; }
+.banner__sub { margin-top: 8rpx; font-size: 20rpx !important; letter-spacing: 3rpx; opacity: .85; }
 
 /* banner 与下方卡片留白 + 工作室名更显眼 */
 .pad:first-of-type { margin-top: 14rpx; }
 .info { margin-top: 0; }
 .info__name {
-  font-size: 38rpx;
+  font-size: 36rpx;
   font-weight: 700;
   letter-spacing: 1rpx;
   color: var(--c-text1);

@@ -17,7 +17,7 @@
   align-items: baseline;
 }
 .balance__num {
-  font-size: 64rpx;
+  font-size: 48rpx;
   font-weight: 600;
   color: var(--c-primary);
   font-family: 'DIN Alternate', -apple-system, sans-serif;

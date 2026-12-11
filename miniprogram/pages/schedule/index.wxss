@@ -60,7 +60,7 @@
 }
 .date__day {
   margin-top: 8rpx;
-  font-size: 34rpx;
+  font-size: 32rpx;
   font-weight: 500;
 }
 .date__dot {
@@ -97,7 +97,7 @@
 }
 .filter__caret {
   margin-left: 8rpx;
-  font-size: 18rpx;
+  font-size: 20rpx;
   color: var(--c-text3);
 }
 
@@ -420,7 +420,7 @@
   border-radius: 30rpx;
   background: #fff;
   color: var(--c-text3);
-  font-size: 23rpx;
+  font-size: 22rpx;
   border: 1rpx solid var(--c-line);
   transition: all 160ms ease-out;
 }
@@ -445,7 +445,7 @@
   border-radius: 30rpx;
   background: #fff;
   border: 1rpx solid var(--c-line);
-  font-size: 25rpx;
+  font-size: 24rpx;
   color: var(--c-text3);
   transition: all 180ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
@@ -459,7 +459,7 @@
 .types__line { display: none; }
 .types__month {
   margin-left: auto;
-  font-size: 21rpx;
+  font-size: 20rpx;
   color: var(--c-text3);
   letter-spacing: 0.5rpx;
 }
@@ -469,7 +469,7 @@
 .venue {
   padding: 7rpx 22rpx;
   margin-right: 12rpx;
-  font-size: 21rpx;
+  font-size: 20rpx;
   background: transparent;
   border: 1rpx solid var(--c-line);
   color: var(--c-text3);
@@ -487,12 +487,12 @@
   font-size: 22rpx;
   color: var(--c-text2);
 }
-.filter__caret { font-size: 18rpx; opacity: 0.6; }
+.filter__caret { font-size: 20rpx; opacity: 0.6; }
 
 /* 列表标题留白更松 */
 .list__head {
   margin-top: 22rpx;
-  font-size: 21rpx;
+  font-size: 20rpx;
   color: var(--c-text3);
   letter-spacing: 0.5rpx;
 }
@@ -507,7 +507,7 @@
   border-radius: 14rpx;
 }
 .filter__summary {
-  font-size: 23rpx;
+  font-size: 22rpx;
   color: var(--c-text2);
 }
 .filter--all.is-on {
@@ -537,22 +537,22 @@
 .pa-avatar { width: 72rpx; height: 72rpx; border-radius: 50%; overflow: hidden; background: var(--c-primary-bg); display: flex; align-items: center; justify-content: center; color: var(--c-primary); font-size: 28rpx; }
 .pa-avatar__img { width: 100%; height: 100%; }
 .pa-name { flex: 1; margin-left: 18rpx; font-size: 28rpx; font-weight: 500; }
-.pa-toggle { padding: 8rpx 22rpx; border-radius: 30rpx; background: var(--c-primary-bg); color: var(--c-primary); font-size: 21rpx; }
+.pa-toggle { padding: 8rpx 22rpx; border-radius: 30rpx; background: var(--c-primary-bg); color: var(--c-primary); font-size: 20rpx; }
 .pa-body { padding: 0 24rpx 12rpx; }
 .pa-item { display: flex; align-items: center; padding: 20rpx 0; border-top: 1rpx solid var(--c-line); }
 .pa-item__title { flex: 1; font-size: 26rpx; }
-.pa-item__time { margin: 0 16rpx; font-size: 21rpx; color: var(--c-text3); }
-.pa-item__btn { padding: 8rpx 24rpx; border-radius: 30rpx; background: var(--c-primary); color: #fff; font-size: 21rpx; }
+.pa-item__time { margin: 0 16rpx; font-size: 20rpx; color: var(--c-text3); }
+.pa-item__btn { padding: 8rpx 24rpx; border-radius: 30rpx; background: var(--c-primary); color: #fff; font-size: 20rpx; }
 .pa-empty { padding: 24rpx 0; font-size: 22rpx; color: var(--c-text3); text-align: center; }
 
 .list__head { display: flex; align-items: center; }
 .head-filter {
   padding: 6rpx 20rpx; margin-right: 14rpx; border-radius: 24rpx;
   background: #fff; border: 1rpx solid var(--c-line);
-  font-size: 21rpx; color: var(--c-text2);
+  font-size: 20rpx; color: var(--c-text2);
 }
 .head-filter.is-on { background: var(--c-primary-bg); border-color: transparent; color: var(--c-primary); }
-.head-count { font-size: 21rpx; color: var(--c-text3); }
+.head-count { font-size: 20rpx; color: var(--c-text3); }
 
 /* ===== 交互动效 ===== */
 .types__item { transition: transform .16s ease-out, background .2s ease, color .2s ease; }
@@ -602,4 +602,4 @@
 .slot-tip { margin-top: 8rpx; font-size: 20rpx; color: var(--c-text3); }
 .space-bar { position: fixed; left: 0; right: 0; bottom: 120rpx; margin: 0 32rpx; padding: 20rpx 28rpx; background: #fff; border-radius: 24rpx; box-shadow: 0 12rpx 36rpx rgba(46,43,40,.12); display: flex; align-items: center; justify-content: space-between; z-index: 50; }
 .space-bar__info { font-size: 24rpx; color: var(--c-text2); }
-.space-bar__btn { padding: 14rpx 40rpx; border-radius: 36rpx; background: var(--c-primary); color: #fff; font-size: 25rpx; }
+.space-bar__btn { padding: 14rpx 40rpx; border-radius: 36rpx; background: var(--c-primary); color: #fff; font-size: 24rpx; }

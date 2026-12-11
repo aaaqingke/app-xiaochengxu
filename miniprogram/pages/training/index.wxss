@@ -32,7 +32,7 @@
 .cal__nav {
   width: 64rpx; height: 64rpx; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  font-size: 34rpx; color: var(--c-text2);
+  font-size: 32rpx; color: var(--c-text2);
   background: var(--c-bg);
 }
 .cal__week { display: flex; padding-bottom: 8rpx; }
@@ -82,5 +82,5 @@
 }
 .rec__left { flex: 1; }
 .rec__title { font-size: 28rpx; font-weight: 500; }
-.rec__meta { margin-top: 8rpx; font-size: 21rpx; color: var(--c-text3); }
+.rec__meta { margin-top: 8rpx; font-size: 20rpx; color: var(--c-text3); }
 .rec__status { font-size: 22rpx; color: var(--c-primary); }

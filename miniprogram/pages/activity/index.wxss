@@ -62,7 +62,7 @@
   padding: 40rpx 40rpx 0;
 }
 .title {
-  font-size: 44rpx;
+  font-size: 48rpx;
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: 1rpx;

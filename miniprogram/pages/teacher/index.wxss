@@ -90,7 +90,7 @@
 .cover__name {
   margin-left: 24rpx;
   color: #fff;
-  font-size: 44rpx;
+  font-size: 48rpx;
   font-weight: 600;
   letter-spacing: 1rpx;
 }
