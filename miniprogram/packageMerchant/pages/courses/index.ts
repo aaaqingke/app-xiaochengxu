@@ -146,7 +146,8 @@ Page({
             wx.hideLoading();
             const data = (res && res.data) || res || {};
             wx.showToast({ title: '已生成 ' + (data.courses || 0) + ' 节', icon: 'none' });
-            this.load();
+            // 生成后回到本周今天，避免停在没有课的日期看着像没生成
+            this.buildWeek(0);
           })
           .catch((err: any) => {
             wx.hideLoading();
