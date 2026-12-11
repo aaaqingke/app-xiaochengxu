@@ -68,12 +68,17 @@ Page({
   },
 
   loadHome() {
+    // 数据没变就不重新 setData，避免卡片反复重建导致闪烁
+    const applyProducts = (list: any[]) => {
+      const next = list && list.length ? list : DEFAULT_PRODUCTS;
+      if (JSON.stringify(next) !== JSON.stringify(this.data.products)) {
+        this.setData({ products: next });
+      }
+    };
+
     call<any>('/products')
-      .then((res: any) => {
-        const list = (res && res.list) || [];
-        this.setData({ products: list.length ? list : DEFAULT_PRODUCTS });
-      })
-      .catch(() => this.setData({ products: DEFAULT_PRODUCTS }));
+      .then((res: any) => applyProducts((res && res.list) || []))
+      .catch(() => applyProducts(DEFAULT_PRODUCTS));
 
     call<any>('/home')
       .then((data: any) => {
