@@ -145,20 +145,6 @@ async function inChunks(list, size, fn) {
 }
 
 async function seedCourses(now) {
-// ---------- 清理旧版演示课（失败不影响主流程） ----------
-try {
-  const legacy = await db
-    .collection('course')
-    .where({ title: db.RegExp({ regexp: '——' }) })
-    .limit(100)
-    .get();
-  for (let i = 0; i < (legacy.data || []).length; i++) {
-    await db.collection('course').doc(legacy.data[i]._id).remove().catch(() => {});
-  }
-} catch (e) {
-  console.warn('[init] 清理旧演示课跳过', e && e.message);
-}
-
 // 清掉上一轮种子课程（只删带 seed 标记的，商家自己排的课不受影响）
 try {
   await db.collection('course').where({ seed: true }).remove();
@@ -166,23 +152,8 @@ try {
   console.warn('[init] 清理上轮种子课跳过', e && e.message);
 }
 
-// 兼容更早的 id 格式：c_日期_时分（不含老师后缀）
-try {
-  const old = await db
-    .collection('course')
-    .where({ _id: db.RegExp({ regexp: '^c_[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{4}$' }) })
-    .limit(200)
-    .get();
-  for (let i = 0; i < (old.data || []).length; i++) {
-    await db.collection('course').doc(old.data[i]._id).remove().catch(() => {});
-  }
-} catch (e) {
-  console.warn('[init] 清理旧 id 课程跳过', e && e.message);
-}
-
-// ---------- 课表：按周模板铺 30 天 ----------
 const courseDocs = [];
-for (let offset = 0; offset < 30; offset++) {
+for (let offset = 0; offset < 14; offset++) {
   const day = dateInCST(offset);
   const dow = weekdayOf(day);
   const items = WEEKLY.filter((w) => w.day === dow);
@@ -216,7 +187,7 @@ for (let offset = 0; offset < 30; offset++) {
 }
 
 let failed = 0;
-await inChunks(courseDocs, 20, async (c) => {
+await inChunks(courseDocs, 50, async (c) => {
   try {
     await setDoc('course', c.id, c.data);
   } catch (e) {
