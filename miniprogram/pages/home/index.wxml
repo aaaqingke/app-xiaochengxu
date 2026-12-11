@@ -100,7 +100,7 @@
             <view class="prod__price">
               <text class="prod__cur">¥</text>{{item.price}}
             </view>
-            <view class="prod__btn" data-id="{{item.id}}" catchtap="onBookProduct">购买</view>
+            <view class="prod__btn" data-id="{{item.id}}" catchtap="onBuyProduct">购买</view>
           </view>
         </view>
       </view>
