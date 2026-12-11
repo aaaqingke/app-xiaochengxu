@@ -7,14 +7,12 @@
         <text class="m-field__label">门店名称</text>
         <input class="m-field__input" value="{{form.name}}" bindinput="onName" />
       </view>
-      <view class="m-field">
-        <text class="m-field__label">地址一</text>
-        <input class="m-field__input" value="{{form.addr1}}" placeholder="如：愚园路576弄47号1楼前门" bindinput="onAddr1" />
+      <view class="m-field" wx:for="{{form.addresses}}" wx:key="index">
+        <text class="m-field__label">地址{{index + 1}}</text>
+        <input class="m-field__input" value="{{item}}" placeholder="如：愚园路576弄47号1楼前门" data-index="{{index}}" bindinput="onAddrInput" />
+        <text class="addr-del" wx:if="{{form.addresses.length > 1}}" data-index="{{index}}" catchtap="onDelAddr">删除</text>
       </view>
-      <view class="m-field">
-        <text class="m-field__label">地址二</text>
-        <input class="m-field__input" value="{{form.addr2}}" placeholder="没有可留空" bindinput="onAddr2" />
-      </view>
+      <view class="addr-add" bindtap="onAddAddr">＋ 添加地址</view>
       <view class="m-field">
         <text class="m-field__label">地图地址</text>
         <input class="m-field__input" value="{{form.address}}" placeholder="用于导航定位" bindinput="onAddress" />

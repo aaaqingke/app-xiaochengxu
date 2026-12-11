@@ -8,8 +8,7 @@ Page({
     saving: false,
     form: {
       name: '',
-      addr1: '',
-      addr2: '',
+      addresses: [''] as string[],
       address: '',
       phone: '',
     },
@@ -43,8 +42,7 @@ Page({
         this.setData({
           form: {
             name: v.name || '',
-            addr1: addresses[0] || '',
-            addr2: addresses[1] || '',
+            addresses: addresses.length ? addresses : [''],
             address: v.address || '',
             phone: v.phone || '',
           },
@@ -65,8 +63,22 @@ Page({
   },
 
   onName(e: any) { this.setData({ 'form.name': e.detail.value }); },
-  onAddr1(e: any) { this.setData({ 'form.addr1': e.detail.value }); },
-  onAddr2(e: any) { this.setData({ 'form.addr2': e.detail.value }); },
+  onAddrInput(e: any) {
+    const i = Number(e.currentTarget.dataset.index);
+    this.setData({ ['form.addresses[' + i + ']']: e.detail.value });
+  },
+
+  onAddAddr() {
+    const list = this.data.form.addresses.concat(['']);
+    this.setData({ 'form.addresses': list });
+  },
+
+  onDelAddr(e: any) {
+    const i = Number(e.currentTarget.dataset.index);
+    const list = this.data.form.addresses.slice();
+    list.splice(i, 1);
+    this.setData({ 'form.addresses': list.length ? list : [''] });
+  },
   onAddress(e: any) { this.setData({ 'form.address': e.detail.value }); },
   onPhone(e: any) { this.setData({ 'form.phone': e.detail.value }); },
   onHours(e: any) { this.setData({ hours: e.detail.value }); },
@@ -152,7 +164,7 @@ Page({
     mcall<any>('/admin/shop', {
       venue: {
         name: f.name.trim(),
-        addresses: [f.addr1.trim(), f.addr2.trim()].filter(Boolean),
+        addresses: (f.addresses || []).map((x: string) => String(x).trim()).filter(Boolean),
         address: f.address.trim(),
         phone: f.phone.trim(),
         latitude: this.data.latitude,

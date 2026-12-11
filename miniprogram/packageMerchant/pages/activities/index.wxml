@@ -75,6 +75,19 @@
       <input class="m-field__input" value="{{form.subtitle}}" bindinput="onSubtitle" />
     </view>
     <view class="m-field">
+      <text class="m-field__label">点击跳转</text>
+      <view class="seg">
+        <view class="seg__item {{form.linkType === 'none' || !form.linkType ? 'is-on' : ''}}" data-type="none" bindtap="onLinkType">不跳转</view>
+        <view class="seg__item {{form.linkType === 'activity' ? 'is-on' : ''}}" data-type="activity" bindtap="onLinkType">活动</view>
+        <view class="seg__item {{form.linkType === 'page' ? 'is-on' : ''}}" data-type="page" bindtap="onLinkType">页面</view>
+        <view class="seg__item {{form.linkType === 'url' ? 'is-on' : ''}}" data-type="url" bindtap="onLinkType">链接</view>
+      </view>
+    </view>
+    <view class="m-field" wx:if="{{form.linkType && form.linkType !== 'none'}}">
+      <text class="m-field__label">链接</text>
+      <input class="m-field__input" value="{{form.linkValue}}" placeholder="{{form.linkType === 'page' ? '/pages/activity/index?id=xxx' : form.linkType === 'url' ? 'https://...' : '活动 ID'}}" bindinput="onLinkValue" />
+    </view>
+    <view class="m-field">
       <text class="m-field__label">排序</text>
       <input class="m-field__input" type="number" value="{{form.sort}}" bindinput="onSort" />
     </view>

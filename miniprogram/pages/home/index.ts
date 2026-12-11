@@ -119,6 +119,17 @@ Page({
   onBannerTap(e: any) {
     const item = this.data.banners[e.currentTarget.dataset.index];
     if (!item || !item.linkType || item.linkType === 'none') return;
+    if (item.linkType === 'page' && item.linkValue) {
+      wx.navigateTo({ url: item.linkValue, fail: () => wx.showToast({ title: '页面不存在', icon: 'none' }) });
+      return;
+    }
+    if (item.linkType === 'url' && item.linkValue) {
+      wx.setClipboardData({
+        data: item.linkValue,
+        success: () => wx.showToast({ title: '链接已复制，去浏览器打开', icon: 'none' }),
+      });
+      return;
+    }
     if (item.linkType === 'activity') {
       wx.navigateTo({
         url: '/pages/activity/index?id=' + item.linkValue,

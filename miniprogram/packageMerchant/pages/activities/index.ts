@@ -139,6 +139,14 @@ Page({
   onSubtitle(e: any) {
     this.setData({ 'form.subtitle': e.detail.value });
   },
+  onLinkType(e: any) {
+    this.setData({ 'form.linkType': e.currentTarget.dataset.type });
+  },
+
+  onLinkValue(e: any) {
+    this.setData({ 'form.linkValue': e.detail.value });
+  },
+
   onSort(e: any) {
     this.setData({ 'form.sort': Number(e.detail.value) || 0 });
   },
