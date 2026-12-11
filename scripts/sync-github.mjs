@@ -11,6 +11,15 @@ const ARGS = process.argv.slice(2);
 const DRY = ARGS.includes('--dry');
 const ROOT = ARGS.find((a) => !a.startsWith('--')) || 'D:/st-alive-pilates';
 const CFG = 'D:/deploy-tools/github.json';
+const LAST = 'D:/deploy-tools/.last-push';
+const LOG = 'D:/deploy-tools/sync.log';
+
+function log(line) {
+  const stamp = new Date().toISOString().replace('T', ' ').slice(0, 19);
+  try {
+    fs.appendFileSync(LOG, '[' + stamp + '] ' + line + '\n');
+  } catch (e) {}
+}
 
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'miniprogram_npm', '.dsh']);
 const SKIP_FILES = new Set(['private.key', 'project.private.config.json']);
@@ -63,8 +72,8 @@ async function main() {
   const st2 = await git.statusMatrix({ fs, dir: ROOT });
   const changed = st2.filter(([, head, work, stage]) => !(head === 1 && work === 1 && stage === 1));
   if (!changed.length && hasRepo) {
-    console.log('没有变更，跳过提交');
-    if (!DRY && cfg && cfg.url) await push(cfg, branch);
+    log('无文件变更');
+    if (!DRY) await maybePush(cfg, branch);
     return;
   }
 
@@ -77,15 +86,29 @@ async function main() {
   });
   console.log('commit', sha.slice(0, 7), '| files', files.length, '| removed', removed);
 
+  log('提交 ' + sha.slice(0, 7) + ' 文件 ' + files.length);
+
   if (DRY) {
     console.log('[dry] 不推送');
     return;
   }
   if (!cfg || !cfg.url) {
-    console.log('缺少远程仓库配置 D:/deploy-tools/github.json，已只做本地提交');
+    log('缺少远程配置');
+    return;
+  }
+  await maybePush(cfg, branch);
+}
+
+async function maybePush(cfg, branch) {
+  const head = await git.resolveRef({ fs, dir: ROOT, ref: 'HEAD' });
+  const last = fs.existsSync(LAST) ? fs.readFileSync(LAST, 'utf8').trim() : '';
+  if (head === last) {
+    log('已是最新 ' + head.slice(0, 7));
     return;
   }
   await push(cfg, branch);
+  fs.writeFileSync(LAST, head, 'utf8');
+  log('推送成功 ' + head.slice(0, 7));
 }
 
 async function push(cfg, branch) {
