@@ -131,6 +131,24 @@ Page({
     });
   },
 
+  onBuyProduct(e: any) {
+    const id = e && e.currentTarget && e.currentTarget.dataset.id;
+    const p = (this.data.products || []).find((x: any) => x.id === id) || {};
+    const name = p.name || '课程卡';
+    const price = p.price ? '¥' + p.price : '';
+    const validity = p.validity ? '有效期 ' + p.validity : '';
+
+    wx.showModal({
+      title: '购买「' + name + '」',
+      content: [price, validity, '在线支付未开通，请联系门店完成购买。'].filter(Boolean).join('\n'),
+      confirmText: '联系门店',
+      cancelText: '取消',
+      success: (r: any) => {
+        if (r.confirm) wx.makePhoneCall({ phoneNumber: '15601910296', fail: () => {} });
+      },
+    });
+  },
+
   onBookProduct(e: any) {
     const id = e && e.currentTarget && e.currentTarget.dataset.id;
     const p = (this.data.products || []).find((x: any) => x.id === id);

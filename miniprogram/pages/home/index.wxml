@@ -72,7 +72,7 @@
           <view class="prod__validity">有效期：60天</view>
           <view class="prod__foot">
             <view class="prod__price"><text class="prod__cur">¥</text>680</view>
-            <view class="prod__btn" bindtap="onGoSchedule">预约</view>
+            <view class="prod__btn" bindtap="onBuyProduct">购买</view>
           </view>
         </view>
       </view>
@@ -83,7 +83,7 @@
           <view class="prod__validity">有效期：30天</view>
           <view class="prod__foot">
             <view class="prod__price"><text class="prod__cur">¥</text>2200</view>
-            <view class="prod__btn" bindtap="onGoSchedule">预约</view>
+            <view class="prod__btn" bindtap="onBuyProduct">购买</view>
           </view>
         </view>
       </view>
@@ -100,7 +100,7 @@
             <view class="prod__price">
               <text class="prod__cur">¥</text>{{item.price}}
             </view>
-            <view class="prod__btn" data-id="{{item.id}}" catchtap="onBookProduct">预约</view>
+            <view class="prod__btn" data-id="{{item.id}}" catchtap="onBookProduct">购买</view>
           </view>
         </view>
       </view>
