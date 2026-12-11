@@ -1,0 +1,101 @@
+@import '../../styles/theme.wxss';
+
+.head {
+  background: var(--m-primary);
+  color: #fff;
+  padding: 48rpx 32rpx 64rpx;
+}
+.head__name {
+  font-size: 40rpx;
+  font-weight: 600;
+}
+.head__sub {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  opacity: 0.85;
+}
+.block {
+  margin-top: 20rpx;
+}
+.block__title {
+  font-size: 26rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+.perms {
+  display: flex;
+  flex-wrap: wrap;
+}
+.perm {
+  padding: 10rpx 24rpx;
+  margin: 0 16rpx 16rpx 0;
+  border-radius: 8rpx;
+  background: var(--m-primary-bg);
+  color: var(--m-primary);
+  font-size: 22rpx;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 28rpx;
+}
+.row__arrow {
+  color: var(--m-text3);
+}
+.logout {
+  margin-top: 48rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: var(--m-danger);
+}
+
+.ver {
+  margin-top: 40rpx;
+  text-align: center;
+  font-size: 20rpx;
+  color: #C3BDB2;
+  letter-spacing: 1rpx;
+}
+
+.staff {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid var(--m-line);
+}
+.staff__avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: var(--m-primary-bg);
+  color: var(--m-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+}
+.staff__body { flex: 1; margin-left: 16rpx; }
+.staff__name { font-size: 26rpx; }
+.staff__account { margin-top: 2rpx; font-size: 20rpx; color: var(--m-text3); }
+.staff__role {
+  font-size: 19rpx;
+  padding: 3rpx 12rpx;
+  border-radius: 6rpx;
+  background: var(--m-line);
+  color: var(--m-text2);
+}
+.staff__role.is-boss { background: var(--m-primary-bg); color: var(--m-primary); }
+.staff-add {
+  margin-top: 16rpx;
+  height: 84rpx;
+  border-radius: 14rpx;
+  border: 1rpx dashed var(--m-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: var(--m-primary);
+}
+.staff-add__plus { margin-right: 8rpx; font-size: 26rpx; }
+.staff-tip { margin-top: 16rpx; font-size: 20rpx; color: var(--m-text3); line-height: 1.6; }

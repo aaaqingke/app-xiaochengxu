@@ -1,0 +1,31 @@
+<view class="page ledger">
+  <nav-bar title="课时明细" showBack="{{true}}" />
+
+  <view class="pad">
+    <view class="balance">
+      <view class="balance__label">剩余课时</view>
+      <view class="balance__value">
+        <text class="balance__num">{{balance}}</text>
+        <text class="balance__unit">次</text>
+      </view>
+      <view class="balance__tip">预约扣 1 次 · 取消退 1 次 · 旷课不退</view>
+    </view>
+
+    <view class="empty" wx:if="{{!loading && list.length === 0}}">
+      <view class="empty__text">还没有课时记录</view>
+      <view class="empty__btn" bindtap="onGoSchedule">去约课</view>
+    </view>
+
+    <view class="row" wx:for="{{list}}" wx:key="id">
+      <view class="row__left">
+        <view class="row__type">{{item.typeText}}</view>
+        <view class="row__remark">{{item.remark || '—'}}</view>
+        <view class="row__time">{{item.timeText}}</view>
+      </view>
+      <view class="row__right">
+        <view class="row__change {{item.plus ? 'is-plus' : 'is-minus'}}">{{item.changeText}}</view>
+        <view class="row__after">余额 {{item.balanceAfter}}</view>
+      </view>
+    </view>
+  </view>
+</view>

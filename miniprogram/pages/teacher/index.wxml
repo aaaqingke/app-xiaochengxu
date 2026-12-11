@@ -1,0 +1,62 @@
+<view class="page teacher">
+  <view class="teacher-loading" wx:if="{{loading}}">
+    <view class="teacher-loading__avatar"></view>
+    <view class="teacher-loading__text">加载中…</view>
+  </view>
+  <!-- 封面 -->
+  <view class="cover" style="background:{{coverBg}};">
+    <image wx:if="{{coverImage}}" class="cover__bg" src="{{coverImage}}" mode="aspectFill" />
+    <view wx:else class="cover__mark">ST ALIVE</view>
+    <view class="cover__scrim"></view>
+
+    <view class="cover__nav" style="padding-top:{{statusBarHeight}}px;">
+      <view class="cover__back" bindtap="onBack">
+        <view class="cover__arrow"></view>
+      </view>
+    </view>
+
+    <view class="cover__bottom">
+      <view class="cover__id">
+        <view class="cover__avatar">
+          <image wx:if="{{avatarUrl}}" class="cover__avatar-img" src="{{avatarUrl}}" mode="aspectFill" />
+          <text wx:else>{{initial}}</text>
+        </view>
+        <view class="cover__name">{{teacher.name}}</view>
+      </view>
+      <view class="cover__fav {{favorited ? 'is-on' : ''}}" bindtap="onFav">
+        {{favorited ? '已收藏' : '收藏'}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 内容 -->
+  <view class="sheet">
+    <view class="block">
+      <view class="block__title">教练简介</view>
+      <view class="intro" wx:if="{{teacher.intro}}">{{teacher.intro}}</view>
+      <view class="certs">
+        <view class="cert" wx:for="{{teacher.certifications}}" wx:key="*this">
+          <text class="cert__dot"></text>
+          <text class="cert__text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="block">
+      <view class="block__title">所授私教</view>
+      <view class="product" wx:for="{{products}}" wx:key="id">
+        <view class="product__cover" style="background:{{item.bg}}"></view>
+        <view class="product__body">
+          <view class="product__name">{{item.name}}</view>
+          <view class="product__meta">课程时长：{{item.durationText}}</view>
+          <view class="product__price">¥{{item.priceText}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 吸底 -->
+  <view class="bottom">
+    <view class="btn btn--primary" bindtap="onSchedule">查看该教练的排期</view>
+  </view>
+</view>

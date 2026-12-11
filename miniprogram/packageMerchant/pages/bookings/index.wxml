@@ -1,0 +1,56 @@
+<view class="m-page">
+  <m-nav title="预约名单" showBack="{{true}}" />
+
+  <view class="m-pad">
+    <view class="daterow">
+      <view class="daterow__btn" bindtap="onPrevDay">‹</view>
+      <picker mode="date" value="{{date}}" bindchange="onDate">
+        <view class="daterow__date">{{date}}</view>
+      </picker>
+      <view class="daterow__btn" bindtap="onNextDay">›</view>
+    </view>
+
+    <view class="summary" wx:if="{{!loading && !error}}">
+      <text class="summary__num">{{people}}</text>
+      <text class="summary__label">人</text>
+      <text class="summary__dot">·</text>
+      <text class="summary__num">{{total}}</text>
+      <text class="summary__label">节课</text>
+    </view>
+  </view>
+
+  <scroll-view class="list-scroll" scroll-y enhanced show-scrollbar="{{false}}" bindscrolltolower="onReachBottom" lower-threshold="120">
+  <view class="m-pad">
+    <view class="skeleton" wx:if="{{loading}}">
+      <view class="skeleton__row" wx:for="{{[1,2,3,4]}}" wx:key="*this"></view>
+      <view class="skeleton__text">加载中…</view>
+    </view>
+
+    <view class="error" wx:elif="{{error}}">
+      <view class="error__text">{{error}}</view>
+      <view class="error__btn" bindtap="onRetry">点击重试</view>
+    </view>
+
+    <view class="empty" wx:elif="{{list.length === 0}}">这一天还没有预约</view>
+
+    <block wx:else>
+      <view class="row m-card" wx:for="{{list}}" wx:key="id">
+        <view class="row__time">
+          <text>{{item.timeText}}</text>
+        </view>
+        <view class="row__body">
+          <view class="row__title">{{item.courseTitle}}</view>
+          <view class="row__meta">{{item.nickname}} · {{item.teacherName}}</view>
+        </view>
+        <view class="row__right">
+          <text class="chip {{item.status === 1 ? 'chip--wait' : item.status === 4 ? 'chip--bad' : ''}}">{{item.statusText}}</text>
+          <text class="row__phone" wx:if="{{item.phoneMasked}}" data-phone="{{item.phoneMasked}}" bindtap="onCopyPhone">{{item.phoneMasked}}</text>
+        </view>
+      </view>
+    </block>
+
+    <view class="more" wx:if="{{loadingMore}}">加载中…</view>
+    <view class="more" wx:elif="{{!hasMore && list.length > 0}}">没有更多了</view>
+  </view>
+  </scroll-view>
+</view>

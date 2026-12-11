@@ -1,0 +1,135 @@
+<m-nav title="会员" showBack="{{true}}" />
+<view class="m-page">
+  <view class="m-pad">
+    <view class="search">
+      <input
+        class="search__input"
+        value="{{keyword}}"
+        placeholder="手机号 / 昵称"
+        bindinput="onKeyword"
+        confirm-type="search"
+        bindconfirm="onSearch"
+      />
+      <view class="search__btn" bindtap="onSearch">搜索</view>
+    </view>
+
+    <view class="m-empty" wx:if="{{!searched}}">输入手机号或昵称查找会员</view>
+    <view class="m-empty" wx:if="{{searched && !loading && list.length === 0}}">没有找到匹配的会员</view>
+
+    <view class="member m-card" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="onSelect">
+      <view class="member__avatar">{{item.nickname[0]}}</view>
+      <view class="member__body">
+        <view class="member__name">{{item.nickname}}</view>
+        <view class="member__sub">{{item.phoneMasked || '未授权手机号'}} · {{item.memberLevel.name}}</view>
+        <view class="member__visit {{item.hadVisit ? '' : 'is-none'}}">上次到店 · {{item.lastVisitText}}</view>
+      </view>
+      <view class="member__hours">{{item.remainingHours}} 课时</view>
+    </view>
+  </view>
+
+  <!-- 会员详情 -->
+  <view class="m-mask {{detailVisible ? 'is-show' : ''}}" bindtap="closeDetail"></view>
+  <view class="m-sheet {{detailVisible ? 'is-open' : ''}}" catchtap="noop">
+    <view class="m-sheet__handle"></view>
+    <block wx:if="{{detail}}">
+      <view class="m-sheet__body">
+        <view class="detail-head">
+          <view class="detail-head__name">{{detail.nickname}}</view>
+          <view class="detail-head__sub" wx:if="{{detail.phone}}" data-phone="{{detail.phone}}" catchtap="onCallMember">{{detail.phone}} · 拨打</view>
+          <view class="detail-head__sub" wx:else>{{detail.phoneMasked || '未授权手机号'}}</view>
+          <view class="detail-head__hours">
+            <text class="detail-head__num">{{detail.remainingHours}}</text>
+            <text class="detail-head__unit">课时</text>
+          </view>
+        </view>
+
+        <view class="visit">
+          <view class="visit__row">
+            <text class="visit__label">上次到店</text>
+            <text class="visit__value {{lastVisit && lastVisit.at ? '' : 'is-none'}}">{{lastVisit ? lastVisit.text : '从未到店'}}</text>
+          </view>
+          <view class="visit__row" wx:if="{{lastVisit && lastVisit.course}}">
+            <text class="visit__label">那节课</text>
+            <text class="visit__value">{{lastVisit.course}}</text>
+          </view>
+          <view class="visit__row">
+            <text class="visit__label">累计到店</text>
+            <text class="visit__value">{{visitCount}} 次</text>
+          </view>
+        </view>
+
+        <view class="detail-title">课时流水</view>
+        <view class="logs">
+          <view class="log" wx:for="{{logs}}" wx:key="id">
+            <view class="log__left">
+              <view class="log__text">{{item.text}}</view>
+              <view class="log__time">{{item.timeText}}</view>
+            </view>
+            <view class="log__right">
+              <view class="log__change {{item.plus ? 'is-plus' : 'is-minus'}}">{{item.changeText}}</view>
+              <view class="log__after">余额 {{item.balanceAfter}}</view>
+            </view>
+          </view>
+          <view class="m-empty" wx:if="{{logs.length === 0}}">暂无流水</view>
+        </view>
+      </view>
+
+      <view class="m-sheet__foot">
+        <view class="detail-actions">
+          <view class="m-btn m-btn--ghost detail-actions__btn" data-type="2" bindtap="openHours">减课时</view>
+          <view class="m-btn m-btn--primary detail-actions__btn" data-type="1" bindtap="openHours">加课时</view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 加课时 -->
+  <view class="m-mask {{hoursVisible ? 'is-show' : ''}}" bindtap="closeHours"></view>
+  <view class="m-sheet {{hoursVisible ? 'is-open' : ''}}" catchtap="noop">
+    <view class="m-sheet__handle"></view>
+    <view class="m-sheet__body">
+      <view class="m-title">为 {{detail.nickname}} 调整课时</view>
+      <view class="m-sub" style="margin-top:8rpx">当前剩余：{{detail.remainingHours}} 课时</view>
+
+      <view class="row">
+        <text class="m-field__label">类型</text>
+        <view class="seg">
+          <view class="seg__item {{form.type === 1 ? 'is-on' : ''}}" data-type="1" bindtap="onType">增加</view>
+          <view class="seg__item {{form.type === 2 ? 'is-on is-danger' : ''}}" data-type="2" bindtap="onType">扣减</view>
+        </view>
+      </view>
+
+      <view class="row">
+        <text class="m-field__label">课时数</text>
+        <view class="stepper">
+          <view class="stepper__btn" data-delta="-1" bindtap="onStepper">－</view>
+          <input class="stepper__input" type="number" value="{{form.hours}}" bindinput="onHoursInput" />
+          <view class="stepper__btn" data-delta="1" bindtap="onStepper">＋</view>
+        </view>
+      </view>
+
+      <view class="row row--col">
+        <text class="m-field__label">原因</text>
+        <view class="reasons">
+          <view
+            class="reason {{form.reason === item.key ? 'is-on' : ''}}"
+            wx:for="{{reasons}}"
+            wx:key="key"
+            data-key="{{item.key}}"
+            bindtap="onReason"
+          >{{item.label}}</view>
+        </view>
+      </view>
+
+      <view class="m-field">
+        <text class="m-field__label">备注</text>
+        <input class="m-field__input" value="{{form.remark}}" placeholder="选填，≤100 字" maxlength="100" bindinput="onRemark" />
+      </view>
+    </view>
+    <view class="m-sheet__foot">
+      <view class="m-btn m-btn--primary submit" bindtap="submit">{{submitting ? '提交中…' : '确认调整'}}</view>
+    </view>
+  </view>
+
+  <m-tabbar active="{{1}}" />
+</view>

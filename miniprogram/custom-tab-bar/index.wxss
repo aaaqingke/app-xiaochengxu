@@ -1,0 +1,84 @@
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 800;
+  display: flex;
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1rpx solid rgba(237, 233, 227, 0.9);
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -6rpx 24rpx rgba(46, 43, 40, 0.04);
+  transition: transform 0.22s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* 弹层打开时隐藏，避免压住底部按钮 */
+.tabbar.is-hidden {
+  transform: translateY(110%);
+}
+
+.tab {
+  flex: 1;
+  height: 104rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #9E9891;
+  transition: transform 160ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+}
+
+/* 按压回弹 */
+.tab--press {
+  transform: scale(0.9);
+}
+
+.tab__icon-wrap {
+  position: relative;
+  width: 76rpx;
+  height: 46rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 选中胶囊：从中心放大淡入 */
+.tab__pill {
+  position: absolute;
+  width: 76rpx;
+  height: 46rpx;
+  border-radius: 23rpx;
+  background: #EDF1EC;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 220ms ease-out, transform 280ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.tab.is-active .tab__pill {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.tab__icon {
+  position: relative;
+  width: 40rpx;
+  height: 40rpx;
+  transition: transform 260ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.tab.is-active .tab__icon {
+  transform: translateY(-2rpx) scale(1.06);
+}
+
+.tab__text {
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  letter-spacing: 1rpx;
+  transition: color 200ms ease, font-weight 200ms ease;
+}
+
+.tab.is-active .tab__text {
+  color: #7A8B7B;
+  font-weight: 600;
+}

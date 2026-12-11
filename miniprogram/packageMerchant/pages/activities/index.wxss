@@ -1,0 +1,134 @@
+@import '../../styles/theme.wxss';
+
+.seg-wrap { padding: 20rpx 32rpx 0; }
+.seg {
+  display: flex;
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 6rpx;
+}
+.seg__item {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  border-radius: 10rpx;
+  font-size: 26rpx;
+  color: var(--m-text2);
+}
+.seg__item.is-on {
+  background: var(--m-primary-bg);
+  color: var(--m-primary);
+  font-weight: 600;
+}
+.tip {
+  padding: 20rpx 0;
+  font-size: 22rpx;
+  color: var(--m-text3);
+}
+.slot {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+.slot__cover {
+  width: 200rpx;
+  height: 112rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #F2F3F5;
+}
+.slot__img {
+  width: 100%;
+  height: 100%;
+}
+.slot__body {
+  flex: 1;
+  margin-left: 20rpx;
+  overflow: hidden;
+}
+.slot__title {
+  font-size: 28rpx;
+  font-weight: 600;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.slot__meta {
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  color: var(--m-text3);
+}
+.slot__actions {
+  margin-top: 10rpx;
+}
+.act {
+  font-size: 22rpx;
+  color: var(--m-primary);
+  margin-right: 28rpx;
+}
+.slot__status.is-on {
+  background: #E8F6EF;
+  color: var(--m-success);
+}
+.slot__status.is-off {
+  background: #F2F3F5;
+  color: var(--m-text3);
+}
+.upload {
+  margin-top: 20rpx;
+  height: 240rpx;
+  border-radius: 12rpx;
+  background: #F2F3F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.upload__img {
+  width: 100%;
+  height: 100%;
+}
+.upload__ph {
+  font-size: 24rpx;
+  color: var(--m-text3);
+}
+.m-field--col {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20rpx 0;
+}
+.m-textarea {
+  width: 100%;
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  line-height: 1.7;
+  min-height: 200rpx;
+}
+.sheet__btn {
+  margin-top: 32rpx;
+}
+
+.up-hint {
+  margin-top: 10rpx;
+  font-size: 20rpx;
+  color: var(--m-text3);
+  line-height: 1.6;
+}
+
+.add-fab {
+  position: fixed;
+  right: 40rpx;
+  bottom: 140rpx;
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: var(--m-primary);
+  color: #fff;
+  font-size: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(43, 109, 229, 0.35);
+  z-index: 400;
+}

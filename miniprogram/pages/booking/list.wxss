@@ -1,0 +1,138 @@
+.bookings {
+  padding-bottom: 60rpx;
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  height: 96rpx;
+}
+.tab {
+  position: relative;
+  margin-right: 48rpx;
+  font-size: 28rpx;
+  color: var(--c-text3);
+}
+.tab.is-active {
+  color: var(--c-text1);
+  font-weight: 600;
+}
+.tab__line {
+  position: absolute;
+  left: 50%;
+  bottom: -12rpx;
+  width: 40rpx;
+  height: 4rpx;
+  margin-left: -20rpx;
+  border-radius: 2rpx;
+  background: var(--c-primary);
+}
+
+.item {
+  background: var(--c-card);
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 16rpx;
+}
+.item__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.item__title {
+  font-size: 30rpx;
+  font-weight: 600;
+  flex: 1;
+  margin-right: 16rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.item__time {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: var(--c-primary);
+}
+.item__meta {
+  margin-top: 10rpx;
+  display: flex;
+  justify-content: space-between;
+  font-size: 22rpx;
+  color: var(--c-text3);
+}
+.item__no {
+  margin-top: 14rpx;
+  padding-top: 14rpx;
+  border-top: 1rpx solid var(--c-line);
+  font-size: 20rpx;
+  color: var(--c-text3);
+  letter-spacing: 1rpx;
+}
+
+.status--1 {
+  background: var(--c-primary-bg);
+  color: var(--c-primary);
+}
+.status--2 {
+  background: #F1EEE9;
+  color: var(--c-text3);
+}
+.status--3 {
+  background: var(--c-primary);
+  color: #fff;
+}
+.status--4 {
+  background: #F6ECEB;
+  color: var(--c-danger);
+}
+.status--5 {
+  background: #F1EEE9;
+  color: var(--c-text3);
+}
+
+.empty {
+  padding: 140rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.empty__mark {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: var(--c-primary-bg);
+}
+.empty__text {
+  margin-top: 28rpx;
+  font-size: 28rpx;
+  color: var(--c-text2);
+}
+.empty__btn {
+  margin-top: 28rpx;
+  padding: 16rpx 40rpx;
+  border-radius: 40rpx;
+  border: 1rpx solid var(--c-primary);
+  color: var(--c-primary);
+  font-size: 26rpx;
+}
+.item__actions {
+  margin-top: 20rpx;
+  display: flex;
+  justify-content: flex-end;
+}
+.item__cancel {
+  padding: 12rpx 32rpx;
+  border-radius: 32rpx;
+  border: 1rpx solid var(--c-danger);
+  color: var(--c-danger);
+  font-size: 24rpx;
+}
+.item__block {
+  font-size: 22rpx;
+  color: var(--c-text3);
+}
+.tabs__quota {
+  margin-left: auto;
+  font-size: 20rpx;
+  color: var(--c-text3);
+}

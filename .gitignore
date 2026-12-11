@@ -1,0 +1,14 @@
+# 依赖与构建
+node_modules/
+miniprogram_npm/
+
+# 密钥与本地配置（不要提交）
+private.key
+project.private.config.json
+*.pem
+*.key
+
+# 日志与临时文件
+*.log
+.DS_Store
+Thumbs.db

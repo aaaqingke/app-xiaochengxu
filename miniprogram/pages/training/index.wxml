@@ -1,0 +1,56 @@
+<view class="page">
+  <nav-bar showBack="{{true}}" title="训练日历" />
+
+  <view class="loading" wx:if="{{loading}}">
+    <view class="loading__grid"></view>
+    <view class="loading__text">加载中…</view>
+  </view>
+
+  <view class="error" wx:elif="{{loadError}}">
+    <view class="error__text">{{loadError}}</view>
+    <view class="error__btn" bindtap="onRetry">点击重试</view>
+  </view>
+
+  <block wx:else>
+    <view class="pad">
+      <view class="cal">
+        <view class="cal__head">
+          <view class="cal__nav" bindtap="onPrev">‹</view>
+          <view class="cal__title">{{monthLabel}}</view>
+          <view class="cal__nav" bindtap="onNext">›</view>
+        </view>
+
+        <view class="cal__week">
+          <view class="cal__weekcell" wx:for="{{week}}" wx:key="*this">{{item}}</view>
+        </view>
+
+        <view class="cal__grid">
+          <view
+            wx:for="{{cells}}"
+            wx:key="id"
+            class="cal__cell {{item.empty ? 'is-empty' : ''}} {{item.count ? 'has-record' : ''}} {{item.date === selectedDate ? 'is-selected' : ''}}"
+            data-date="{{item.date}}"
+            bindtap="onDayTap"
+          >
+            <text wx:if="{{!item.empty}}">{{item.day}}</text>
+            <view class="cal__dot" wx:if="{{item.count}}"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="pad">
+      <view class="dayhead">{{dayLabel}}</view>
+
+      <view class="empty" wx:if="{{dayItems.length === 0}}">点选有圆点的日期查看当天课程</view>
+
+      <view class="rec" wx:for="{{dayItems}}" wx:key="id" data-id="{{item.id}}" bindtap="onItem">
+        <view class="rec__left">
+          <view class="rec__title">{{item.courseTitle}}</view>
+          <view class="rec__meta">{{item.timeText}} · {{item.teacherName || ''}}</view>
+        </view>
+        <view class="rec__status">{{item.statusText}}</view>
+      </view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,160 @@
+<view class="page home">
+  <view class="home-loading" wx:if="{{loading}}">
+    <view class="home-loading__bar"></view>
+    <text>加载中…</text>
+  </view>
+  <nav-bar transparent="{{true}}" placeholder="{{false}}" />
+
+  <!-- 暂停营业提示 -->
+  <view class="shop-closed" wx:if="{{shopClosed}}">
+    <text class="shop-closed__dot"></text>
+    <text>门店今日暂停营业，暂不可预约{{shopHours ? '（营业时间 ' + shopHours + '）' : ''}}</text>
+  </view>
+
+  <!-- Banner 轮播 -->
+  <swiper
+    class="banner"
+    autoplay="{{banners.length > 1}}"
+    circular="{{banners.length > 1}}"
+    interval="4000"
+    duration="300"
+    indicator-dots="{{banners.length > 1}}"
+    indicator-color="rgba(255,255,255,0.45)"
+    indicator-active-color="#FFFFFF"
+  >
+    <swiper-item wx:for="{{banners}}" wx:key="id" data-index="{{index}}" bindtap="onBannerTap">
+      <view class="banner__item" style="background:{{item.bg}}">
+        <image wx:if="{{item.imageUrl}}" class="banner__img" src="{{item.imageUrl}}" mode="aspectFill" />
+        <view class="banner__mask"></view>
+        <view class="banner__copy">
+          <view class="banner__slogan">{{item.title}}</view>
+          <view class="banner__sub">{{item.subtitle}}</view>
+        </view>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 场馆身份 -->
+  <view class="venue pad">
+    <view class="venue__name">{{venue.name}}</view>
+    <view class="venue__addr" wx:for="{{venue.addresses}}" wx:key="*this">{{item}}</view>
+  </view>
+
+  <!-- 场馆信息 -->
+  <view class="pad">
+    <view class="card info">
+      <view class="info__title">场馆信息</view>
+      <view class="info__row" bindtap="onMap">
+        <text class="info__icon">◎</text>
+        <text class="info__label">地点：{{venue.address}}</text>
+        <text class="info__action">查看地图</text>
+      </view>
+      <view class="info__row" bindtap="onCall">
+        <text class="info__icon">☎</text>
+        <text class="info__label">电话：{{venue.phone}}</text>
+        <text class="info__action">拨打</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 课程卡 / 会员卡 -->
+  <view class="section">
+    <view class="section__head pad">
+      <view class="section__title">课程卡 · 会员卡</view>
+      <view class="section__more" bindtap="onGoSchedule">去约课 ›</view>
+    </view>
+
+    <scroll-view class="prods" scroll-x enhanced show-scrollbar="{{false}}" enable-flex>
+      <view class="prods__inner">
+      <view class="prod" wx:for="{{products}}" wx:key="id">
+        <image class="prod__cover" src="{{item.coverImage}}" mode="aspectFill" />
+        <view class="prod__body">
+          <view class="prod__name">{{item.name}}</view>
+          <view class="prod__validity">有效期：{{item.validity}}</view>
+          <view class="prod__foot">
+            <view class="prod__price">
+              <text class="prod__cur">¥</text>{{item.price}}
+            </view>
+            <view class="prod__btn" data-id="{{item.id}}" catchtap="onBookProduct">预约</view>
+          </view>
+        </view>
+      </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 教练团队 -->
+  <view class="section">
+    <view class="section__head pad">
+      <view class="section__title">教练团队</view>
+    </view>
+    <scroll-view class="teachers" scroll-x enhanced show-scrollbar="{{false}}" enable-flex>
+      <view class="teachers__inner">
+        <view class="teacher" wx:for="{{teachers}}" wx:key="id" data-id="{{item.id}}" bindtap="onTeacherTap">
+          <view class="teacher__avatar" style="background:{{item.bg}}">
+            <image wx:if="{{item.avatarUrl}}" class="teacher__img" src="{{item.avatarUrl}}" mode="aspectFill" />
+            <text wx:else class="teacher__initial">{{item.initial}}</text>
+          </view>
+          <view class="teacher__name">{{item.name}}</view>
+          <view class="teacher__cert">{{item.certLine}}</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 美团团购 -->
+  <view class="section">
+    <view class="section__head pad">
+      <view class="section__title">美团团购</view>
+    </view>
+    <view class="pad">
+      <view class="groupbuy" bindtap="onGroupbuy">
+        <view class="groupbuy__body">
+          <view class="groupbuy__title">到店团购 · 限时优惠</view>
+          <view class="groupbuy__sub">长按右侧二维码识别，或点击查看</view>
+        </view>
+        <image class="groupbuy__qr" src="/assets/meituan-qr.png" mode="aspectFit" show-menu-by-longpress />
+      </view>
+    </view>
+  </view>
+
+  <!-- 场馆环境 -->
+  <view class="section">
+    <view class="section__head pad">
+      <view class="section__title">场馆环境</view>
+    </view>
+    <scroll-view class="envs" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="envs__inner">
+        <view class="env" wx:for="{{environments}}" wx:key="id" style="background:{{item.bg}}">
+          <image wx:if="{{item.imageUrl}}" class="env__img" src="{{item.imageUrl}}" mode="aspectFill" />
+          <view class="env__caption">{{item.caption}}</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 近期活动 -->
+  <view class="section">
+    <view class="section__head pad">
+      <view class="section__title">近期活动</view>
+    </view>
+    <view class="pad">
+      <view class="activity" wx:for="{{activities}}" wx:key="id" data-id="{{item.id}}" bindtap="onActivityTap">
+        <view class="activity__cover" style="background:{{item.bg}}">
+          <image wx:if="{{item.imageUrl}}" class="activity__img" src="{{item.imageUrl}}" mode="aspectFill" />
+          <view class="activity__tag" wx:if="{{item.tag}}">{{item.tag}}</view>
+        </view>
+        <view class="activity__body">
+          <view class="activity__title">{{item.title}}</view>
+          <view class="activity__date">{{item.dateText}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部行动 -->
+  <view class="footer pad">
+    <view class="btn btn--primary" bindtap="onGoSchedule">预约课程</view>
+    <view class="footer__tip">开课前 2 小时可取消 · 每月限 1 次</view>
+  </view>
+</view>

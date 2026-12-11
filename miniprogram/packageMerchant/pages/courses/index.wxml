@@ -1,0 +1,108 @@
+<m-nav title="课表" showBack="{{true}}" />
+<view class="m-page">
+  <view class="week">
+    <view class="week__nav" bindtap="prevWeek">‹</view>
+    <view class="week__label" bindtap="thisWeek">本周</view>
+    <view class="week__nav" bindtap="nextWeek">›</view>
+  </view>
+
+  <view class="days">
+    <view
+      class="day {{item.active ? 'is-active' : ''}}"
+      wx:for="{{days}}"
+      wx:key="date"
+      data-date="{{item.date}}"
+      bindtap="onDay"
+    >
+      <view class="day__week">{{item.week}}</view>
+      <view class="day__num">{{item.day}}</view>
+    </view>
+  </view>
+
+  <view class="m-pad">
+    <view class="m-empty" wx:if="{{!loading && list.length === 0}}">
+      <view>这天还没有排课</view>
+      <view class="seed" bindtap="onSeed">一键导入课表（14 天）</view>
+    </view>
+
+    <view class="course m-card" wx:for="{{list}}" wx:key="id">
+      <view class="course__top">
+        <view class="course__time">{{item.timeText}}</view>
+        <view class="m-chip course__status {{item.statusClass}}">{{item.statusText}}</view>
+      </view>
+      <view class="course__title">{{item.title}}</view>
+      <view class="course__meta">{{item.teacherName}} · 已约 {{item.bookedCount}}/{{item.capacity}}{{item.room ? ' · ' + item.room : ''}}</view>
+      <view class="course__actions">
+        <block wx:if="{{item.editable}}">
+          <text class="act" data-id="{{item.id}}" bindtap="onEdit">编辑</text>
+          <text class="act" wx:if="{{item.status !== 1 && item.status !== 2}}" data-id="{{item.id}}" bindtap="onPublish">发布</text>
+          <text class="act act--danger" wx:if="{{item.status === 1}}" data-id="{{item.id}}" bindtap="onCancelCourse">取消</text>
+        </block>
+        <text class="act act--locked" wx:else>已结束 · 不可修改</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="export-btn" bindtap="onExport">导出图片</view>
+
+  <view class="fab" bindtap="onAdd">＋</view>
+
+  <canvas type="2d" id="poster" class="poster-canvas"></canvas>
+
+  <!-- 新建/编辑 -->
+  <view class="m-mask {{sheetVisible ? 'is-show' : ''}}" bindtap="closeSheet"></view>
+  <view class="m-sheet {{sheetVisible ? 'is-open' : ''}}" catchtap="noop">
+    <view class="m-sheet__handle"></view>
+    <view class="m-sheet__body">
+    <view class="m-title">{{editingId ? '编辑课程' : '新建课程'}}</view>
+
+    <view class="m-field">
+      <text class="m-field__label">课程名</text>
+      <input class="m-field__input" value="{{form.title}}" placeholder="如：肩背训练 1V2" bindinput="onTitle" />
+    </view>
+    <view class="m-field">
+      <text class="m-field__label">日期</text>
+      <picker mode="date" value="{{form.courseDate}}" bindchange="onDate">
+        <view class="m-field__input">{{form.courseDate}} ›</view>
+      </picker>
+    </view>
+    <view class="m-field">
+      <text class="m-field__label">开始</text>
+      <picker mode="time" value="{{form.startTime}}" bindchange="onStart">
+        <view class="m-field__input">{{form.startTime}} ›</view>
+      </picker>
+    </view>
+    <view class="m-field">
+      <text class="m-field__label">结束</text>
+      <picker mode="time" value="{{form.endTime}}" bindchange="onEnd">
+        <view class="m-field__input">{{form.endTime}} ›</view>
+      </picker>
+    </view>
+    <view class="m-field">
+      <text class="m-field__label">教练</text>
+      <picker mode="selector" range="{{teachers}}" range-key="name" value="{{teacherIndex}}" bindchange="onTeacher">
+        <view class="m-field__input">{{teachers[teacherIndex].name || '请选择'}} ›</view>
+      </picker>
+    </view>
+    <view class="m-field">
+      <text class="m-field__label">容量</text>
+      <input class="m-field__input" type="number" value="{{form.capacity}}" bindinput="onCapacity" />
+    </view>
+    <view class="m-field">
+      <text class="m-field__label">地点</text>
+      <input class="m-field__input" value="{{form.room}}" bindinput="onRoom" />
+    </view>
+    <view class="m-field">
+      <text class="m-field__label">立即发布</text>
+      <switch checked="{{form.publishNow}}" color="#5F735F" bindchange="onPublishNow" />
+    </view>
+
+    
+    </view>
+    <view class="m-sheet__foot">
+      <view class="m-btn m-btn--primary sheet__btn" bindtap="onSave">{{saving ? '保存中…' : '保存课程'}}</view>
+    </view>
+  </view>
+
+  <m-tabbar active="{{2}}" />
+</view>

@@ -1,0 +1,9 @@
+<view class="nav" style="padding-top:{{statusBarHeight}}px; background:{{bg}};">
+  <view class="nav__bar" style="height:{{navHeight}}px;">
+    <view wx:if="{{showBack}}" class="nav__back" bindtap="onBack">
+      <view class="nav__arrow"></view>
+    </view>
+    <view class="nav__title">{{title}}</view>
+  </view>
+</view>
+<view style="height:{{statusBarHeight + navHeight}}px; background:{{bg}};"></view>

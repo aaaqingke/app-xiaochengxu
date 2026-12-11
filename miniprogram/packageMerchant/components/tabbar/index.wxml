@@ -1,0 +1,12 @@
+<view class="tabbar">
+  <view
+    class="tab {{active === index ? 'is-active' : ''}}"
+    wx:for="{{items}}"
+    wx:key="text"
+    data-index="{{index}}"
+    hover-class="tab--press" hover-stay-time="90" bindtap="onTap"
+  >
+    <image class="tab__icon" src="{{active === index ? item.iconActive : item.icon}}" mode="aspectFit" />
+    <view class="tab__text">{{item.text}}</view>
+  </view>
+</view>

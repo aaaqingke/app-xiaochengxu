@@ -1,0 +1,25 @@
+.rules {
+  padding-bottom: 80rpx;
+}
+.section {
+  margin-top: 40rpx;
+}
+.section__title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+.item {
+  font-size: 26rpx;
+  color: var(--c-text2);
+  line-height: 1.9;
+}
+.contact {
+  margin-top: 56rpx;
+  padding: 28rpx;
+  text-align: center;
+  border-radius: var(--r-card);
+  background: var(--c-primary-bg);
+  color: var(--c-primary);
+  font-size: 26rpx;
+}

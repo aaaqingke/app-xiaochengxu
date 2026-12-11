@@ -1,0 +1,47 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background: #FAF8F5;
+}
+.nav--transparent {
+  background: transparent;
+}
+.nav__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav__title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #2E2B28;
+  letter-spacing: 1rpx;
+  max-width: 380rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.nav__title--light {
+  color: #FFFFFF;
+}
+.nav__back {
+  position: absolute;
+  left: 24rpx;
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav__arrow {
+  width: 18rpx;
+  height: 18rpx;
+  border-left: 3rpx solid #2E2B28;
+  border-bottom: 3rpx solid #2E2B28;
+  transform: rotate(45deg);
+  margin-left: -4rpx;
+}

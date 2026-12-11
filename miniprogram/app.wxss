@@ -1,0 +1,111 @@
+/* ============ 设计 Token ============ */
+page {
+  --c-primary: #7A8B7B;
+  --c-primary-light: #A9B7A8;
+  --c-primary-bg: #EDF1EC;
+  --c-accent: #C9A9A6;
+  --c-danger: #B57B76;
+  --c-text1: #2E2B28;
+  --c-text2: #6B6661;
+  --c-text3: #9E9891;
+  --c-bg: #FAF8F5;
+  --c-card: #FFFFFF;
+  --c-line: #EDE9E3;
+  --c-mask: rgba(46, 43, 40, 0.45);
+  --r-card: 24rpx;
+  --r-btn: 44rpx;
+  --pad: 40rpx;
+
+  background: var(--c-bg);
+  color: var(--c-text1);
+  font-size: 28rpx;
+  line-height: 1.6;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+view, text, scroll-view, swiper, swiper-item {
+  box-sizing: border-box;
+}
+
+/* ============ 通用 ============ */
+.page {
+  min-height: 100vh;
+  background: var(--c-bg);
+}
+
+.pad {
+  padding-left: var(--pad);
+  padding-right: var(--pad);
+}
+
+.card {
+  background: var(--c-card);
+  border-radius: var(--r-card);
+}
+
+.section {
+  padding: 56rpx var(--pad) 0;
+}
+
+.section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 28rpx;
+}
+
+.section__title {
+  font-size: 36rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  color: var(--c-text1);
+}
+
+.section__more {
+  font-size: 24rpx;
+  color: var(--c-text3);
+}
+
+.muted { color: var(--c-text3); }
+.text2 { color: var(--c-text2); }
+.divider { height: 1rpx; background: var(--c-line); }
+
+/* 按钮 */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: var(--r-btn);
+  font-size: 30rpx;
+  font-weight: 500;
+  letter-spacing: 1rpx;
+}
+
+.btn--primary {
+  background: var(--c-primary);
+  color: #fff;
+}
+
+.btn--ghost {
+  background: transparent;
+  border: 1rpx solid var(--c-primary);
+  color: var(--c-primary);
+}
+
+.btn--disabled {
+  background: #E5E1DA;
+  color: #B8B3AC;
+}
+
+/* 胶囊标签 */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: 44rpx;
+  padding: 0 20rpx;
+  border-radius: 22rpx;
+  font-size: 22rpx;
+  line-height: 1;
+}

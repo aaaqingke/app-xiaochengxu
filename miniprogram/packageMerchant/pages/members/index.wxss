@@ -1,0 +1,238 @@
+@import '../../styles/theme.wxss';
+
+.search {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 999rpx;
+  padding: 0 12rpx 0 32rpx;
+  height: 88rpx;
+  margin-top: 24rpx;
+}
+.search__input {
+  flex: 1;
+  font-size: 26rpx;
+}
+.search__btn {
+  padding: 0 32rpx;
+  height: 64rpx;
+  line-height: 64rpx;
+  border-radius: 32rpx;
+  background: var(--m-primary);
+  color: #fff;
+  font-size: 24rpx;
+}
+
+.member {
+  display: flex;
+  align-items: center;
+  margin-top: 20rpx;
+}
+.member__avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: var(--m-primary-bg);
+  color: var(--m-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+}
+.member__body {
+  flex: 1;
+  margin-left: 20rpx;
+}
+.member__name {
+  font-size: 28rpx;
+  font-weight: 500;
+}
+.member__sub {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: var(--m-text3);
+}
+.member__hours {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--m-primary);
+}
+
+.detail-head {
+  padding-bottom: 24rpx;
+  border-bottom: 1rpx solid var(--m-line);
+}
+.detail-head__name {
+  font-size: 36rpx;
+  font-weight: 600;
+}
+.detail-head__sub {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: var(--m-text3);
+}
+.detail-head__hours {
+  margin-top: 16rpx;
+}
+.detail-head__num {
+  font-size: 56rpx;
+  font-weight: 600;
+  color: var(--m-primary);
+}
+.detail-head__unit {
+  margin-left: 8rpx;
+  font-size: 22rpx;
+  color: var(--m-text3);
+}
+.detail-title {
+  margin: 24rpx 0 8rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+.log {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid var(--m-line);
+}
+.log__text {
+  font-size: 26rpx;
+}
+.log__time {
+  margin-top: 4rpx;
+  font-size: 20rpx;
+  color: var(--m-text3);
+}
+.log__change {
+  font-size: 30rpx;
+  font-weight: 600;
+  text-align: right;
+}
+.log__change.is-plus {
+  color: var(--m-success);
+}
+.log__change.is-minus {
+  color: var(--m-danger);
+}
+.log__after {
+  margin-top: 4rpx;
+  font-size: 20rpx;
+  color: var(--m-text3);
+  text-align: right;
+}
+.detail-actions {
+  display: flex;
+  margin-top: 24rpx;
+}
+.detail-actions__btn {
+  flex: 1;
+}
+.detail-actions__btn + .detail-actions__btn {
+  margin-left: 20rpx;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  min-height: 96rpx;
+  border-bottom: 1rpx solid var(--m-line);
+}
+.row--col {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20rpx 0;
+}
+.seg {
+  display: flex;
+  background: #F2F3F5;
+  border-radius: 12rpx;
+  padding: 4rpx;
+}
+.seg__item {
+  padding: 12rpx 40rpx;
+  border-radius: 10rpx;
+  font-size: 26rpx;
+  color: var(--m-text2);
+}
+.seg__item.is-on {
+  background: #fff;
+  color: var(--m-primary);
+  font-weight: 600;
+}
+.seg__item.is-danger {
+  color: var(--m-danger);
+}
+.stepper {
+  display: flex;
+  align-items: center;
+}
+.stepper__btn {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 12rpx;
+  background: #F2F3F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+}
+.stepper__input {
+  width: 120rpx;
+  text-align: center;
+  font-size: 30rpx;
+}
+.reasons {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 12rpx;
+}
+.reason {
+  padding: 12rpx 28rpx;
+  margin: 0 16rpx 16rpx 0;
+  border-radius: 32rpx;
+  background: #F2F3F5;
+  font-size: 24rpx;
+  color: var(--m-text2);
+}
+.reason.is-on {
+  background: var(--m-primary-bg);
+  color: var(--m-primary);
+  font-weight: 500;
+}
+.submit {
+  margin-top: 32rpx;
+}
+
+.member__visit {
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  color: var(--m-primary);
+}
+.member__visit.is-none {
+  color: var(--m-text3);
+}
+
+.visit {
+  margin-top: 20rpx;
+  padding: 20rpx 24rpx;
+  background: #FAF8F3;
+  border-radius: 16rpx;
+}
+.visit__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6rpx 0;
+  font-size: 23rpx;
+}
+.visit__label {
+  color: var(--m-text3);
+}
+.visit__value {
+  font-weight: 500;
+}
+.visit__value.is-none {
+  color: var(--m-text3);
+  font-weight: 400;
+}

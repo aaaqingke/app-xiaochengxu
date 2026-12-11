@@ -1,0 +1,10 @@
+{
+  "usingComponents": {
+    "m-nav": "/packageMerchant/components/nav/index"
+  },
+  "navigationBarTitleText": "预约名单",
+  "navigationBarBackgroundColor": "#5F735F",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#F6F3EE"
+}

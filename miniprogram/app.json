@@ -1,0 +1,63 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/schedule/index",
+    "pages/mine/index",
+    "pages/teacher/index",
+    "pages/booking/list",
+    "pages/hours/ledger",
+    "pages/booking/detail",
+    "pages/rules/index",
+    "pages/activity/index",
+    "pages/groupbuy/index",
+    "pages/member-card/index",
+    "pages/training/index"
+  ],
+  "subPackages": [
+    {
+      "root": "packageMerchant",
+      "pages": [
+        "pages/home/index",
+        "pages/members/index",
+        "pages/courses/index",
+        "pages/activities/index",
+        "pages/mine/index",
+        "pages/teachers/index",
+        "pages/shop/index",
+        "pages/bookings/index",
+        "pages/my-courses/index"
+      ]
+    }
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundColor": "#FAF8F5",
+    "backgroundTextStyle": "dark",
+    "backgroundColorTop": "#FAF8F5",
+    "backgroundColorBottom": "#FAF8F5"
+  },
+  "tabBar": {
+    "color": "#9E9891",
+    "selectedColor": "#7A8B7B",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "场馆首页"
+      },
+      {
+        "pagePath": "pages/schedule/index",
+        "text": "课程预约"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "个人中心"
+      }
+    ],
+    "custom": true
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

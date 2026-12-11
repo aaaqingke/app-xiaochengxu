@@ -1,0 +1,65 @@
+<view class="m-page">
+  <m-nav title="我的课程" showBack="{{true}}" />
+
+  <view class="m-pad">
+    <view class="bar">
+      <picker mode="date" value="{{date}}" bindchange="onDate">
+        <view class="bar__date">{{date}} ›</view>
+      </picker>
+      <view class="bar__count">{{totalPeople}} 人</view>
+    </view>
+
+    <view class="hint" wx:if="{{!scoped && !loading}}">当前账号未绑定教练，显示全部课程</view>
+
+    <view class="skeleton" wx:if="{{loading}}">
+      <view class="skeleton__row" wx:for="{{[1,2,3]}}" wx:key="*this"></view>
+      <view class="skeleton__text">加载中…</view>
+    </view>
+
+    <view class="error" wx:elif="{{error}}">
+      <view class="error__text">{{error}}</view>
+      <view class="error__btn" bindtap="onRetry">点击重试</view>
+    </view>
+
+    <view class="empty" wx:elif="{{list.length === 0}}">这一天没有课程</view>
+
+    <block wx:else>
+      <view class="row m-card" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="openStudents" hover-class="row--press">
+        <view class="row__time">{{item.timeText}}</view>
+        <view class="row__body">
+          <view class="row__title">{{item.title}}</view>
+          <view class="row__meta">{{item.teacherName}} · {{item.statusText}}</view>
+        </view>
+        <view class="row__right">
+          <view class="row__num">{{item.bookedCount}}/{{item.capacity}}</view>
+          <view class="row__label">已约</view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="m-mask {{sheetVisible ? 'is-show' : ''}}" bindtap="closeStudents"></view>
+  <view class="m-sheet {{sheetVisible ? 'is-open' : ''}}" catchtap="noop">
+    <view class="m-sheet__handle"></view>
+    <view class="m-sheet__body">
+      <view class="m-title">{{course.title}}</view>
+      <view class="m-sub">{{course.timeText}} · 已约 {{course.bookedCount}} 人</view>
+
+      <view class="skeleton__row" wx:if="{{sheetLoading}}" style="margin-top:24rpx"></view>
+      <view class="empty" wx:elif="{{students.length === 0}}">还没有人预约</view>
+
+      <view class="stu" wx:for="{{students}}" wx:key="id">
+        <view class="stu__avatar">{{item.nickname[0]}}</view>
+        <view class="stu__body">
+          <view class="stu__name">{{item.nickname}}</view>
+          <view class="stu__phone" wx:if="{{item.phone}}" data-phone="{{item.phone}}" catchtap="onCopy">{{item.phone}}</view>
+          <view class="stu__phone is-none" wx:else>{{item.phoneMasked || '未授权手机号'}}</view>
+        </view>
+        <view class="stu__call" wx:if="{{item.phone}}" data-phone="{{item.phone}}" catchtap="onCall">拨打</view>
+      </view>
+    </view>
+    <view class="m-sheet__foot">
+      <view class="m-btn m-btn--ghost" bindtap="closeStudents">关闭</view>
+    </view>
+  </view>
+</view>

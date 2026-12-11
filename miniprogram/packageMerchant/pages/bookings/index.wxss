@@ -1,0 +1,127 @@
+.list-scroll {
+  height: calc(100vh - 420rpx);
+}
+.more {
+  padding: 24rpx 0 40rpx;
+  text-align: center;
+  font-size: 20rpx;
+  color: var(--m-text3);
+}
+@import '../../styles/theme.wxss';
+
+.daterow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 16rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 12rpx 20rpx;
+}
+.daterow__btn {
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  color: var(--m-text2);
+}
+.daterow__date {
+  flex: 1;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+
+.summary {
+  margin-top: 24rpx;
+  text-align: center;
+  color: var(--m-text2);
+}
+.summary__num {
+  font-size: 44rpx;
+  font-weight: 600;
+  color: var(--m-primary);
+}
+.summary__label {
+  font-size: 22rpx;
+  margin-left: 4rpx;
+}
+.summary__dot {
+  margin: 0 14rpx;
+  color: var(--m-text3);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+}
+.row__time {
+  width: 130rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--m-primary);
+}
+.row__body { flex: 1; }
+.row__title { font-size: 27rpx; font-weight: 500; }
+.row__meta {
+  margin-top: 6rpx;
+  font-size: 21rpx;
+  color: var(--m-text3);
+}
+.row__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.chip {
+  font-size: 20rpx;
+  padding: 2rpx 12rpx;
+  border-radius: 6rpx;
+  background: var(--m-line);
+  color: var(--m-text2);
+}
+.chip--wait { background: var(--m-primary-bg); color: var(--m-primary); }
+.chip--bad { background: #F6EAE8; color: var(--m-danger); }
+.row__phone {
+  margin-top: 8rpx;
+  font-size: 20rpx;
+  color: var(--m-text3);
+}
+
+.skeleton__row {
+  height: 120rpx;
+  border-radius: 20rpx;
+  background: #F0ECE4;
+  margin-bottom: 16rpx;
+  animation: breathe 1.2s ease-in-out infinite;
+}
+.skeleton__text {
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--m-text3);
+  margin-top: 12rpx;
+}
+@keyframes breathe { 0%,100% { opacity: .55 } 50% { opacity: 1 } }
+
+.empty {
+  padding: 120rpx 0;
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--m-text3);
+}
+.error { padding: 120rpx 0; text-align: center; }
+.error__text { font-size: 24rpx; color: var(--m-text3); }
+.error__btn {
+  display: inline-block;
+  margin-top: 24rpx;
+  padding: 12rpx 40rpx;
+  border-radius: 40rpx;
+  border: 1rpx solid var(--m-primary);
+  color: var(--m-primary);
+  font-size: 22rpx;
+}

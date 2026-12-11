@@ -1,0 +1,85 @@
+<m-nav title="教练管理" showBack="{{true}}" />
+<view class="m-page">
+  <view class="m-pad">
+    <view class="tip">头像与简介会实时同步到用户端；认证一行一条。</view>
+
+    <view class="m-empty" wx:if="{{!loading && list.length === 0}}">还没有教练</view>
+
+    <view class="coach m-card" wx:for="{{list}}" wx:key="id">
+      <view class="coach__avatar">
+        <image wx:if="{{item.avatarUrl}}" class="coach__img" src="{{item.avatarUrl}}" mode="aspectFill" />
+        <text wx:else>{{item.name[0]}}</text>
+      </view>
+      <view class="coach__body" data-id="{{item.id}}" bindtap="onEdit">
+        <view class="coach__name">{{item.name}}<text class="coach__title">{{item.title}}</text></view>
+        <view class="coach__sub">{{item.yearsExp}} 年 · {{item.certifications.length}} 项认证</view>
+        <view class="coach__actions">
+          <text class="act" data-id="{{item.id}}" bindtap="onEdit">编辑</text>
+          <text class="act act--danger" data-id="{{item.id}}" catchtap="onDelete">删除</text>
+        </view>
+      </view>
+      <view class="coach__tags">
+        <view class="m-chip {{item.status === 1 ? 'is-on' : 'is-off'}}">{{item.status === 1 ? '在岗' : '停用'}}</view>
+        <view class="m-chip is-featured" wx:if="{{item.isFeatured}}">首页</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="coach-fab" bindtap="onAdd">＋</view>
+
+  <view class="m-mask {{sheetVisible ? 'is-show' : ''}}" bindtap="closeSheet"></view>
+  <view class="m-sheet {{sheetVisible ? 'is-open' : ''}}" catchtap="noop">
+    <view class="m-sheet__handle"></view>
+    <view class="m-sheet__body">
+    <view class="m-title">{{editingId ? '编辑教练' : '新增教练'}}</view>
+
+    <view class="avatar-picker" bindtap="onPickAvatar">
+      <image wx:if="{{form.avatarUrl}}" class="avatar-picker__img" src="{{form.avatarUrl}}" mode="aspectFill" />
+      <view wx:else class="avatar-picker__ph">＋ 上传头像</view>
+    </view>
+    <view class="up-hint">建议 1:1（400×400）· JPG / PNG · ≤2MB</view>
+
+    <view class="m-field">
+      <text class="m-field__label">姓名</text>
+      <input class="m-field__input" value="{{form.name}}" placeholder="如：Cici" bindinput="onName" />
+    </view>
+    <view class="m-field">
+      <text class="m-field__label">头衔</text>
+      <input class="m-field__input" value="{{form.title}}" placeholder="如：资深教练" bindinput="onTitle" />
+    </view>
+    <view class="m-field">
+      <text class="m-field__label">教龄</text>
+      <input class="m-field__input" type="number" value="{{form.yearsExp}}" bindinput="onYears" />
+    </view>
+    <view class="m-field m-field--col">
+      <text class="m-field__label">简介</text>
+      <textarea class="m-textarea" value="{{form.intro}}" maxlength="500" auto-height placeholder="会展示在教练详情页" bindinput="onIntro" />
+    </view>
+    <view class="m-field m-field--col">
+      <text class="m-field__label">认证</text>
+      <textarea class="m-textarea" value="{{form.certifications}}" auto-height placeholder="一行一条，如：Polestar Pilates北极星全场馆认证" bindinput="onCerts" />
+    </view>
+    <view class="m-field">
+      <text class="m-field__label">擅长</text>
+      <input class="m-field__input" value="{{form.specialties}}" placeholder="体态，产后，核心" bindinput="onSpecialties" />
+    </view>
+    <view class="m-field">
+      <text class="m-field__label">排序</text>
+      <input class="m-field__input" type="number" value="{{form.sort}}" bindinput="onSort" />
+    </view>
+    <view class="m-field">
+      <text class="m-field__label">首页推荐</text>
+      <switch checked="{{form.isFeatured}}" color="#5F735F" bindchange="onFeatured" />
+    </view>
+    <view class="m-field">
+      <text class="m-field__label">在岗</text>
+      <switch checked="{{form.status === 1}}" color="#5F735F" bindchange="onStatus" />
+    </view>
+
+    
+    </view>
+    <view class="m-sheet__foot">
+      <view class="m-btn m-btn--primary sheet__btn" bindtap="onSave">{{saving ? '保存中…' : '保存'}}</view>
+    </view>
+  </view>
+</view>

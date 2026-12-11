@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "m-tabbar": "/packageMerchant/components/tabbar/index",
+    "m-nav": "/packageMerchant/components/nav/index"
+  },
+  "navigationBarTitleText": "我的",
+  "navigationBarBackgroundColor": "#5F735F",
+  "navigationBarTextStyle": "white"
+}

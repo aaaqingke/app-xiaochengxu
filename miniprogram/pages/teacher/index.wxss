@@ -1,0 +1,201 @@
+.teacher {
+  padding-bottom: 200rpx;
+}
+
+/* 封面 */
+.cover {
+  position: relative;
+  height: 760rpx;
+  overflow: hidden;
+}
+.cover__mark {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 42%;
+  text-align: center;
+  font-size: 28rpx;
+  letter-spacing: 12rpx;
+  color: rgba(255, 255, 255, 0.75);
+}
+.cover__bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+.cover__avatar-img {
+  width: 100%;
+  height: 100%;
+}
+.cover__scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 420rpx;
+  background: linear-gradient(180deg, rgba(46, 43, 40, 0) 0%, rgba(46, 43, 40, 0.42) 100%);
+}
+.cover__nav {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+}
+.cover__back {
+  width: 72rpx;
+  height: 72rpx;
+  margin-left: 24rpx;
+  margin-top: 12rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cover__arrow {
+  width: 18rpx;
+  height: 18rpx;
+  border-left: 3rpx solid #fff;
+  border-bottom: 3rpx solid #fff;
+  transform: rotate(45deg);
+  margin-left: 4rpx;
+}
+.cover__bottom {
+  position: absolute;
+  left: 40rpx;
+  right: 40rpx;
+  bottom: 48rpx;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.cover__id {
+  display: flex;
+  align-items: center;
+}
+.cover__avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28);
+  border: 1rpx solid rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 36rpx;
+}
+.cover__name {
+  margin-left: 24rpx;
+  color: #fff;
+  font-size: 44rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+.cover__fav {
+  height: 56rpx;
+  padding: 0 28rpx;
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, 0.35);
+  border: 1rpx solid rgba(255, 255, 255, 0.6);
+  color: #fff;
+  font-size: 24rpx;
+  line-height: 54rpx;
+}
+.cover__fav.is-on {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--c-primary);
+}
+
+/* 内容卡 */
+.sheet {
+  position: relative;
+  margin-top: -48rpx;
+  border-radius: 32rpx 32rpx 0 0;
+  background: var(--c-bg);
+  padding: 12rpx 40rpx 0;
+}
+.block {
+  padding-top: 40rpx;
+}
+.block__title {
+  font-size: 36rpx;
+  font-weight: 600;
+  margin-bottom: 20rpx;
+}
+.intro {
+  font-size: 28rpx;
+  color: var(--c-text2);
+  line-height: 1.85;
+}
+.certs {
+  margin-top: 16rpx;
+}
+.cert {
+  display: flex;
+  align-items: flex-start;
+  padding: 10rpx 0;
+}
+.cert__dot {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: var(--c-primary);
+  margin-top: 16rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+.cert__text {
+  font-size: 26rpx;
+  color: var(--c-text2);
+  line-height: 1.7;
+}
+
+/* 课程产品 */
+.product {
+  display: flex;
+  padding: 24rpx;
+  background: var(--c-card);
+  border-radius: 20rpx;
+  margin-bottom: 16rpx;
+}
+.product__cover {
+  width: 152rpx;
+  height: 108rpx;
+  border-radius: 12rpx;
+  flex-shrink: 0;
+}
+.product__body {
+  margin-left: 24rpx;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.product__name {
+  font-size: 28rpx;
+  font-weight: 500;
+}
+.product__meta {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: var(--c-text3);
+}
+.product__price {
+  margin-top: 8rpx;
+  font-size: 28rpx;
+  color: var(--c-accent);
+  font-weight: 500;
+}
+
+/* 吸底 */
+.bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20rpx 40rpx calc(24rpx + env(safe-area-inset-bottom));
+  background: rgba(250, 248, 245, 0.96);
+}

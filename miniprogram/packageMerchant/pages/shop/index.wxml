@@ -1,0 +1,80 @@
+<view class="m-page">
+  <m-nav title="门店资料" showBack="{{true}}" />
+
+  <view class="m-pad">
+    <view class="m-card block">
+      <view class="m-field">
+        <text class="m-field__label">门店名称</text>
+        <input class="m-field__input" value="{{form.name}}" bindinput="onName" />
+      </view>
+      <view class="m-field">
+        <text class="m-field__label">地址一</text>
+        <input class="m-field__input" value="{{form.addr1}}" placeholder="如：愚园路576弄47号1楼前门" bindinput="onAddr1" />
+      </view>
+      <view class="m-field">
+        <text class="m-field__label">地址二</text>
+        <input class="m-field__input" value="{{form.addr2}}" placeholder="没有可留空" bindinput="onAddr2" />
+      </view>
+      <view class="m-field">
+        <text class="m-field__label">地图地址</text>
+        <input class="m-field__input" value="{{form.address}}" placeholder="用于导航定位" bindinput="onAddress" />
+      </view>
+      <view class="m-field">
+        <text class="m-field__label">电话</text>
+        <input class="m-field__input" type="number" value="{{form.phone}}" bindinput="onPhone" />
+      </view>
+    </view>
+
+    <view class="m-card block">
+      <view class="m-field">
+        <text class="m-field__label">营业时间</text>
+        <input class="m-field__input" value="{{hours}}" placeholder="09:00 - 21:00" bindinput="onHours" />
+      </view>
+      <view class="m-field">
+        <text class="m-field__label">营业状态</text>
+        <view class="status-row">
+          <text class="{{shopOpen ? 'is-open' : 'is-closed'}}">{{shopOpen ? '营业中' : '已暂停营业'}}</text>
+          <switch checked="{{shopOpen}}" color="#5F735F" bindchange="onToggleOpen" />
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <text>订阅消息模板</text>
+      <text class="section__hint">在「小程序后台 → 订阅消息」申请后填入，留空则不发送</text>
+    </view>
+
+    <view class="m-card block">
+      <view class="m-field">
+        <text class="m-field__label">课前提醒</text>
+        <input class="m-field__input" value="{{tplRemind}}" placeholder="模板 ID" bindinput="onRemindTpl" />
+      </view>
+      <view class="m-field">
+        <text class="m-field__label">未到店提醒</text>
+        <input class="m-field__input" value="{{tplNoshow}}" placeholder="模板 ID" bindinput="onNoshowTpl" />
+      </view>
+    </view>
+
+    <view class="section">
+      <text>场馆环境</text>
+      <text class="section__hint">建议 750×500（3:2）· JPG / PNG · ≤2MB</text>
+    </view>
+
+    <view class="env m-card" wx:for="{{envs}}" wx:key="index">
+      <view class="env__cover" style="background:{{item.bg}}" data-index="{{index}}" bindtap="onPickEnv">
+        <image wx:if="{{item.imageUrl}}" class="env__img" src="{{item.imageUrl}}" mode="aspectFill" />
+        <view wx:else class="env__ph">＋ 上传</view>
+      </view>
+      <view class="env__body">
+        <input class="env__caption" value="{{item.caption}}" placeholder="图片说明，如：器械区" data-index="{{index}}" bindinput="onEnvCaption" />
+        <text class="env__del" data-index="{{index}}" bindtap="onRemoveEnv">删除</text>
+      </view>
+    </view>
+
+    <view class="add" bindtap="onAddEnv">＋ 添加一张环境图</view>
+  </view>
+
+  <view class="foot">
+    <view class="m-btn m-btn--primary" bindtap="onSave">{{saving ? '保存中…' : '保存门店资料'}}</view>
+  </view>
+</view>

@@ -1,0 +1,151 @@
+<view class="m-page">
+  <m-nav title="活动" showBack="{{true}}" />
+
+  <view class="seg-wrap">
+    <view class="seg">
+      <view class="seg__item {{tab === 0 ? 'is-on' : ''}}" data-tab="0" bindtap="onTab">首页 Banner</view>
+      <view class="seg__item {{tab === 1 ? 'is-on' : ''}}" data-tab="1" bindtap="onTab">活动详情页</view>
+    </view>
+  </view>
+
+  <view class="m-pad">
+    <!-- Banner 位 -->
+    <block wx:if="{{tab === 0}}">
+      <view class="tip">首页顶部轮播，保存后用户端刷新即生效</view>
+      <view class="m-empty" wx:if="{{!loading && banners.length === 0}}">还没有 Banner</view>
+
+      <view class="slot m-card" wx:for="{{banners}}" wx:key="id">
+        <view class="slot__cover" style="background:{{item.bg}}">
+          <image wx:if="{{item.imageUrl}}" class="slot__img" src="{{item.imageUrl}}" mode="aspectFill" />
+        </view>
+        <view class="slot__body">
+          <view class="slot__title">{{item.title || item.subtitle || '未命名'}}</view>
+          <view class="slot__meta">排序 {{item.sort}}</view>
+          <view class="slot__actions">
+            <text class="act" data-id="{{item.id}}" bindtap="onEdit">编辑</text>
+            <text class="act" data-id="{{item.id}}" bindtap="onToggle">{{item.status === 1 ? '停用' : '启用'}}</text>
+          </view>
+        </view>
+        <view class="m-chip slot__status {{item.status === 1 ? 'is-on' : 'is-off'}}">{{item.status === 1 ? '生效中' : '已停用'}}</view>
+      </view>
+    </block>
+
+    <!-- 活动详情 -->
+    <block wx:if="{{tab === 1}}">
+      <view class="tip">用户点开卡片后看到的页面，含标题、封面与正文</view>
+      <view class="m-empty" wx:if="{{!loading && activities.length === 0}}">还没有活动</view>
+
+      <view class="slot m-card" wx:for="{{activities}}" wx:key="id">
+        <view class="slot__cover">
+          <image wx:if="{{item.imageUrl}}" class="slot__img" src="{{item.imageUrl}}" mode="aspectFill" />
+        </view>
+        <view class="slot__body">
+          <view class="slot__title">{{item.title}}</view>
+          <view class="slot__meta">{{item.dateText || '长期'}} · {{item.tag || '无标签'}}</view>
+          <view class="slot__actions">
+            <text class="act" data-id="{{item.id}}" bindtap="onEditAct">编辑内容</text>
+          </view>
+        </view>
+        <view class="m-chip slot__status {{item.status === 1 ? 'is-on' : 'is-off'}}">{{item.status === 1 ? '展示中' : '已隐藏'}}</view>
+      </view>
+    </block>
+  </view>
+
+  <view class="add-fab" wx:if="{{tab === 0}}" bindtap="onAddBanner">＋</view>
+
+  <!-- Banner 编辑 -->
+  <view class="m-mask {{sheetVisible ? 'is-show' : ''}}" bindtap="closeSheet"></view>
+  <view class="m-sheet {{sheetVisible ? 'is-open' : ''}}" catchtap="noop">
+    <view class="m-sheet__handle"></view>
+    <view class="m-sheet__body">
+    <view class="m-title">{{editingId ? '编辑 Banner' : '新增 Banner'}}</view>
+
+    <view class="upload" style="background:{{form.bg}}" bindtap="onPickImage">
+      <image wx:if="{{form.imageUrl}}" class="upload__img" src="{{form.imageUrl}}" mode="aspectFill" />
+      <view wx:else class="upload__ph">＋ 上传图片</view>
+    </view>
+    <view class="up-hint">建议 750×422（16:9）· JPG / PNG · ≤2MB</view>
+
+    <view class="m-field">
+      <text class="m-field__label">标题</text>
+      <input class="m-field__input" value="{{form.title}}" maxlength="20" bindinput="onTitle" />
+    </view>
+    <view class="m-field">
+      <text class="m-field__label">副标题</text>
+      <input class="m-field__input" value="{{form.subtitle}}" bindinput="onSubtitle" />
+    </view>
+    <view class="m-field">
+      <text class="m-field__label">排序</text>
+      <input class="m-field__input" type="number" value="{{form.sort}}" bindinput="onSort" />
+    </view>
+    <view class="m-field">
+      <text class="m-field__label">开始</text>
+      <picker mode="date" value="{{form.startDate}}" bindchange="onStart">
+        <view class="m-field__input">{{form.startDate || '不限'}} ›</view>
+      </picker>
+    </view>
+    <view class="m-field">
+      <text class="m-field__label">结束</text>
+      <picker mode="date" value="{{form.endDate}}" bindchange="onEnd">
+        <view class="m-field__input">{{form.endDate || '不限'}} ›</view>
+      </picker>
+    </view>
+    <view class="m-field">
+      <text class="m-field__label">启用</text>
+      <switch checked="{{form.status === 1}}" color="#5F735F" bindchange="onStatus" />
+    </view>
+
+    
+    </view>
+    <view class="m-sheet__foot">
+      <view class="m-btn m-btn--primary sheet__btn" bindtap="onSave">{{saving ? '保存中…' : '保存并同步'}}</view>
+    </view>
+  </view>
+
+  <!-- 活动详情编辑 -->
+  <view class="m-mask {{actVisible ? 'is-show' : ''}}" bindtap="closeAct"></view>
+  <view class="m-sheet {{actVisible ? 'is-open' : ''}}" catchtap="noop">
+    <view class="m-sheet__handle"></view>
+    <view class="m-sheet__body">
+    <view class="m-title">编辑活动详情</view>
+
+    <view class="upload" bindtap="onPickActImage">
+      <image wx:if="{{actForm.imageUrl}}" class="upload__img" src="{{actForm.imageUrl}}" mode="aspectFill" />
+      <view wx:else class="upload__ph">＋ 上传封面</view>
+    </view>
+    <view class="up-hint">建议 1200×675（16:9）· JPG / PNG · ≤2MB</view>
+
+    <view class="m-field">
+      <text class="m-field__label">标题</text>
+      <input class="m-field__input" value="{{actForm.title}}" maxlength="30" bindinput="onActTitle" />
+    </view>
+    <view class="m-field">
+      <text class="m-field__label">副标题</text>
+      <input class="m-field__input" value="{{actForm.subtitle}}" bindinput="onActSubtitle" />
+    </view>
+    <view class="m-field">
+      <text class="m-field__label">标签</text>
+      <input class="m-field__input" value="{{actForm.tag}}" placeholder="如：12月限定" bindinput="onActTag" />
+    </view>
+    <view class="m-field">
+      <text class="m-field__label">日期文案</text>
+      <input class="m-field__input" value="{{actForm.dateText}}" placeholder="如：12.01 - 12.31" bindinput="onActDate" />
+    </view>
+    <view class="m-field m-field--col">
+      <text class="m-field__label">正文</text>
+      <textarea class="m-textarea" value="{{actForm.content}}" auto-height maxlength="2000" placeholder="空行会分段显示" bindinput="onActContent" />
+    </view>
+    <view class="m-field">
+      <text class="m-field__label">展示</text>
+      <switch checked="{{actForm.status === 1}}" color="#5F735F" bindchange="onActStatus" />
+    </view>
+
+    
+    </view>
+    <view class="m-sheet__foot">
+      <view class="m-btn m-btn--primary sheet__btn" bindtap="onSaveAct">{{saving ? '保存中…' : '保存并同步'}}</view>
+    </view>
+  </view>
+
+  <m-tabbar active="{{3}}" />
+</view>

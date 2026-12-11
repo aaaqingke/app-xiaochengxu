@@ -1,0 +1,17 @@
+<view class="tabbar {{hidden ? 'is-hidden' : ''}}">
+  <view
+    wx:for="{{list}}"
+    wx:key="pagePath"
+    class="tab {{selected === index ? 'is-active' : ''}}"
+    hover-class="tab--press"
+    hover-stay-time="90"
+    data-index="{{index}}"
+    bindtap="onTap"
+  >
+    <view class="tab__icon-wrap">
+      <view class="tab__pill"></view>
+      <image class="tab__icon" src="{{selected === index ? item.iconActive : item.icon}}" mode="aspectFit" />
+    </view>
+    <view class="tab__text">{{item.text}}</view>
+  </view>
+</view>

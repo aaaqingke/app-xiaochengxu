@@ -1,0 +1,171 @@
+<view class="m-page">
+  <view class="m-pad" wx:if="{{!admin}}">
+    <view class="login">
+      <view class="login__mark">ST ALIVE</view>
+      <view class="login__title">商家端</view>
+      <view class="login__sub">店长 / 教练 / 店员共用入口</view>
+
+      <view class="m-field">
+        <text class="m-field__label">账号</text>
+        <input class="m-field__input" value="{{account}}" placeholder="请输入账号" bindinput="onAccount" />
+      </view>
+      <view class="m-field">
+        <text class="m-field__label">密码</text>
+        <input class="m-field__input" value="{{password}}" password placeholder="请输入密码" bindinput="onPassword" />
+      </view>
+
+      <view class="m-btn m-btn--primary login__btn" bindtap="onLogin">{{loading ? '登录中…' : '登 录'}}</view>
+      <view class="login__tip">初始账号 admin / st123456</view>
+      <view class="login__check" bindtap="onSelfCheck">云函数连不上？点这里自检</view>
+      <view class="login__ver">build 2026-12-11 · v1.7</view>
+    </view>
+  </view>
+
+  <block wx:if="{{admin}}">
+    <view class="hero" style="padding-top: {{statusBarHeight + 12}}px">
+      <view class="hero__back" bindtap="onBack">
+        <view class="hero__arrow"></view>
+      </view>
+      <view class="hero__arch"></view>
+      <view class="hero__arch hero__arch--inner"></view>
+
+      <view class="hero__id">
+        <view class="hero__avatar">{{adminInitial}}</view>
+        <view class="hero__who">
+          <view class="hero__name">{{overview.adminName || '店长'}}<text class="hero__role">{{overview.roleName}}</text></view>
+          <view class="hero__store">{{overview.storeName}}</view>
+        </view>
+        <view class="hero__status {{shopOpen ? 'is-open' : 'is-closed'}}">{{shopOpen ? '营业中' : '已打烊'}}</view>
+      </view>
+
+      <view class="hero__date">{{overview.date}} · {{overview.shopHours}}</view>
+    </view>
+
+    <view class="m-pad body">
+      <view class="stats">
+        <view class="stat m-card" hover-class="stat--press" data-url="/packageMerchant/pages/courses/index" bindtap="onStatTap">
+          <view class="stat__num">{{overview.courseCount}}</view>
+          <view class="stat__label">今日课程</view>
+        </view>
+        <view class="stat m-card" hover-class="stat--press" data-url="/packageMerchant/pages/courses/index" bindtap="onStatTap">
+          <view class="stat__num">{{overview.upcomingCount + overview.ongoingCount}}</view>
+          <view class="stat__label">待上 / 进行中</view>
+        </view>
+        <view class="stat m-card" hover-class="stat--press" data-url="/packageMerchant/pages/bookings/index" bindtap="onStatTap">
+          <view class="stat__num">{{overview.pendingClasses}}</view>
+          <view class="stat__label">今日预约人次</view>
+        </view>
+        <view class="stat m-card" hover-class="stat--press" data-url="/packageMerchant/pages/bookings/index" bindtap="onStatTap">
+          <view class="stat__num">{{overview.pendingCheckin}}</view>
+          <view class="stat__label">待处理核销</view>
+          <view class="stat__dot" wx:if="{{overview.pendingCheckin > 0}}"></view>
+        </view>
+      </view>
+
+      <view class="section-title">
+        <text>快捷操作</text>
+        <view class="section-title__rule"></view>
+      </view>
+
+      <view class="quick">
+        <view class="quick__item" hover-class="quick--press" bindtap="goAddCourse">
+          <view class="quick__icon"><image src="/assets/tabbar-m/plus-on.png" mode="aspectFit" /></view>
+          <view class="quick__text">发布课程</view>
+        </view>
+        <view class="quick__item" hover-class="quick--press" bindtap="openCheckin">
+          <view class="quick__icon"><image src="/assets/tabbar-m/scan-on.png" mode="aspectFit" /></view>
+          <view class="quick__text">扫码核销</view>
+        </view>
+        <view class="quick__item" hover-class="quick--press" bindtap="goBookings">
+          <view class="quick__icon"><image src="/assets/tabbar-m/list-on.png" mode="aspectFit" /></view>
+          <view class="quick__text">预约名单</view>
+        </view>
+        <view class="quick__item" hover-class="quick--press" bindtap="goMembers">
+          <view class="quick__icon"><image src="/assets/tabbar-m/group-on.png" mode="aspectFit" /></view>
+          <view class="quick__text">用户管理</view>
+        </view>
+      </view>
+
+      <view class="section-title">
+        <text>管理</text>
+        <view class="section-title__rule"></view>
+      </view>
+
+      <view class="menu m-card">
+        <view class="menu__row" hover-class="menu--press" bindtap="goCourses">
+          <image class="menu__icon" src="/assets/tabbar-m/calendar-on.png" mode="aspectFit" />
+          <text class="menu__text">课表管理</text>
+          <text class="menu__sub">排课 · 取消 · 改教练</text>
+          <text class="menu__arrow">›</text>
+        </view>
+        <view class="menu__row" hover-class="menu--press" bindtap="goMembers">
+          <image class="menu__icon" src="/assets/tabbar-m/group-on.png" mode="aspectFit" />
+          <text class="menu__text">会员管理</text>
+          <text class="menu__sub">搜手机号 · 充值 · 降级</text>
+          <text class="menu__arrow">›</text>
+        </view>
+        <view class="menu__row" hover-class="menu--press" bindtap="goTeachers">
+          <image class="menu__icon" src="/assets/tabbar-m/user-on.png" mode="aspectFit" />
+          <text class="menu__text">教练管理</text>
+          <text class="menu__sub">头像 · 简介 · 增删</text>
+          <text class="menu__arrow">›</text>
+        </view>
+        <view class="menu__row" hover-class="menu--press" bindtap="goActivities">
+          <image class="menu__icon" src="/assets/tabbar-m/ticket-on.png" mode="aspectFit" />
+          <text class="menu__text">活动 / 轮播</text>
+          <text class="menu__sub">首页海报与活动</text>
+          <text class="menu__arrow">›</text>
+        </view>
+      </view>
+
+      <view class="section-title">
+        <text>店铺设置</text>
+        <view class="section-title__rule"></view>
+      </view>
+
+      <view class="menu m-card">
+        <view class="menu__row" hover-class="menu--press" bindtap="goShop">
+          <image class="menu__icon" src="/assets/tabbar-m/store-on.png" mode="aspectFit" />
+          <text class="menu__text">门店信息</text>
+          <text class="menu__sub">地址 · 电话 · 环境</text>
+          <text class="menu__arrow">›</text>
+        </view>
+        <view class="menu__row">
+          <image class="menu__icon" src="/assets/tabbar-m/home-on.png" mode="aspectFit" />
+          <text class="menu__text">营业状态</text>
+          <text class="menu__sub">{{shopOpen ? '正常营业' : '已暂停营业'}}</text>
+          <switch class="menu__switch" checked="{{shopOpen}}" color="#5F735F" bindchange="onToggleOpen" />
+        </view>
+      </view>
+
+      <view class="foot">下拉可刷新数据</view>
+    </view>
+  </block>
+
+  <!-- 核销 -->
+  <view class="m-mask {{checkinVisible ? 'is-show' : ''}}" bindtap="closeCheckin"></view>
+  <view class="m-sheet {{checkinVisible ? 'is-open' : ''}}" catchtap="noop">
+    <view class="m-sheet__handle"></view>
+    <view class="m-sheet__body">
+      <view class="m-title">核销到课</view>
+      <view class="m-sub">输入会员手机号后四位</view>
+
+      <view class="tail">
+        <input class="tail__input" type="number" maxlength="4" value="{{phoneTail}}" placeholder="0000" bindinput="onTailInput" />
+      </view>
+
+      <view class="cand" wx:for="{{candidates}}" wx:key="bookingId" data-id="{{item.bookingId}}" bindtap="onPickCandidate">
+        <view class="cand__left">
+          <view class="cand__name">{{item.nickname}}</view>
+          <view class="cand__meta">{{item.timeText}} · {{item.courseTitle}}</view>
+        </view>
+        <view class="cand__phone">{{item.phoneMasked}}</view>
+      </view>
+    </view>
+    <view class="m-sheet__foot">
+      <view class="m-btn m-btn--primary" bindtap="onCheckin">{{checking ? '核销中…' : '查找并核销'}}</view>
+    </view>
+  </view>
+
+  <m-tabbar active="{{0}}" />
+</view>

@@ -1,0 +1,175 @@
+page {
+  --m-primary: #5F735F;
+  --m-primary-bg: #E9EFE7;
+  --m-danger: #B85C57;
+  --m-danger-bg: #F6EAE8;
+  --m-success: #4F7A5E;
+  --m-text1: #23211F;
+  --m-text2: #6B6661;
+  --m-text3: #9C968E;
+  --m-bg: #F6F3EE;
+  --m-card: #FFFFFF;
+  --m-line: #E7E1D8;
+
+  background: var(--m-bg);
+  color: var(--m-text1);
+  font-size: 28rpx;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+}
+
+.m-page {
+  min-height: 100vh;
+  background: var(--m-bg);
+  padding-bottom: 160rpx;
+}
+
+.m-pad {
+  padding-left: 32rpx;
+  padding-right: 32rpx;
+}
+
+.m-card {
+  background: var(--m-card);
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.m-title {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.m-sub {
+  font-size: 24rpx;
+  color: var(--m-text3);
+}
+
+.m-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.m-btn--primary {
+  background: var(--m-primary);
+  color: #fff;
+}
+
+.m-btn--ghost {
+  background: #fff;
+  border: 1rpx solid var(--m-primary);
+  color: var(--m-primary);
+}
+
+.m-btn--disabled {
+  background: #E5E6EB;
+  color: #A9AEB8;
+}
+
+.m-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 44rpx;
+  padding: 0 16rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+}
+
+.m-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(31, 35, 41, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  z-index: 1100;
+}
+
+.m-mask.is-show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.m-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1110;
+  background: #fff;
+  border-radius: 24rpx 24rpx 0 0;
+  transform: translateY(110%);
+  transition: transform 0.26s cubic-bezier(0.22, 0.61, 0.36, 1);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+}
+
+.m-sheet.is-open {
+  transform: translateY(0);
+}
+
+.m-sheet__handle {
+  flex: none;
+  width: 72rpx;
+  height: 8rpx;
+  border-radius: 4rpx;
+  background: var(--m-line);
+  margin: 20rpx auto 12rpx;
+}
+
+/* 中间滚动区：只有这里滚动，按钮永远在底部 */
+.m-sheet__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 4rpx 32rpx 8rpx;
+}
+
+.m-sheet__foot {
+  flex: none;
+  padding: 16rpx 32rpx calc(20rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1rpx solid var(--m-line);
+}
+
+.m-field {
+  display: flex;
+  align-items: center;
+  min-height: 96rpx;
+  border-bottom: 1rpx solid var(--m-line);
+}
+
+.m-field__label {
+  width: 160rpx;
+  font-size: 26rpx;
+  color: var(--m-text2);
+  flex-shrink: 0;
+}
+
+.m-field__input {
+  flex: 1;
+  font-size: 28rpx;
+}
+
+.m-empty {
+  padding: 120rpx 0;
+  text-align: center;
+  font-size: 26rpx;
+  color: var(--m-text3);
+}
+
+/* 兜底：任何弹层都必须在底部导航之上 */
+.m-mask { z-index: 1100; }
+.m-sheet { z-index: 1110; }

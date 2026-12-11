@@ -1,0 +1,9 @@
+<view class="nav {{transparent ? 'nav--transparent' : ''}}" style="padding-top:{{statusBarHeight}}px;">
+  <view class="nav__bar" style="height:{{navHeight}}px;">
+    <view wx:if="{{showBack}}" class="nav__back" bindtap="onBack">
+      <view class="nav__arrow"></view>
+    </view>
+    <view class="nav__title {{transparent ? 'nav__title--light' : ''}}">{{title}}</view>
+  </view>
+</view>
+<view wx:if="{{placeholder}}" style="height:{{statusBarHeight + navHeight}}px;"></view>

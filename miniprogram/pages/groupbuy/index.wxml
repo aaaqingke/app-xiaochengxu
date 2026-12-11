@@ -1,0 +1,29 @@
+<view class="page gb">
+  <nav-bar title="美团团购" showBack="{{true}}" />
+
+  <view class="pad">
+    <view class="card">
+      <view class="card__title">ST Alive 普拉提工作室</view>
+      <view class="card__sub">到店体验 · 限时团购</view>
+
+      <image
+        class="qr"
+        src="/assets/meituan-qr.png"
+        mode="aspectFit"
+        show-menu-by-longpress
+      />
+
+      <view class="tip">长按二维码 →「识别图中二维码」</view>
+      <view class="tip tip--muted">识别不出的话，保存图片后用微信「扫一扫」</view>
+
+      <view class="btn" bindtap="onCopy">复制团购链接</view>
+    </view>
+
+    <view class="note">
+      <view class="note__title">使用说明</view>
+      <view class="note__item">· 团购券需到店核销，使用前请提前预约。</view>
+      <view class="note__item">· 团购课时与会员课时不通用，具体以美团团购页说明为准。</view>
+      <view class="note__item">· 如需改期，请提前 2 小时联系门店。</view>
+    </view>
+  </view>
+</view>

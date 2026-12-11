@@ -1,0 +1,54 @@
+<view class="page bookings">
+  <nav-bar title="我的预约" showBack="{{true}}" />
+
+  <view class="tabs pad">
+    <view
+      class="tab {{active === item.key ? 'is-active' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="onTab"
+    >
+      <text>{{item.label}}</text>
+      <view class="tab__line" wx:if="{{active === item.key}}"></view>
+    </view>
+    <view class="tabs__quota">本月可取消 {{quota.remaining}}/{{quota.limit}}</view>
+  </view>
+
+  <view class="pad">
+    <view class="empty" wx:if="{{!loading && list.length === 0}}">
+      <view class="empty__mark"></view>
+      <view class="empty__text">还没有预约记录</view>
+      <view class="empty__btn" bindtap="onGoSchedule">去约课</view>
+    </view>
+
+    <view
+      class="item"
+      wx:for="{{list}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onItemTap"
+    >
+      <view class="item__head">
+        <view class="item__title">{{item.courseTitle}}</view>
+        <view class="pill status--{{item.status}}">{{item.statusText}}</view>
+      </view>
+      <view class="item__time">{{item.courseDate}} {{item.timeText}}</view>
+      <view class="item__meta">
+        <text>授课老师 {{item.teacherName}}</text>
+        <text class="item__hours">消耗 {{item.hoursConsumed}} 课时</text>
+      </view>
+      <view class="item__no">预约单号 {{item.bookingNo}}</view>
+
+      <view class="item__actions" wx:if="{{item.status === 1}}">
+        <view
+          wx:if="{{item.canCancel}}"
+          class="item__cancel"
+          data-id="{{item.id}}"
+          catchtap="onCancel"
+        >取消预约</view>
+        <view wx:else class="item__block">{{item.cancelBlock}}</view>
+      </view>
+    </view>
+  </view>
+</view>

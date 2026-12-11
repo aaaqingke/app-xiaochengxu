@@ -1,0 +1,93 @@
+<m-nav title="我的" showBack="{{true}}" />
+<view class="m-page">
+  <view class="head">
+    <view class="head__name">{{admin.name || '—'}}</view>
+    <view class="head__sub">{{admin.account}} · {{admin.role === 1 ? '店长' : admin.role === 2 ? '教练' : '店员'}}</view>
+  </view>
+
+  <view class="m-pad">
+    <view class="m-card block">
+      <view class="block__title">我的权限</view>
+      <view class="perms">
+        <view class="perm" wx:for="{{permissions}}" wx:key="key">{{item.label}}</view>
+      </view>
+    </view>
+
+    <view class="m-card block" wx:if="{{canTeacher}}" bindtap="goTeachers">
+      <view class="row">
+        <text>教练管理</text>
+        <text class="row__arrow">›</text>
+      </view>
+    </view>
+
+    <view class="m-card block" wx:if="{{canShop}}" bindtap="goShop">
+      <view class="row">
+        <text>门店资料</text>
+        <text class="row__arrow">›</text>
+      </view>
+    </view>
+
+    <view class="m-card block" wx:if="{{canShop}}">
+      <view class="block__title">员工账号</view>
+
+      <view class="staff" wx:for="{{staffList}}" wx:key="id">
+        <view class="staff__avatar">{{item.name[0]}}</view>
+        <view class="staff__body">
+          <view class="staff__name">{{item.name}}</view>
+          <view class="staff__account">{{item.account}}</view>
+        </view>
+        <view class="staff__role {{item.role === 1 ? 'is-boss' : ''}}">{{item.roleName}}</view>
+      </view>
+
+      <view class="staff-add" bindtap="openStaff">
+        <text class="staff-add__plus">＋</text>
+        <text>新建员工账号</text>
+      </view>
+    </view>
+
+    <view class="m-card block" bindtap="onBackToUser">
+      <view class="row">
+        <text>返回用户端</text>
+        <text class="row__arrow">›</text>
+      </view>
+    </view>
+
+    <view class="logout" bindtap="onLogout">退出登录</view>
+    <view class="ver" bindtap="onVersionTap">ST Alive 商家端 v1.6</view>
+  </view>
+
+  <view class="m-mask {{staffVisible ? 'is-show' : ''}}" bindtap="closeStaff"></view>
+  <view class="m-sheet {{staffVisible ? 'is-open' : ''}}" catchtap="noop">
+    <view class="m-sheet__handle"></view>
+    <view class="m-sheet__body">
+      <view class="m-title">新建员工账号</view>
+
+      <view class="m-field">
+        <text class="m-field__label">账号</text>
+        <input class="m-field__input" value="{{staffForm.account}}" placeholder="字母数字，3-20 位" bindinput="onStaffAccount" />
+      </view>
+      <view class="m-field">
+        <text class="m-field__label">姓名</text>
+        <input class="m-field__input" value="{{staffForm.name}}" placeholder="如：小张" bindinput="onStaffName" />
+      </view>
+      <view class="m-field">
+        <text class="m-field__label">角色</text>
+        <view class="seg">
+          <view class="seg__item {{staffForm.role === 3 ? 'is-on' : ''}}" data-role="3" bindtap="onStaffRole">店员</view>
+          <view class="seg__item {{staffForm.role === 2 ? 'is-on' : ''}}" data-role="2" bindtap="onStaffRole">教练</view>
+          <view class="seg__item {{staffForm.role === 1 ? 'is-on' : ''}}" data-role="1" bindtap="onStaffRole">店长</view>
+        </view>
+      </view>
+      <view class="m-field">
+        <text class="m-field__label">初始密码</text>
+        <input class="m-field__input" value="{{staffForm.password}}" placeholder="至少 6 位" bindinput="onStaffPassword" />
+      </view>
+      <view class="staff-tip">创建后把账号和密码给到店员，登录后只能看到自己的课程名单</view>
+    </view>
+    <view class="m-sheet__foot">
+      <view class="m-btn m-btn--primary" bindtap="createStaff">{{creating ? '创建中…' : '创建账号'}}</view>
+    </view>
+  </view>
+
+  <m-tabbar active="{{4}}" />
+</view>

@@ -1,0 +1,56 @@
+<view class="page detail">
+  <nav-bar title="预约详情" showBack="{{true}}" />
+
+  <block wx:if="{{booking}}">
+    <view class="pad">
+      <view class="hero hero--{{booking.status}}">
+        <view class="hero__status">{{booking.statusText}}</view>
+        <view class="hero__title">{{booking.courseTitle}}</view>
+        <view class="hero__time">{{booking.courseDate}} {{booking.timeText}}</view>
+      </view>
+
+      <view class="card info">
+        <view class="row">
+          <text class="row__label">授课老师</text>
+          <text class="row__value">{{booking.teacherName || '—'}}</text>
+        </view>
+        <view class="row">
+          <text class="row__label">消耗课时</text>
+          <text class="row__value">{{booking.hoursConsumed}} 次</text>
+        </view>
+        <view class="row" wx:if="{{booking.hoursRefunded}}">
+          <text class="row__label">已退课时</text>
+          <text class="row__value">{{booking.hoursRefunded}} 次</text>
+        </view>
+        <view class="row">
+          <text class="row__label">预约单号</text>
+          <text class="row__value">{{booking.bookingNo}}</text>
+        </view>
+        <view class="row">
+          <text class="row__label">预约时间</text>
+          <text class="row__value">{{booking.bookedText}}</text>
+        </view>
+        <view class="row" wx:if="{{booking.cancelledText}}">
+          <text class="row__label">取消时间</text>
+          <text class="row__value">{{booking.cancelledText}}</text>
+        </view>
+      </view>
+
+      <view class="card cancel" wx:if="{{booking.status === 1}}">
+        <view class="cancel__rule">
+          开课前 {{booking.rules.cancelDeadlineHours}} 小时可取消 · 本月剩余 {{booking.quota.remaining}} 次
+        </view>
+        <view wx:if="{{booking.canCancel}}" class="btn btn--ghost cancel__btn" bindtap="onCancel">
+          {{cancelling ? '处理中…' : '取消预约'}}
+        </view>
+        <view wx:else class="cancel__block">{{booking.cancelBlock}}</view>
+      </view>
+
+      <view class="link" bindtap="onRules">查看取消与违约规则 ›</view>
+
+      <view class="link link--muted" bindtap="onGoSchedule">继续约课 ›</view>
+    </view>
+  </block>
+
+  <view class="loading" wx:if="{{loading}}">加载中…</view>
+</view>

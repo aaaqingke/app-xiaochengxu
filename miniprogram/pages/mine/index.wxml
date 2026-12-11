@@ -1,0 +1,125 @@
+<view class="page mine">
+  <nav-bar title="个人中心" />
+
+  <!-- 加载中 -->
+  <view class="skeleton" wx:if="{{loading}}">
+    <view class="skeleton__avatar"></view>
+    <view class="skeleton__line" style="width: 40%"></view>
+    <view class="skeleton__card"></view>
+  </view>
+
+  <!-- 加载失败 -->
+  <view class="error" wx:elif="{{loadError}}">
+    <view class="error__text">{{loadError}}</view>
+    <view class="error__btn" bindtap="onRetry">点击重试</view>
+  </view>
+
+  <block wx:else>
+    <view class="hero">
+      <view class="hero__stat">
+        <view class="hero__num">{{totalDays}}</view>
+        <view class="hero__label">累计天数</view>
+      </view>
+
+      <view class="hero__avatar" bindtap="onEditProfile">
+        <image wx:if="{{avatarUrl}}" class="hero__img" src="{{avatarUrl}}" mode="aspectFill" />
+        <text wx:else class="hero__initial">{{avatarText}}</text>
+      </view>
+
+      <view class="hero__stat">
+        <view class="hero__num">{{totalTimes}}</view>
+        <view class="hero__label">累计训练次数/次</view>
+      </view>
+    </view>
+
+    <view class="profile">
+      <view class="profile__name">{{nickname}}</view>
+      <block wx:if="{{phoneAuthorized}}">
+        <view class="profile__phone">{{phoneMasked}}</view>
+      </block>
+      <button wx:else class="profile__auth" open-type="getPhoneNumber" bindgetphonenumber="onGetPhone">
+        授权手机号
+      </button>
+    </view>
+
+    <!-- 课时卡 -->
+    <view class="pad">
+      <view class="hours" bindtap="onHours">
+        <view class="hours__left">
+          <view class="hours__label">剩余课时</view>
+          <view class="hours__value">
+            <text class="hours__num">{{remainingHours}}</text>
+            <text class="hours__unit">次</text>
+          </view>
+        </view>
+        <view class="hours__right">
+          <view class="pill hours__level" style="border-color:{{memberLevel.badgeColor}};color:{{memberLevel.badgeColor}}">{{memberLevel.name}}</view>
+          <view class="hours__arrow">›</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 本月 -->
+    <view class="pad">
+      <view class="card month">
+        <view class="month__head">
+          <text class="month__title">本月</text>
+        </view>
+        <view class="month__body">
+          <view class="month__cell">
+            <view class="month__num">{{month.times}}</view>
+            <view class="month__label">训练次数</view>
+          </view>
+          <view class="month__cell">
+            <view class="month__num">{{month.days}}</view>
+            <view class="month__label">训练天数</view>
+          </view>
+          <view class="month__cell">
+            <view class="month__num">{{month.duration}}</view>
+            <view class="month__label">训练时长/分钟</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 功能 -->
+    <view class="pad">
+      <view class="card panel">
+        <view class="panel__title">个人中心</view>
+        <view class="grid">
+          <view class="grid__item" wx:for="{{grid}}" wx:key="key" data-key="{{item.key}}" hover-class="grid__item--press" hover-stay-time="80" bindtap="onGridTap">
+            <view class="grid__icon">
+              <image class="grid__icon-img" src="{{item.icon}}" mode="aspectFit" />
+            </view>
+            <view class="grid__text">{{item.text}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="pad">
+      <view class="card panel">
+        <view class="panel__title">场馆服务</view>
+        <view class="grid">
+          <view class="grid__item" wx:for="{{services}}" wx:key="key" data-key="{{item.key}}" hover-class="grid__item--press" hover-stay-time="80" bindtap="onServiceTap">
+            <view class="grid__icon">
+              <image class="grid__icon-img" src="{{item.icon}}" mode="aspectFit" />
+            </view>
+            <view class="grid__text">{{item.text}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="pad">
+      <view class="card panel">
+        <view class="linkrow" bindtap="onRules">
+          <text>取消与违约规则</text>
+          <text class="linkrow__arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="version" bindtap="onVersionTap">{{version}}</view>
+  </block>
+</view>

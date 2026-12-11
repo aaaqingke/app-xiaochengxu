@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "教练管理",
+  "navigationBarBackgroundColor": "#5F735F",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "m-nav": "/packageMerchant/components/nav/index"
+  }
+}

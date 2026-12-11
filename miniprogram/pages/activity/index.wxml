@@ -1,0 +1,38 @@
+<view class="page activity">
+  <nav-bar showBack="{{true}}" transparent="{{true}}" placeholder="{{false}}" />
+
+  <view class="hero" style="background:{{activity ? activity.bg : '#E7E1D6'}}">
+    <image wx:if="{{activity.imageUrl}}" class="hero__img" src="{{activity.imageUrl}}" mode="aspectFill" />
+    <view class="hero__scrim"></view>
+    <view class="hero__copy" wx:if="{{activity.tag}}">
+      <view class="hero__tag">{{activity.tag}}</view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{!loading && !activity}}">
+    <view class="empty__title">活动不存在或已下架</view>
+    <view class="empty__hint">可能已经结束，去看看其他课程吧</view>
+    <view class="empty__btn" bindtap="onCta">去约课</view>
+  </view>
+
+  <view class="sheet" wx:if="{{activity}}">
+    <view class="title">{{activity.title}}</view>
+    <view class="meta">
+      <text wx:if="{{activity.dateText}}">{{activity.dateText}}</text>
+      <text wx:if="{{activity.subtitle}}" class="meta__sub">{{activity.subtitle}}</text>
+    </view>
+
+    <view class="content">
+      <block wx:for="{{paragraphs}}" wx:key="index">
+        <view class="para" wx:if="{{item}}">{{item}}</view>
+        <view class="gap" wx:else></view>
+      </block>
+    </view>
+
+    <view class="tip">名额有限，建议提前 1-2 天预约</view>
+  </view>
+
+  <view class="bottom" wx:if="{{activity}}">
+    <view class="btn" bindtap="onCta">{{activity.ctaText || '去约课'}}</view>
+  </view>
+</view>

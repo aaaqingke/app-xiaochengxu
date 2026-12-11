@@ -1,0 +1,145 @@
+@import '../../styles/theme.wxss';
+
+.week {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx 0;
+  background: var(--m-primary);
+  color: #fff;
+}
+.week__nav {
+  padding: 0 32rpx;
+  font-size: 36rpx;
+}
+.week__label {
+  font-size: 26rpx;
+}
+.days {
+  display: flex;
+  background: #fff;
+  padding: 16rpx 8rpx;
+}
+.day {
+  flex: 1;
+  text-align: center;
+  padding: 10rpx 0;
+  border-radius: 12rpx;
+  color: var(--m-text2);
+}
+.day.is-active {
+  background: var(--m-primary-bg);
+  color: var(--m-primary);
+}
+.day__week {
+  font-size: 20rpx;
+}
+.day__num {
+  margin-top: 4rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.seed {
+  display: inline-block;
+  margin-top: 32rpx;
+  padding: 16rpx 40rpx;
+  border-radius: 44rpx;
+  background: var(--m-primary);
+  color: #fff;
+  font-size: 26rpx;
+}
+.course {
+  margin-top: 20rpx;
+}
+.course__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.course__time {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--m-primary);
+}
+.course__status.is-on {
+  background: #E8F6EF;
+  color: var(--m-success);
+}
+.course__status.is-off {
+  background: var(--m-danger-bg);
+  color: var(--m-danger);
+}
+.course__status.is-draft {
+  background: #F2F3F5;
+  color: var(--m-text3);
+}
+.course__title {
+  margin-top: 10rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+.course__meta {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: var(--m-text3);
+}
+.course__actions {
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid var(--m-line);
+  display: flex;
+  justify-content: flex-end;
+}
+.act {
+  font-size: 24rpx;
+  color: var(--m-primary);
+  margin-left: 32rpx;
+}
+.act--danger {
+  color: var(--m-danger);
+}
+.fab {
+  position: fixed;
+  right: 40rpx;
+  bottom: 140rpx;
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: var(--m-primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  box-shadow: 0 8rpx 24rpx rgba(43, 109, 229, 0.35);
+  z-index: 550;
+}
+.sheet__btn {
+  margin-top: 32rpx;
+}
+
+.act--locked {
+  color: var(--m-text3);
+  font-size: 22rpx;
+}
+
+.export-btn {
+  position: fixed;
+  left: 40rpx;
+  bottom: 140rpx;
+  padding: 14rpx 30rpx;
+  border-radius: 40rpx;
+  background: #fff;
+  color: var(--m-primary);
+  font-size: 23rpx;
+  box-shadow: 0 8rpx 24rpx rgba(95, 115, 95, 0.18);
+  z-index: 400;
+}
+.poster-canvas {
+  position: fixed;
+  left: -2000rpx;
+  top: 0;
+  width: 750px;
+  height: 1200px;
+}
