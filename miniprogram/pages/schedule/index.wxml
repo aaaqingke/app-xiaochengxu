@@ -41,9 +41,6 @@
     </view>
   </scroll-view>
 
-
-  </view>
-
   <!-- 课程列表 -->
   <view class="list pad">
     <view class="list__head">{{dateLabel}} · 共 {{courses.length}} 节</view>
