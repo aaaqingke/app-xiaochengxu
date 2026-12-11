@@ -124,3 +124,15 @@ page {
 page {
   --m-bg: #F6F3EE;
 }
+
+/* ===== 卡片悬停浮起（全局）===== */
+.info, .prod, .hours, .month, .panel, .course, .pa-group, .linkrow, .card {
+  transition: transform 180ms cubic-bezier(0.22, 0.61, 0.36, 1),
+              box-shadow 180ms ease-out;
+  will-change: transform;
+}
+.info:active, .prod:active, .hours:active, .month:active,
+.panel:active, .course:active, .pa-group:active, .linkrow:active, .card:active {
+  transform: translateY(-4rpx);
+  box-shadow: 0 14rpx 32rpx rgba(46, 43, 40, 0.12);
+}
