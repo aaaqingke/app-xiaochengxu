@@ -519,4 +519,4 @@
 .info__title { margin-top: 6rpx; }
 
 /* 场馆卡与 banner 的间距（覆盖之前被清零的 margin） */
-.info { margin-top: 24rpx !important; }
+.info { margin-top: 40rpx !important; }
