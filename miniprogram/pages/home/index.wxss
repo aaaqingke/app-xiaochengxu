@@ -558,3 +558,12 @@
 .prod { padding: 6rpx; }
 .prod__cover { width: 148rpx; height: 148rpx; }
 .teachers { margin-top: 0 !important; }
+
+/* 课程卡放大一点 */
+.prod { width: 520rpx; padding: 10rpx; border-radius: 24rpx; }
+.prod__cover { width: 172rpx; height: 172rpx; border-radius: 16rpx; }
+.prod__name { font-size: 30rpx; }
+.prod__validity { margin-top: 6rpx; font-size: 22rpx; }
+.prod__price { font-size: 38rpx; }
+.prod__btn { padding: 10rpx 30rpx; font-size: 26rpx; }
+.prods { height: 196rpx !important; }
