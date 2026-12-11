@@ -371,3 +371,8 @@
 .panel { margin: 0; padding: 20rpx 24rpx 8rpx; }
 .panel__title { margin-bottom: 10rpx; font-size: 24rpx; }
 .hours { margin: 0; padding: 20rpx 24rpx; }
+
+/* 场馆服务左对齐 */
+.grid { justify-content: flex-start; }
+.grid__item { width: auto; min-width: 140rpx; margin-right: 44rpx; }
+.grid__item:last-child { margin-right: 0; }

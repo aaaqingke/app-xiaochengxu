@@ -29,16 +29,7 @@
       </block>
       <button wx:else class="hero2__auth" open-type="getPhoneNumber" bindgetphonenumber="onGetPhone">授权手机号</button>
 
-      <view class="hero2__stats">
-        <view class="hero2__cell">
-          <view class="hero2__num">{{totalDays}}</view>
-          <view class="hero2__label">累计天数</view>
-        </view>
-        <view class="hero2__split"></view>
-        <view class="hero2__cell">
-          <view class="hero2__num">{{totalTimes}}</view>
-          <view class="hero2__label">累计训练/次</view>
-        </view>
+      
       </view>
     </view>
     <!-- 课时卡 -->

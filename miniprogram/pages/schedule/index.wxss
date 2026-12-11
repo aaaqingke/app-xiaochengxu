@@ -603,3 +603,8 @@
 .space-bar { position: fixed; left: 0; right: 0; bottom: 120rpx; margin: 0 32rpx; padding: 24rpx 32rpx; background: #fff; border-radius: 24rpx; box-shadow: 0 12rpx 36rpx rgba(46,43,40,.12); display: flex; align-items: center; justify-content: space-between; z-index: 50; }
 .space-bar__info { font-size: 24rpx; color: var(--c-text2); }
 .space-bar__btn { padding: 16rpx 40rpx; border-radius: 36rpx; background: var(--c-primary); color: #fff; font-size: 24rpx; }
+
+/* 场地 Tab：地址与时段整体下移，留出呼吸 */
+.room-tabs { margin: 28rpx 0 20rpx; }
+.slot-grid { margin-top: 4rpx; }
+.slot-tip { margin-top: 12rpx; }
