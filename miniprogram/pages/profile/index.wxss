@@ -37,7 +37,7 @@
 .card {
   background: #fff;
   border-radius: var(--r-card);
-  padding: 0 28rpx;
+  padding: 0 32rpx;
 }
 .field {
   display: flex;
@@ -59,8 +59,8 @@
 
 .seg { flex: 1; display: flex; justify-content: flex-end; }
 .seg__item {
-  padding: 8rpx 26rpx;
-  margin-left: 12rpx;
+  padding: 8rpx 24rpx;
+  margin-left: 16rpx;
   border-radius: 30rpx;
   background: #F7F4EE;
   color: var(--c-text3);
@@ -81,13 +81,13 @@
 .stepper__num { margin: 0 24rpx; font-size: 26rpx; font-weight: 600; }
 
 .section-title {
-  margin: 36rpx 0 18rpx;
+  margin: 40rpx 0 16rpx;
   font-size: 26rpx;
   font-weight: 600;
 }
 .chips { display: flex; flex-wrap: wrap; }
 .chip {
-  padding: 12rpx 28rpx;
+  padding: 16rpx 32rpx;
   margin: 0 16rpx 16rpx 0;
   border-radius: 30rpx;
   background: #fff;

@@ -36,6 +36,6 @@
   transform: translateY(-2rpx) scale(1.06);
 }
 .tab__text {
-  margin-top: 6rpx;
+  margin-top: 8rpx;
   font-size: 20rpx;
 }

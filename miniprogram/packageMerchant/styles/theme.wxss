@@ -134,7 +134,7 @@ page {
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
-  padding: 4rpx 32rpx 8rpx;
+  padding: 8rpx 32rpx 8rpx;
 }
 
 .m-sheet__foot {
@@ -178,8 +178,8 @@ page {
 .seg { flex: 1; display: flex; justify-content: flex-end; align-items: center; }
 .seg__item {
   min-width: 96rpx;
-  padding: 10rpx 24rpx;
-  margin-left: 12rpx;
+  padding: 8rpx 24rpx;
+  margin-left: 16rpx;
   border-radius: 30rpx;
   background: #F4F1EB;
   color: var(--m-text3);

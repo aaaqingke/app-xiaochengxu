@@ -25,7 +25,7 @@
 }
 .hero__tag {
   display: inline-block;
-  padding: 8rpx 22rpx;
+  padding: 8rpx 24rpx;
   border-radius: 8rpx;
   background: rgba(250, 248, 245, 0.9);
   color: var(--c-primary);
@@ -41,7 +41,7 @@
   font-weight: 600;
 }
 .empty__hint {
-  margin-top: 12rpx;
+  margin-top: 16rpx;
   font-size: 24rpx;
   color: var(--c-text3);
 }
@@ -75,11 +75,11 @@
   color: var(--c-primary);
 }
 .meta__sub {
-  margin-top: 6rpx;
+  margin-top: 8rpx;
   color: var(--c-text3);
 }
 .content {
-  margin-top: 36rpx;
+  margin-top: 40rpx;
 }
 .para {
   font-size: 28rpx;

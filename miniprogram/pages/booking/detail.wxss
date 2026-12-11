@@ -3,7 +3,7 @@
 }
 .hero {
   margin-top: 24rpx;
-  padding: 36rpx 32rpx;
+  padding: 40rpx 32rpx;
   border-radius: var(--r-card);
   background: var(--c-primary-bg);
 }
@@ -27,13 +27,13 @@
   color: var(--c-danger);
 }
 .hero__title {
-  margin-top: 12rpx;
+  margin-top: 16rpx;
   font-size: 36rpx;
   font-weight: 600;
   line-height: 1.4;
 }
 .hero__time {
-  margin-top: 10rpx;
+  margin-top: 8rpx;
   font-size: 24rpx;
   color: var(--c-text2);
 }
@@ -88,7 +88,7 @@
   color: var(--c-primary);
 }
 .link--muted {
-  margin-top: 20rpx;
+  margin-top: 24rpx;
   color: var(--c-text3);
 }
 .loading {

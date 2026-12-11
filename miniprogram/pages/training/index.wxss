@@ -1,4 +1,4 @@
-.page { padding-bottom: 60rpx; }
+.page { padding-bottom: 64rpx; }
 
 .loading { padding: 160rpx 32rpx; text-align: center; }
 .loading__grid {
@@ -13,20 +13,20 @@
 .error { padding: 200rpx 40rpx; text-align: center; }
 .error__text { font-size: 26rpx; color: var(--c-text3); }
 .error__btn {
-  display: inline-block; margin-top: 28rpx; padding: 14rpx 44rpx;
+  display: inline-block; margin-top: 32rpx; padding: 16rpx 48rpx;
   border-radius: 40rpx; border: 1rpx solid var(--c-primary); color: var(--c-primary); font-size: 24rpx;
 }
 
 .cal {
   background: #fff;
   border-radius: 24rpx;
-  padding: 28rpx 20rpx 20rpx;
+  padding: 32rpx 24rpx 24rpx;
 }
 .cal__head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 12rpx 20rpx;
+  padding: 0 16rpx 24rpx;
 }
 .cal__title { font-size: 30rpx; font-weight: 600; letter-spacing: 1rpx; }
 .cal__nav {
@@ -57,7 +57,7 @@
 .cal__dot {
   width: 8rpx; height: 8rpx; border-radius: 50%;
   background: var(--c-primary);
-  margin-top: 6rpx;
+  margin-top: 8rpx;
 }
 .cal__cell.is-selected .cal__dot { background: #fff; }
 
@@ -77,7 +77,7 @@
   align-items: center;
   background: #fff;
   border-radius: 20rpx;
-  padding: 26rpx 28rpx;
+  padding: 24rpx 32rpx;
   margin-bottom: 16rpx;
 }
 .rec__left { flex: 1; }

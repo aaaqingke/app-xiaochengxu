@@ -35,5 +35,5 @@
   border-left: 3rpx solid #fff;
   border-bottom: 3rpx solid #fff;
   transform: rotate(45deg);
-  margin-left: 4rpx;
+  margin-left: 8rpx;
 }

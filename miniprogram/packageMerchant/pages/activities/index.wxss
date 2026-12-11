@@ -1,11 +1,11 @@
 @import '../../styles/theme.wxss';
 
-.seg-wrap { padding: 20rpx 32rpx 0; }
+.seg-wrap { padding: 24rpx 32rpx 0; }
 .seg {
   display: flex;
   background: #fff;
   border-radius: 12rpx;
-  padding: 6rpx;
+  padding: 8rpx;
 }
 .seg__item {
   flex: 1;
@@ -21,14 +21,14 @@
   font-weight: 600;
 }
 .tip {
-  padding: 20rpx 0;
+  padding: 24rpx 0;
   font-size: 22rpx;
   color: var(--m-text3);
 }
 .slot {
   display: flex;
   align-items: center;
-  margin-bottom: 20rpx;
+  margin-bottom: 24rpx;
 }
 .slot__cover {
   width: 200rpx;
@@ -44,7 +44,7 @@
 }
 .slot__body {
   flex: 1;
-  margin-left: 20rpx;
+  margin-left: 24rpx;
   overflow: hidden;
 }
 .slot__title {
@@ -55,17 +55,17 @@
   text-overflow: ellipsis;
 }
 .slot__meta {
-  margin-top: 6rpx;
+  margin-top: 8rpx;
   font-size: 20rpx;
   color: var(--m-text3);
 }
 .slot__actions {
-  margin-top: 10rpx;
+  margin-top: 8rpx;
 }
 .act {
   font-size: 22rpx;
   color: var(--m-primary);
-  margin-right: 28rpx;
+  margin-right: 32rpx;
 }
 .slot__status.is-on {
   background: #E8F6EF;
@@ -76,7 +76,7 @@
   color: var(--m-text3);
 }
 .upload {
-  margin-top: 20rpx;
+  margin-top: 24rpx;
   height: 240rpx;
   border-radius: 12rpx;
   background: #F2F3F5;
@@ -96,11 +96,11 @@
 .m-field--col {
   flex-direction: column;
   align-items: flex-start;
-  padding: 20rpx 0;
+  padding: 24rpx 0;
 }
 .m-textarea {
   width: 100%;
-  margin-top: 12rpx;
+  margin-top: 16rpx;
   font-size: 26rpx;
   line-height: 1.7;
   min-height: 200rpx;
@@ -110,7 +110,7 @@
 }
 
 .up-hint {
-  margin-top: 10rpx;
+  margin-top: 8rpx;
   font-size: 20rpx;
   color: var(--m-text3);
   line-height: 1.6;

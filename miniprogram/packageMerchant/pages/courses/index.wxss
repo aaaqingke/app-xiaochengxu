@@ -23,7 +23,7 @@
 .day {
   flex: 1;
   text-align: center;
-  padding: 10rpx 0;
+  padding: 8rpx 0;
   border-radius: 12rpx;
   color: var(--m-text2);
 }
@@ -35,7 +35,7 @@
   font-size: 20rpx;
 }
 .day__num {
-  margin-top: 4rpx;
+  margin-top: 8rpx;
   font-size: 30rpx;
   font-weight: 500;
 }
@@ -50,7 +50,7 @@
   font-size: 26rpx;
 }
 .course {
-  margin-top: 20rpx;
+  margin-top: 24rpx;
 }
 .course__top {
   display: flex;
@@ -75,12 +75,12 @@
   color: var(--m-text3);
 }
 .course__title {
-  margin-top: 10rpx;
+  margin-top: 8rpx;
   font-size: 30rpx;
   font-weight: 600;
 }
 .course__meta {
-  margin-top: 6rpx;
+  margin-top: 8rpx;
   font-size: 22rpx;
   color: var(--m-text3);
 }
@@ -128,7 +128,7 @@
   position: fixed;
   left: 40rpx;
   bottom: 210rpx;
-  padding: 14rpx 30rpx;
+  padding: 16rpx 32rpx;
   border-radius: 40rpx;
   background: #fff;
   color: var(--m-primary);

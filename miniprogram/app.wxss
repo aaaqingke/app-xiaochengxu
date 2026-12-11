@@ -14,7 +14,7 @@ page {
   --c-mask: rgba(46, 43, 40, 0.45);
   --r-card: 24rpx;
   --r-btn: 44rpx;
-  --pad: 40rpx;
+  --pad: 32rpx;
 
   background: var(--c-bg);
   color: var(--c-text1);
@@ -52,7 +52,7 @@ view, text, scroll-view, swiper, swiper-item {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  margin-bottom: 28rpx;
+  margin-bottom: 32rpx;
 }
 
 .section__title {
@@ -104,7 +104,7 @@ view, text, scroll-view, swiper, swiper-item {
   display: inline-flex;
   align-items: center;
   height: 44rpx;
-  padding: 0 20rpx;
+  padding: 0 24rpx;
   border-radius: 22rpx;
   font-size: 22rpx;
   line-height: 1;

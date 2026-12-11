@@ -38,7 +38,7 @@
   letter-spacing: 2rpx;
 }
 .banner__sub {
-  margin-top: 12rpx;
+  margin-top: 16rpx;
   font-size: 22rpx;
   letter-spacing: 6rpx;
   opacity: 0.85;
@@ -46,7 +46,7 @@
 
 /* 场馆 */
 .venue {
-  padding-top: 44rpx;
+  padding-top: 48rpx;
   padding-bottom: 8rpx;
 }
 .venue__name {
@@ -55,7 +55,7 @@
   letter-spacing: 1rpx;
 }
 .venue__addr {
-  margin-top: 12rpx;
+  margin-top: 16rpx;
   font-size: 24rpx;
   color: var(--c-text3);
   line-height: 1.7;
@@ -69,7 +69,7 @@
 .info__title {
   font-size: 32rpx;
   font-weight: 600;
-  margin-bottom: 20rpx;
+  margin-bottom: 24rpx;
 }
 .info__row {
   display: flex;
@@ -111,7 +111,7 @@
 }
 .teacher {
   width: 168rpx;
-  margin-right: 36rpx;
+  margin-right: 40rpx;
   flex: none;
   display: flex;
   flex-direction: column;
@@ -140,12 +140,12 @@
   letter-spacing: 2rpx;
 }
 .teacher__name {
-  margin-top: 20rpx;
+  margin-top: 24rpx;
   font-size: 28rpx;
   font-weight: 500;
 }
 .teacher__cert {
-  margin-top: 6rpx;
+  margin-top: 8rpx;
   width: 168rpx;
   text-align: center;
   font-size: 20rpx;
@@ -161,7 +161,7 @@
   align-items: center;
   background: var(--c-card);
   border-radius: 24rpx;
-  padding: 28rpx;
+  padding: 32rpx;
 }
 .groupbuy__body {
   flex: 1;
@@ -196,7 +196,7 @@
   width: 420rpx;
   height: 280rpx;
   border-radius: 24rpx;
-  margin-right: 20rpx;
+  margin-right: 24rpx;
   overflow: hidden;
 }
 .env__img {
@@ -230,7 +230,7 @@
   position: absolute;
   left: 20rpx;
   top: 20rpx;
-  padding: 6rpx 18rpx;
+  padding: 8rpx 16rpx;
   border-radius: 8rpx;
   background: rgba(250, 248, 245, 0.92);
   color: var(--c-primary);
@@ -238,7 +238,7 @@
   letter-spacing: 1rpx;
 }
 .activity__body {
-  padding: 20rpx 4rpx 0;
+  padding: 24rpx 8rpx 0;
 }
 .activity__title {
   font-size: 30rpx;
@@ -246,7 +246,7 @@
   line-height: 1.4;
 }
 .activity__date {
-  margin-top: 6rpx;
+  margin-top: 8rpx;
   font-size: 22rpx;
   color: var(--c-text3);
 }
@@ -256,7 +256,7 @@
   margin-top: 64rpx;
 }
 .footer__tip {
-  margin-top: 20rpx;
+  margin-top: 24rpx;
   text-align: center;
   font-size: 22rpx;
   color: var(--c-text3);
@@ -271,7 +271,7 @@
   background: rgba(46, 43, 40, 0.66);
   color: #fff;
   font-size: 22rpx;
-  padding: 10rpx 24rpx;
+  padding: 8rpx 24rpx;
   border-radius: 30rpx;
   display: flex;
   align-items: center;
@@ -281,7 +281,7 @@
   height: 6rpx;
   border-radius: 50%;
   background: #fff;
-  margin-right: 12rpx;
+  margin-right: 16rpx;
   animation: blink 0.9s ease-in-out infinite;
 }
 @keyframes blink {
@@ -293,7 +293,7 @@
   display: flex;
   align-items: center;
   margin: 16rpx 32rpx 0;
-  padding: 16rpx 22rpx;
+  padding: 16rpx 24rpx;
   border-radius: 16rpx;
   background: #F6EAE8;
   color: #A85B55;
@@ -305,7 +305,7 @@
   height: 12rpx;
   border-radius: 50%;
   background: #C0615A;
-  margin-right: 12rpx;
+  margin-right: 16rpx;
   flex: none;
 }
 
@@ -322,7 +322,7 @@
 }
 .prods__inner {
   display: inline-flex;
-  padding: 8rpx 40rpx 28rpx;
+  padding: 8rpx 40rpx 32rpx;
 }
 
 /* 卡片：轻阴影 + 悬浮感 */
@@ -331,7 +331,7 @@
   flex: none;
   margin-right: 24rpx;
   display: flex;
-  padding: 20rpx;
+  padding: 24rpx;
   background: #fff;
   border-radius: 28rpx;
   box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
@@ -355,7 +355,7 @@
 .prod__body {
   flex: 1;
   min-width: 0;
-  margin-left: 22rpx;
+  margin-left: 24rpx;
   display: flex;
   flex-direction: column;
 }
@@ -365,7 +365,7 @@
   line-height: 1.35;
 }
 .prod__validity {
-  margin-top: 10rpx;
+  margin-top: 8rpx;
   font-size: 22rpx;
   color: var(--c-text3);
 }
@@ -387,7 +387,7 @@
   margin-right: 2rpx;
 }
 .prod__btn {
-  padding: 10rpx 34rpx;
+  padding: 8rpx 32rpx;
   border-radius: 30rpx;
   background: var(--c-primary);
   color: #fff;
@@ -412,50 +412,50 @@
 .buy-sheet.is-show { transform: translateY(0); }
 .buy-sheet__handle { width: 72rpx; height: 8rpx; border-radius: 4rpx; background: #EDE9E3; margin: 0 auto 24rpx; }
 .buy-sheet__title { font-size: 32rpx; font-weight: 600; text-align: center; }
-.buy-sheet__price { margin-top: 12rpx; text-align: center; color: #C0615A; font-size: 36rpx; font-weight: 700; }
-.buy-sheet__validity { margin-left: 14rpx; font-size: 22rpx; color: #9E9891; font-weight: 400; }
+.buy-sheet__price { margin-top: 16rpx; text-align: center; color: #C0615A; font-size: 36rpx; font-weight: 700; }
+.buy-sheet__validity { margin-left: 16rpx; font-size: 22rpx; color: #9E9891; font-weight: 400; }
 .buy-sheet__qr { display: block; width: 300rpx; height: 300rpx; margin: 28rpx auto 0; border-radius: 16rpx; background: #F7F4EE; }
-.buy-sheet__tip { margin-top: 20rpx; text-align: center; font-size: 22rpx; color: #9E9891; }
+.buy-sheet__tip { margin-top: 24rpx; text-align: center; font-size: 22rpx; color: #9E9891; }
 .buy-sheet__wx { margin-top: 8rpx; text-align: center; font-size: 28rpx; font-weight: 600; letter-spacing: 1rpx; }
 .buy-sheet__btns { display: flex; margin-top: 32rpx; }
 .buy-sheet__btn { flex: 1; height: 88rpx; border-radius: 44rpx; display: flex; align-items: center; justify-content: center; font-size: 26rpx; background: #F7F4EE; color: #6B6661; }
-.buy-sheet__btn--primary { margin-left: 20rpx; background: #7A8B7B; color: #fff; }
+.buy-sheet__btn--primary { margin-left: 24rpx; background: #7A8B7B; color: #fff; }
 
 /* ===== 首页纵向压缩：一屏看到教练团队 ===== */
-.section { margin-top: 18rpx; }
-.section__head { padding-top: 4rpx; padding-bottom: 6rpx; }
+.section { margin-top: 16rpx; }
+.section__head { padding-top: 8rpx; padding-bottom: 8rpx; }
 .section__title { font-size: 28rpx; }
-.venue { padding: 16rpx 40rpx 4rpx; }
+.venue { padding: 16rpx 40rpx 8rpx; }
 .venue__name { font-size: 30rpx; }
-.info { padding: 6rpx 24rpx; }
+.info { padding: 8rpx 24rpx; }
 .info__row { height: 62rpx; }
-.info__title { padding: 16rpx 0 4rpx; font-size: 24rpx; }
+.info__title { padding: 16rpx 0 8rpx; font-size: 24rpx; }
 .prods { height: 246rpx; }
-.prods__inner { padding: 2rpx 40rpx 14rpx; }
-.prod { width: 470rpx; padding: 14rpx; border-radius: 22rpx; }
+.prods__inner { padding: 2rpx 40rpx 16rpx; }
+.prod { width: 470rpx; padding: 16rpx; border-radius: 22rpx; }
 .prod__cover { width: 168rpx; height: 168rpx; }
 .prod__name { font-size: 26rpx; }
-.prod__validity { margin-top: 6rpx; font-size: 20rpx; }
+.prod__validity { margin-top: 8rpx; font-size: 20rpx; }
 .prod__price { font-size: 32rpx; }
-.prod__btn { padding: 8rpx 26rpx; font-size: 22rpx; }
+.prod__btn { padding: 8rpx 24rpx; font-size: 22rpx; }
 .teacher__avatar { width: 132rpx; height: 132rpx; }
-.teacher { width: 140rpx; margin-right: 28rpx; }
-.teacher__name { margin-top: 12rpx; font-size: 24rpx; }
-.teacher__cert { margin-top: 4rpx; width: 140rpx; font-size: 20rpx; }
+.teacher { width: 140rpx; margin-right: 32rpx; }
+.teacher__name { margin-top: 16rpx; font-size: 24rpx; }
+.teacher__cert { margin-top: 8rpx; width: 140rpx; font-size: 20rpx; }
 
 /* 课程卡下方空隙收紧 */
 .prods { height: 208rpx; }
 .prods__inner { padding: 0 40rpx 8rpx; }
-.prod { padding: 12rpx; }
+.prod { padding: 16rpx; }
 .prod__cover { width: 160rpx; height: 160rpx; }
-.section { margin-top: 10rpx; }
-.section__head { padding-top: 0; padding-bottom: 4rpx; }
+.section { margin-top: 8rpx; }
+.section__head { padding-top: 0; padding-bottom: 8rpx; }
 .section__title { font-size: 26rpx; }
 
 /* 场馆卡片：名称 + 信息合并 */
-.info { padding: 24rpx 26rpx 8rpx; border-radius: 24rpx; box-shadow: 0 8rpx 24rpx rgba(46,43,40,.05); }
+.info { padding: 24rpx 24rpx 8rpx; border-radius: 24rpx; box-shadow: 0 8rpx 24rpx rgba(46,43,40,.05); }
 .info__name { font-size: 32rpx; font-weight: 600; letter-spacing: .5rpx; }
-.info__title { padding: 14rpx 0 2rpx; font-size: 20rpx; color: var(--c-text3); letter-spacing: 1rpx; }
+.info__title { padding: 16rpx 0 2rpx; font-size: 20rpx; color: var(--c-text3); letter-spacing: 1rpx; }
 .info__row { height: 64rpx; }
 
 /* 场馆卡：去掉分隔线 + 角落小花点缀 */
@@ -485,7 +485,7 @@
 
 /* ===== 统一栅格：左右 40rpx，区块间距 24rpx ===== */
 .pad { padding-left: 32rpx; padding-right: 32rpx; box-sizing: border-box; }
-.section { margin: 24rpx 0 0; }
+.section { margin: 16rpx 0 0; }
 .section:first-of-type { margin-top: 24rpx; }
 .info, .prods, .teachers { width: 100%; box-sizing: border-box; }
 .prods__inner, .teachers__inner { padding: 0 32rpx; }
@@ -494,12 +494,12 @@
 .prod { width: 470rpx; }
 
 /* 区块间距再收：24 → 12rpx */
-.section { margin: 12rpx 0 0; }
+.section { margin: 16rpx 0 0; }
 .section__head { padding-bottom: 2rpx; }
 .section__title { font-size: 26rpx; }
 .prods { height: 194rpx; }
 .prods__inner { padding: 0 32rpx 2rpx; }
-.prod { padding: 10rpx; }
+.prod { padding: 8rpx; }
 .prod__cover { width: 156rpx; height: 156rpx; }
 .teachers { margin-top: 2rpx; }
 
@@ -508,7 +508,7 @@
 .banner__sub { margin-top: 8rpx; font-size: 20rpx !important; letter-spacing: 3rpx; opacity: .85; }
 
 /* banner 与下方卡片留白 + 工作室名更显眼 */
-.pad:first-of-type { margin-top: 14rpx; }
+.pad:first-of-type { margin-top: 16rpx; }
 .info { margin-top: 0; }
 .info__name {
   font-size: 36rpx;
@@ -516,10 +516,10 @@
   letter-spacing: 1rpx;
   color: var(--c-text1);
 }
-.info__title { margin-top: 6rpx; }
+.info__title { margin-top: 8rpx; }
 
 /* 场馆卡与 banner 的间距（覆盖之前被清零的 margin） */
-.info { margin-top: 40rpx !important; }
+.info { margin-top: 16rpx !important; }
 
 /* ===== 文字规范（微信官方 pt 体系，1pt = 2rpx）=====
    重点 24pt=48 / 大标题 18pt=36 / 一级标题 16pt=32
@@ -537,3 +537,13 @@
 .teacher__name { font-size: 26rpx; font-weight: 500; }
 .teacher__cert { font-size: 20rpx; }
 .banner__slogan { line-height: 1.35; }
+
+/* 收紧：卡片标题与卡片下方留白 */
+.section { margin: 8rpx 0 0; }
+.section__head { padding-top: 0; padding-bottom: 0; }
+.section__title { line-height: 1.3; }
+.prods { height: 180rpx; }
+.prods__inner { padding: 0 32rpx 0; }
+.prod { padding: 8rpx; }
+.prod__cover { width: 152rpx; height: 152rpx; }
+.teachers { margin-top: 0; }

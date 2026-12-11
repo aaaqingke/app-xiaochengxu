@@ -5,7 +5,7 @@
   align-items: center;
   background: #fff;
   border-radius: 999rpx;
-  padding: 0 12rpx 0 32rpx;
+  padding: 0 16rpx 0 32rpx;
   height: 88rpx;
   margin-top: 24rpx;
 }
@@ -26,7 +26,7 @@
 .member {
   display: flex;
   align-items: center;
-  margin-top: 20rpx;
+  margin-top: 24rpx;
 }
 .member__avatar {
   width: 80rpx;
@@ -41,14 +41,14 @@
 }
 .member__body {
   flex: 1;
-  margin-left: 20rpx;
+  margin-left: 24rpx;
 }
 .member__name {
   font-size: 28rpx;
   font-weight: 500;
 }
 .member__sub {
-  margin-top: 4rpx;
+  margin-top: 8rpx;
   font-size: 22rpx;
   color: var(--m-text3);
 }
@@ -67,7 +67,7 @@
   font-weight: 600;
 }
 .detail-head__sub {
-  margin-top: 6rpx;
+  margin-top: 8rpx;
   font-size: 22rpx;
   color: var(--m-text3);
 }
@@ -93,14 +93,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20rpx 0;
+  padding: 24rpx 0;
   border-bottom: 1rpx solid var(--m-line);
 }
 .log__text {
   font-size: 26rpx;
 }
 .log__time {
-  margin-top: 4rpx;
+  margin-top: 8rpx;
   font-size: 20rpx;
   color: var(--m-text3);
 }
@@ -116,7 +116,7 @@
   color: var(--m-danger);
 }
 .log__after {
-  margin-top: 4rpx;
+  margin-top: 8rpx;
   font-size: 20rpx;
   color: var(--m-text3);
   text-align: right;
@@ -129,7 +129,7 @@
   flex: 1;
 }
 .detail-actions__btn + .detail-actions__btn {
-  margin-left: 20rpx;
+  margin-left: 24rpx;
 }
 
 .row {
@@ -141,16 +141,16 @@
 .row--col {
   flex-direction: column;
   align-items: flex-start;
-  padding: 20rpx 0;
+  padding: 24rpx 0;
 }
 .seg {
   display: flex;
   background: #F2F3F5;
   border-radius: 12rpx;
-  padding: 4rpx;
+  padding: 8rpx;
 }
 .seg__item {
-  padding: 12rpx 40rpx;
+  padding: 16rpx 40rpx;
   border-radius: 10rpx;
   font-size: 26rpx;
   color: var(--m-text2);
@@ -185,10 +185,10 @@
 .reasons {
   display: flex;
   flex-wrap: wrap;
-  margin-top: 12rpx;
+  margin-top: 16rpx;
 }
 .reason {
-  padding: 12rpx 28rpx;
+  padding: 16rpx 32rpx;
   margin: 0 16rpx 16rpx 0;
   border-radius: 32rpx;
   background: #F2F3F5;
@@ -205,7 +205,7 @@
 }
 
 .member__visit {
-  margin-top: 6rpx;
+  margin-top: 8rpx;
   font-size: 20rpx;
   color: var(--m-primary);
 }
@@ -214,8 +214,8 @@
 }
 
 .visit {
-  margin-top: 20rpx;
-  padding: 20rpx 24rpx;
+  margin-top: 24rpx;
+  padding: 24rpx 24rpx;
   background: #FAF8F3;
   border-radius: 16rpx;
 }
@@ -223,7 +223,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 6rpx 0;
+  padding: 8rpx 0;
   font-size: 22rpx;
 }
 .visit__label {

@@ -16,7 +16,7 @@
   margin-top: 16rpx;
   background: #fff;
   border-radius: 20rpx;
-  padding: 12rpx 20rpx;
+  padding: 16rpx 24rpx;
 }
 .daterow__btn {
   width: 72rpx;
@@ -47,10 +47,10 @@
 }
 .summary__label {
   font-size: 22rpx;
-  margin-left: 4rpx;
+  margin-left: 8rpx;
 }
 .summary__dot {
-  margin: 0 14rpx;
+  margin: 0 16rpx;
   color: var(--m-text3);
 }
 
@@ -69,7 +69,7 @@
 .row__body { flex: 1; }
 .row__title { font-size: 26rpx; font-weight: 500; }
 .row__meta {
-  margin-top: 6rpx;
+  margin-top: 8rpx;
   font-size: 20rpx;
   color: var(--m-text3);
 }
@@ -80,7 +80,7 @@
 }
 .chip {
   font-size: 20rpx;
-  padding: 2rpx 12rpx;
+  padding: 2rpx 16rpx;
   border-radius: 6rpx;
   background: var(--m-line);
   color: var(--m-text2);
@@ -104,7 +104,7 @@
   text-align: center;
   font-size: 22rpx;
   color: var(--m-text3);
-  margin-top: 12rpx;
+  margin-top: 16rpx;
 }
 @keyframes breathe { 0%,100% { opacity: .55 } 50% { opacity: 1 } }
 
@@ -119,7 +119,7 @@
 .error__btn {
   display: inline-block;
   margin-top: 24rpx;
-  padding: 12rpx 40rpx;
+  padding: 16rpx 40rpx;
   border-radius: 40rpx;
   border: 1rpx solid var(--m-primary);
   color: var(--m-primary);

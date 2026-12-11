@@ -1,14 +1,14 @@
 @import '../../styles/theme.wxss';
 
 .tip {
-  padding: 20rpx 0;
+  padding: 24rpx 0;
   font-size: 22rpx;
   color: var(--m-text3);
 }
 .coach {
   display: flex;
   align-items: center;
-  margin-bottom: 20rpx;
+  margin-bottom: 24rpx;
 }
 .coach__avatar {
   width: 96rpx;
@@ -29,7 +29,7 @@
 }
 .coach__body {
   flex: 1;
-  margin-left: 20rpx;
+  margin-left: 24rpx;
   overflow: hidden;
 }
 .coach__name {
@@ -37,23 +37,23 @@
   font-weight: 600;
 }
 .coach__title {
-  margin-left: 10rpx;
+  margin-left: 8rpx;
   font-size: 20rpx;
   font-weight: 400;
   color: var(--m-text3);
 }
 .coach__sub {
-  margin-top: 6rpx;
+  margin-top: 8rpx;
   font-size: 20rpx;
   color: var(--m-text3);
 }
 .coach__actions {
-  margin-top: 10rpx;
+  margin-top: 8rpx;
 }
 .act {
   font-size: 22rpx;
   color: var(--m-primary);
-  margin-right: 28rpx;
+  margin-right: 32rpx;
 }
 .act--danger {
   color: var(--m-danger);
@@ -98,11 +98,11 @@
 .m-field--col {
   flex-direction: column;
   align-items: flex-start;
-  padding: 20rpx 0;
+  padding: 24rpx 0;
 }
 .m-textarea {
   width: 100%;
-  margin-top: 12rpx;
+  margin-top: 16rpx;
   font-size: 26rpx;
   line-height: 1.7;
   min-height: 80rpx;

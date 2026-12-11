@@ -16,7 +16,7 @@
 }
 .contact {
   margin-top: 56rpx;
-  padding: 28rpx;
+  padding: 32rpx;
   text-align: center;
   border-radius: var(--r-card);
   background: var(--c-primary-bg);
