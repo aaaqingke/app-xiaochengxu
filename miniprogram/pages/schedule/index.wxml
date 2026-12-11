@@ -42,6 +42,13 @@
     <view class="tchip {{room === '愚园坊教室' ? 'is-on' : ''}}" data-room="愚园坊教室" bindtap="onRoomChip">愚园坊</view>
   </view>
 
+  <!-- 团课筛选 -->
+  <view class="filters pad" wx:if="{{activeType === 0}}">
+    <view class="filter" bindtap="openFilter">{{filterTeacherLabel}} ▾</view>
+    <view class="filter" bindtap="openFilter">{{filterPeriodLabel}} ▾</view>
+    <view class="filter" bindtap="openFilter">{{onlyAvailable ? '只看有位' : '全部课程'}} ▾</view>
+  </view>
+
   <!-- 私教：按教练分组 -->
   <view class="pad" wx:if="{{activeType === 1}}">
     <view class="pa-group" wx:for="{{groups}}" wx:key="teacherId">
