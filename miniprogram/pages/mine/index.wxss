@@ -336,3 +336,25 @@
 .grid { justify-content: space-between; }
 .grid__item { width: 32%; }
 .grid__text { margin-top: 10rpx; }
+
+/* ===== 收紧纵向节奏 + 交互反馈 ===== */
+.hero2 { padding: 12rpx 40rpx 0; }
+.hero2__avatar { width: 136rpx; height: 136rpx; }
+.hero2__name { margin-top: 14rpx; font-size: 32rpx; }
+.hero2__meta { margin-top: 6rpx; }
+.hero2__auth { margin-top: 10rpx; }
+.hero2__stats { margin-top: 18rpx; padding: 20rpx 0; }
+.pad + .pad { margin-top: 14rpx; }
+.hours { padding: 22rpx 28rpx; }
+.hours__num { font-size: 64rpx; }
+
+.hours, .month, .panel, .linkrow, .hero2__stats, .grid__item {
+  transition: transform 150ms cubic-bezier(0.22, 0.61, 0.36, 1), background 180ms ease;
+}
+.hours:active, .month:active, .panel:active, .linkrow:active {
+  transform: scale(0.985);
+  background: #FCFAF6;
+}
+.grid__item:active { transform: scale(0.94); }
+.grid__item:active .grid__icon { background: #E3EAE1; }
+.month__cell:active { opacity: 0.65; }

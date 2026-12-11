@@ -420,3 +420,34 @@
 .buy-sheet__btns { display: flex; margin-top: 32rpx; }
 .buy-sheet__btn { flex: 1; height: 88rpx; border-radius: 44rpx; display: flex; align-items: center; justify-content: center; font-size: 27rpx; background: #F7F4EE; color: #6B6661; }
 .buy-sheet__btn--primary { margin-left: 20rpx; background: #7A8B7B; color: #fff; }
+
+/* ===== 首页纵向压缩：一屏看到教练团队 ===== */
+.section { margin-top: 18rpx; }
+.section__head { padding-top: 4rpx; padding-bottom: 6rpx; }
+.section__title { font-size: 28rpx; }
+.venue { padding: 16rpx 40rpx 4rpx; }
+.venue__name { font-size: 30rpx; }
+.info { padding: 6rpx 24rpx; }
+.info__row { height: 62rpx; }
+.info__title { padding: 16rpx 0 4rpx; font-size: 24rpx; }
+.prods { height: 246rpx; }
+.prods__inner { padding: 2rpx 40rpx 14rpx; }
+.prod { width: 470rpx; padding: 14rpx; border-radius: 22rpx; }
+.prod__cover { width: 168rpx; height: 168rpx; }
+.prod__name { font-size: 26rpx; }
+.prod__validity { margin-top: 6rpx; font-size: 20rpx; }
+.prod__price { font-size: 34rpx; }
+.prod__btn { padding: 8rpx 26rpx; font-size: 22rpx; }
+.teacher__avatar { width: 132rpx; height: 132rpx; }
+.teacher { width: 140rpx; margin-right: 28rpx; }
+.teacher__name { margin-top: 12rpx; font-size: 24rpx; }
+.teacher__cert { margin-top: 4rpx; width: 140rpx; font-size: 18rpx; }
+
+/* 课程卡下方空隙收紧 */
+.prods { height: 208rpx; }
+.prods__inner { padding: 0 40rpx 8rpx; }
+.prod { padding: 12rpx; }
+.prod__cover { width: 160rpx; height: 160rpx; }
+.section { margin-top: 10rpx; }
+.section__head { padding-top: 0; padding-bottom: 4rpx; }
+.section__title { font-size: 27rpx; }
