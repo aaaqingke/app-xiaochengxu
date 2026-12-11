@@ -520,3 +520,20 @@
 
 /* 场馆卡与 banner 的间距（覆盖之前被清零的 margin） */
 .info { margin-top: 40rpx !important; }
+
+/* ===== 文字规范（微信官方 pt 体系，1pt = 2rpx）=====
+   重点 24pt=48 / 大标题 18pt=36 / 一级标题 16pt=32
+   列表 15pt=30 / 正文 14pt=28 / 辅助 13pt=26
+   说明 11-12pt=22-24 / 标签 10pt=20 */
+.section__title { font-size: 32rpx; font-weight: 700; letter-spacing: 0.5rpx; }
+.info__name { font-size: 36rpx; font-weight: 700; }
+.info__title { font-size: 26rpx; font-weight: 400; }
+.info__label { font-size: 28rpx; }
+.info__action { font-size: 26rpx; }
+.prod__name { font-size: 30rpx; font-weight: 500; line-height: 1.35; }
+.prod__validity { font-size: 22rpx; }
+.prod__price { font-size: 36rpx; font-weight: 700; }
+.prod__btn { font-size: 28rpx; }
+.teacher__name { font-size: 26rpx; font-weight: 500; }
+.teacher__cert { font-size: 20rpx; }
+.banner__slogan { line-height: 1.35; }
