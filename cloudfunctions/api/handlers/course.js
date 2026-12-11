@@ -139,6 +139,8 @@ route('GET', '/courses', async ({ data, token }) => {
     .filter((c) => !data.typeId || c.courseTypeId === data.typeId)
     .filter((c) => !data.teacherId || c.teacherId === data.teacherId)
     .filter((c) => !data.room || c.room === data.room)
+    // 场地：只看选中教室的课；私教：只看选中教练的课
+    .filter((c) => (data.typeId !== 'space' || !data.room || c.room === data.room))
     .filter((c) => {
       if (!period) return true;
       const h = hourOf(c.startAt);

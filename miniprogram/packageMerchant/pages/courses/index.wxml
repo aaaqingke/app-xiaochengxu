@@ -57,6 +57,12 @@
     <view class="m-title">{{editingId ? '编辑课程' : '新建课程'}}</view>
 
     <view class="m-field">
+      <text class="m-field__label">类型</text>
+      <picker mode="selector" range="{{typeNames}}" value="{{typeIndex}}" bindchange="onCourseType">
+        <view class="m-field__input">{{typeNames[typeIndex]}} ›</view>
+      </picker>
+    </view>
+    <view class="m-field">
       <text class="m-field__label">课程名</text>
       <input class="m-field__input" value="{{form.title}}" placeholder="如：肩背训练 1V2" bindinput="onTitle" />
     </view>

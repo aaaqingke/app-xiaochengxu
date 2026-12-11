@@ -110,6 +110,9 @@ function validate(body) {
   if (!body.teacherId) throw new BizError(4001, '请选择授课老师');
   if (!body.title || !body.title.trim()) throw new BizError(4001, '请填写课程名称');
 
+  const TYPE_SET = ['group', 'private', 'space'];
+  const courseTypeId = TYPE_SET.indexOf(body.courseTypeId) >= 0 ? body.courseTypeId : 'group';
+
   const capacity = Number(body.capacity);
   if (!capacity || capacity < 1 || capacity > 50) throw new BizError(4001, '容量需在 1-50 之间');
 
@@ -117,6 +120,7 @@ function validate(body) {
   if (!hours || hours < 1 || hours > 5) throw new BizError(4001, '消耗课时需在 1-5 之间');
 
   return {
+    courseTypeId,
     courseDate: date,
     startAt: at(date, body.startTime),
     endAt: at(date, body.endTime),

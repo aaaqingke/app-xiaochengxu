@@ -39,6 +39,9 @@ Page({
     loading: true,
     teachers: [] as any[],
     rooms: ['四明别墅教室', '愚园坊教室'],
+    typeNames: ['团课', '私教', '场地'],
+    typeIds: ['group', 'private', 'space'],
+    typeIndex: 0,
     roomIndex: 0,
     teacherIndex: 0,
 
@@ -268,6 +271,7 @@ Page({
       sheetVisible: true,
       editingId: '',
       roomIndex: 0,
+      typeIndex: 0,
       form: {
         title: '',
         courseDate: date,
@@ -296,6 +300,7 @@ Page({
       editingId: id,
       teacherIndex: idx,
       roomIndex: Math.max(0, this.data.rooms.indexOf(c.room || this.data.rooms[0])),
+      typeIndex: Math.max(0, this.data.typeIds.indexOf(c.courseTypeId || 'group')),
       form: {
         title: c.title,
         courseDate: c.courseDate,
@@ -334,6 +339,11 @@ Page({
   onCapacity(e: any) {
     this.setData({ 'form.capacity': Number(e.detail.value) || 0 });
   },
+  onCourseType(e: any) {
+    const idx = Number(e.detail.value) || 0;
+    this.setData({ typeIndex: idx, 'form.courseTypeId': this.data.typeIds[idx] });
+  },
+
   onRoom(e: any) {
     this.setData({ 'form.room': e.detail.value });
   },
