@@ -84,10 +84,7 @@
 
   <!-- 课程列表 -->
   <view class="list pad" wx:if="{{activeType !== 1}}">
-    <view class="list__head">
-      <view class="head-filter {{filterActive ? 'is-on' : ''}}" bindtap="openFilter">筛选 ▾</view>
-      <text class="head-count">{{dateLabel}} · 共 {{courses.length}} 节</text>
-    </view>
+    <view class="list__head">{{dateLabel}} · 共 {{courses.length}} 节</view>
 
     <view class="empty" wx:if="{{!loading && courses.length === 0}}">
       <view class="empty__mark"></view>

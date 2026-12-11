@@ -15,34 +15,32 @@
   </view>
 
   <block wx:else>
-    <view class="hero">
-      <view class="hero__stat">
-        <view class="hero__num">{{totalDays}}</view>
-        <view class="hero__label">累计天数</view>
+    <view class="hero2">
+      <view class="hero2__avatar" bindtap="onEditProfile">
+        <image wx:if="{{avatarUrl}}" class="hero2__img" src="{{avatarUrl}}" mode="aspectFill" />
+        <text wx:else class="hero2__initial">{{avatarText}}</text>
       </view>
 
-      <view class="hero__avatar" bindtap="onEditProfile">
-        <image wx:if="{{avatarUrl}}" class="hero__img" src="{{avatarUrl}}" mode="aspectFill" />
-        <text wx:else class="hero__initial">{{avatarText}}</text>
-      </view>
+      <view class="hero2__name">{{nickname}}</view>
+      <view class="hero2__meta" wx:if="{{profileMeta}}">{{profileMeta}}</view>
 
-      <view class="hero__stat">
-        <view class="hero__num">{{totalTimes}}</view>
-        <view class="hero__label">累计训练次数/次</view>
-      </view>
-    </view>
-
-    <view class="profile">
-      <view class="profile__name">{{nickname}}</view>
-      <view class="profile__meta" wx:if="{{profileMeta}}">{{profileMeta}}</view>
       <block wx:if="{{phoneAuthorized}}">
-        <view class="profile__phone">{{phoneMasked}}</view>
+        <view class="hero2__phone">{{phoneMasked}}</view>
       </block>
-      <button wx:else class="profile__auth" open-type="getPhoneNumber" bindgetphonenumber="onGetPhone">
-        授权手机号
-      </button>
-    </view>
+      <button wx:else class="hero2__auth" open-type="getPhoneNumber" bindgetphonenumber="onGetPhone">授权手机号</button>
 
+      <view class="hero2__stats">
+        <view class="hero2__cell">
+          <view class="hero2__num">{{totalDays}}</view>
+          <view class="hero2__label">累计天数</view>
+        </view>
+        <view class="hero2__split"></view>
+        <view class="hero2__cell">
+          <view class="hero2__num">{{totalTimes}}</view>
+          <view class="hero2__label">累计训练/次</view>
+        </view>
+      </view>
+    </view>
     <!-- 课时卡 -->
     <view class="pad">
       <view class="hours" bindtap="onHours">
