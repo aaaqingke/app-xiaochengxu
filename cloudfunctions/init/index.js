@@ -24,6 +24,8 @@ const COLLECTIONS = [
   'admin_user',
   'admin_operation_log',
   'idempotency',
+  'space_slot',
+  'space_booking',
 ];
 
 function pad(n) {

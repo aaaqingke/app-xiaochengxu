@@ -12,6 +12,7 @@ require('./handlers/config');
 require('./handlers/home');
 require('./handlers/course');
 require('./handlers/booking');
+require('./handlers/space');
 require('./handlers/admin');
 require('./handlers/admin-course');
 require('./handlers/admin-content');
