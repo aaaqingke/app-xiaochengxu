@@ -22,7 +22,7 @@
   <view class="m-pad">
     <view class="m-empty" wx:if="{{!loading && list.length === 0}}">
       <view>这天还没有排课</view>
-      <view class="seed" bindtap="onSeed">一键导入课表（14 天）</view>
+      <view class="seed" bindtap="onSeed">一键导入课表（30 天）</view>
     </view>
 
     <view class="course m-card" wx:for="{{list}}" wx:key="id">
