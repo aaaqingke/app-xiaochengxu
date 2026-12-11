@@ -317,3 +317,22 @@
 .hero2__num { font-size: 44rpx; font-weight: 600; color: var(--c-primary); }
 .hero2__label { margin-top: 6rpx; font-size: 21rpx; color: var(--c-text3); }
 .hero2__split { width: 1rpx; height: 52rpx; background: var(--c-line); }
+
+/* ===== 个人中心：统一栅格与间距 ===== */
+.pad { padding: 0 40rpx; }
+.pad + .pad { margin-top: 20rpx; }
+.hero2 { padding: 24rpx 40rpx 4rpx; }
+.hero2__stats { margin-top: 26rpx; }
+.hero2__name { margin-top: 18rpx; }
+.hero2__auth { height: 56rpx; line-height: 56rpx; padding: 0 30rpx; font-size: 21rpx; margin-top: 14rpx; }
+.hours, .month, .panel, .linkrow, .card {
+  border-radius: 24rpx;
+  background: #fff;
+}
+.hours { padding: 30rpx 32rpx; }
+.month { padding: 26rpx 24rpx; }
+.panel { padding: 26rpx 28rpx 12rpx; }
+.panel__title { font-size: 26rpx; font-weight: 600; margin-bottom: 18rpx; }
+.grid { justify-content: space-between; }
+.grid__item { width: 32%; }
+.grid__text { margin-top: 10rpx; }
