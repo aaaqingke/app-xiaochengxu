@@ -88,7 +88,6 @@ Page({
           teachers: data.teachers && data.teachers.length ? data.teachers : FALLBACK.teachers,
           environments: data.environments && data.environments.length ? data.environments : FALLBACK.environments,
           activities: data.activities || [],
-          products: data.products || [],
           shopClosed: !!(data.shopStatus && data.shopStatus.open === false),
           shopHours: (data.shopStatus && data.shopStatus.hours) || '',
           loading: false,
