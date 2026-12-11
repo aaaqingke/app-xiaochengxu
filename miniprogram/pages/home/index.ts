@@ -132,7 +132,17 @@ Page({
     });
   },
 
-  onBookProduct() {
+  onBookProduct(e: any) {
+    const id = e && e.currentTarget && e.currentTarget.dataset.id;
+    const p = (this.data.products || []).find((x: any) => x.id === id);
+    const name = (p && p.name) || '';
+    let type = '';
+    if (name.indexOf('团课') >= 0) type = 'group';
+    else if (name.indexOf('私教') >= 0 || name.indexOf('一对一') >= 0 || name.indexOf('1V1') >= 0) type = 'private';
+    else if (name.indexOf('场地') >= 0) type = 'space';
+    const app: any = getApp();
+    app.globalData = app.globalData || {};
+    app.globalData.scheduleType = type;
     wx.switchTab({ url: '/pages/schedule/index' });
   },
 

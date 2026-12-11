@@ -34,39 +34,13 @@
     </view>
   </scroll-view>
 
-  <!-- 教室切换 -->
-  <view class="venues pad">
-    <view
-      class="venue {{room === '' ? 'is-on' : ''}}"
-      data-room=""
-      bindtap="onRoomTap"
-    >全部</view>
-    <view
-      class="venue {{room === '四明别墅教室' ? 'is-on' : ''}}"
-      data-room="四明别墅教室"
-      bindtap="onRoomTap"
-    >四明别墅</view>
-    <view
-      class="venue {{room === '愚园坊教室' ? 'is-on' : ''}}"
-      data-room="愚园坊教室"
-      bindtap="onRoomTap"
-    >愚园坊</view>
-  </view>
-
   <!-- 筛选 -->
   <view class="filters pad">
-    <view class="filter {{filterActive ? 'is-on' : ''}}" bindtap="openFilter">
-      <text>{{filterTypeLabel}}</text>
+    <view class="filter filter--all {{filterActive ? 'is-on' : ''}}" bindtap="openFilter">
+      <text class="filter__summary">{{filterSummary}}</text>
       <text class="filter__caret">▾</text>
     </view>
-    <view class="filter {{teacherId ? 'is-on' : ''}}" bindtap="openFilter">
-      <text>{{filterTeacherLabel}}</text>
-      <text class="filter__caret">▾</text>
-    </view>
-    <view class="filter {{period !== 'all' ? 'is-on' : ''}}" bindtap="openFilter">
-      <text>{{filterPeriodLabel}}</text>
-      <text class="filter__caret">▾</text>
-    </view>
+  </view>
   </view>
 
   <!-- 课程列表 -->
@@ -120,6 +94,15 @@
           data-key="{{item.key}}"
           bindtap="onDraftType"
         >{{item.label}}</view>
+      </view>
+    </view>
+
+    <view class="fgroup">
+      <view class="fgroup__title">教室</view>
+      <view class="chips">
+        <view class="chip {{draft.room === '' ? 'is-on' : ''}}" data-room="" bindtap="onDraftRoom">全部教室</view>
+        <view class="chip {{draft.room === '四明别墅教室' ? 'is-on' : ''}}" data-room="四明别墅教室" bindtap="onDraftRoom">四明别墅</view>
+        <view class="chip {{draft.room === '愚园坊教室' ? 'is-on' : ''}}" data-room="愚园坊教室" bindtap="onDraftRoom">愚园坊</view>
       </view>
     </view>
 

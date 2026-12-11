@@ -496,3 +496,25 @@
   color: var(--c-text3);
   letter-spacing: 0.5rpx;
 }
+
+/* 合并后的筛选入口 */
+.filter--all {
+  flex: 1;
+  justify-content: space-between;
+  padding: 16rpx 26rpx;
+  background: #fff;
+  border: 1rpx solid var(--c-line);
+  border-radius: 14rpx;
+}
+.filter__summary {
+  font-size: 23rpx;
+  color: var(--c-text2);
+}
+.filter--all.is-on {
+  border-color: var(--c-primary);
+  background: var(--c-primary-bg);
+}
+.filter--all.is-on .filter__summary {
+  color: var(--c-primary);
+  font-weight: 500;
+}

@@ -40,6 +40,7 @@ Page({
     filterTeacherLabel: '全部教练',
     filterPeriodLabel: '全部时段',
     filterActive: false,
+    filterSummary: '全部教室 · 全部教练 · 全部时段',
 
     dates: [] as any[],
     activeDate: '',
@@ -49,7 +50,7 @@ Page({
     loading: true,
 
     filterVisible: false,
-    draft: { typeId: 'group', teacherId: '', period: 'all', onlyAvailable: false },
+    draft: { typeId: 'group', room: '', teacherId: '', period: 'all', onlyAvailable: false },
 
     sheetVisible: false,
     detail: null as any,
@@ -67,6 +68,7 @@ Page({
       monthLabel: monthLabel(today),
       draft: {
         typeId: this.data.typeId,
+        room: this.data.room,
         teacherId: '',
         period: 'all',
         onlyAvailable: false,
@@ -108,6 +110,16 @@ Page({
   },
 
   onShow() {
+    const app: any = getApp();
+    const pending = app && app.globalData && app.globalData.scheduleType;
+    if (pending) {
+      app.globalData.scheduleType = '';
+      const idx = TYPE_IDS.indexOf(pending);
+      if (idx >= 0) {
+        this.setData({ activeType: idx, typeId: pending });
+        this.loadCourses();
+      }
+    }
     if (typeof this.getTabBar === 'function' && this.getTabBar()) {
       this.getTabBar().setData({ selected: 1, hidden: false });
     }
@@ -228,6 +240,10 @@ Page({
     this.setData({ 'draft.typeId': e.currentTarget.dataset.key });
   },
 
+  onDraftRoom(e: any) {
+    this.setData({ 'draft.room': e.currentTarget.dataset.room || '' });
+  },
+
   onDraftTeacher(e: any) {
     this.setData({ 'draft.teacherId': e.currentTarget.dataset.id });
   },
@@ -242,7 +258,7 @@ Page({
 
   resetFilter() {
     this.setData({
-      draft: { typeId: '', teacherId: '', period: 'all', onlyAvailable: false },
+      draft: { typeId: '', room: '', teacherId: '', period: 'all', onlyAvailable: false },
     });
   },
 
@@ -251,8 +267,15 @@ Page({
     const teacher = this.data.teachers.find((t: any) => t.id === d.teacherId);
     const typeIndex = TYPE_IDS.indexOf(d.typeId);
     this.setTabBarHidden(false);
+    const roomLabel = d.room === '四明别墅教室' ? '四明别墅' : d.room === '愚园坊教室' ? '愚园坊' : '全部教室';
+    const periodLabel = (PERIOD_OPTIONS.find((p) => p.key === d.period) || PERIOD_OPTIONS[0]).label;
+    const summary = [roomLabel, teacher ? teacher.name : '全部教练', periodLabel].join(' · ');
+
     this.setData({
       filterVisible: false,
+      room: d.room,
+      filterSummary: summary,
+      filterActive: !!(d.room || d.teacherId || d.period !== 'all'),
       typeId: d.typeId,
       teacherId: d.teacherId,
       period: d.period,
