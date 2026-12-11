@@ -547,3 +547,14 @@
 .prod { padding: 8rpx; }
 .prod__cover { width: 152rpx; height: 152rpx; }
 .teachers { margin-top: 0; }
+
+/* 首页卡片之间再收 */
+.info { margin-top: 12rpx !important; }
+.section { margin: 0 !important; }
+.section__head { padding: 6rpx 0 2rpx !important; }
+.section__title { margin: 0; line-height: 1.25; }
+.prods { height: 168rpx !important; }
+.prods__inner { padding: 0 32rpx !important; }
+.prod { padding: 6rpx; }
+.prod__cover { width: 148rpx; height: 148rpx; }
+.teachers { margin-top: 0 !important; }

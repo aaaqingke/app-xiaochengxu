@@ -358,3 +358,16 @@
 .grid__item:active { transform: scale(0.94); }
 .grid__item:active .grid__icon { background: #E3EAE1; }
 .month__cell:active { opacity: 0.65; }
+
+/* 个人中心：卡片不再重叠、整体收窄 */
+.pad { padding: 0 32rpx; margin: 0; }
+.pad + .pad { margin-top: 16rpx; }
+.month { padding: 20rpx 24rpx 16rpx; }
+.month__head { margin-bottom: 8rpx; }
+.month__title { font-size: 24rpx; }
+.month__num { font-size: 32rpx; line-height: 1.2; }
+.month__label { margin-top: 2rpx; font-size: 20rpx; }
+.month__cell { padding: 0; }
+.panel { margin: 0; padding: 20rpx 24rpx 8rpx; }
+.panel__title { margin-bottom: 10rpx; font-size: 24rpx; }
+.hours { margin: 0; padding: 20rpx 24rpx; }
