@@ -196,7 +196,7 @@ for (let offset = 0; offset < 14; offset++) {
         timeText: item.start + '-' + item.end,
         durationMinutes: 60,
         teacherId: item.teacher,
-        courseTypeId: item.type === 'custom' ? 'custom' : 'group',
+        courseTypeId: item.type === 'custom' ? 'private' : 'group',
         title: courseTitle(item),
         room: '四明别墅教室',
         capacity: item.cap,

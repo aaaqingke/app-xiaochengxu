@@ -136,7 +136,15 @@ route('GET', '/courses', async ({ data, token }) => {
   const period = PERIODS[data.period];
   const list = (courseRes.data || [])
     .filter((c) => c.status !== 4)
-    .filter((c) => !data.typeId || c.courseTypeId === data.typeId)
+    .filter((c) => {
+      if (!data.typeId) return true;
+      if (c.courseTypeId) return c.courseTypeId === data.typeId;
+      // 老数据没有 courseTypeId 时，按课程内容自动归类
+      const title = String(c.title || '');
+      if (data.typeId === 'private') return /私教|1V1|一对一|定制/.test(title);
+      if (data.typeId === 'space') return /场地/.test(title);
+      return !/私教|1V1|一对一|定制|场地/.test(title);
+    })
     .filter((c) => !data.teacherId || c.teacherId === data.teacherId)
     .filter((c) => !data.room || c.room === data.room)
     // 场地：只看选中教室的课；私教：只看选中教练的课
