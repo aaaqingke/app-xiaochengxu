@@ -17,7 +17,7 @@
   </view>
 
   <!-- 日期条 -->
-  <scroll-view class="dates" scroll-x enhanced show-scrollbar="{{false}}" scroll-into-view="d{{activeDate}}">
+  <scroll-view class="dates" scroll-x bindscroll="onDateScroll" enhanced show-scrollbar="{{false}}" scroll-into-view="d{{activeDate}}">
     <view class="dates__inner">
       <view
         class="date {{item.active ? 'is-active' : ''}}"

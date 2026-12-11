@@ -56,6 +56,7 @@ Page({
     detail: null as any,
     booking: false,
     remindTpl: '',
+    dateItemW: 0,
     groups: [] as any[],
     spaceRooms: ['四明别墅教室', '愚园坊教室'],
     spaceRoom: '四明别墅教室',
@@ -114,6 +115,25 @@ Page({
       success: () => {},
       fail: () => {},
     });
+  },
+
+  onReady() {
+    const q = wx.createSelectorQuery();
+    q.select('.date').boundingClientRect((r: any) => {
+      if (r && r.width) this.setData({ dateItemW: r.width });
+    }).exec();
+  },
+
+  onDateScroll(e: any) {
+    const w = this.data.dateItemW;
+    if (!w) return;
+    const dates = this.data.dates;
+    const idx = Math.min(dates.length - 1, Math.max(0, Math.round((e.detail.scrollLeft || 0) / w)));
+    const d = dates[idx];
+    if (!d) return;
+    const parts = String(d.date).split('-');
+    const label = parts[0] + '年' + Number(parts[1]) + '月';
+    if (label !== this.data.monthLabel) this.setData({ monthLabel: label });
   },
 
   onShow() {
