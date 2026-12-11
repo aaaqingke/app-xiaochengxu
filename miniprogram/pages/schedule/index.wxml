@@ -35,11 +35,6 @@
   </scroll-view>
 
   <!-- 筛选 -->
-  <scroll-view class="tchips" wx:if="{{activeType === 1}}" scroll-x enhanced show-scrollbar="{{false}}" enable-flex>
-    <view class="tchips__inner">
-      <view class="tchip {{teacherId === item.id ? 'is-on' : ''}}" wx:for="{{teachers}}" wx:key="id" data-id="{{item.id}}" bindtap="onTeacherChip">{{item.name}}</view>
-    </view>
-  </scroll-view>
 
   <view class="roomrow" wx:if="{{activeType === 2}}">
     <view class="tchip {{room === '' ? 'is-on' : ''}}" data-room="" bindtap="onRoomChip">全部场地</view>
@@ -47,8 +42,34 @@
     <view class="tchip {{room === '愚园坊教室' ? 'is-on' : ''}}" data-room="愚园坊教室" bindtap="onRoomChip">愚园坊</view>
   </view>
 
+  <!-- 私教：按教练分组 -->
+  <view class="pad" wx:if="{{activeType === 1}}">
+    <view class="pa-group" wx:for="{{groups}}" wx:key="teacherId">
+      <view class="pa-head" data-id="{{item.teacherId}}" bindtap="onToggleGroup">
+        <view class="pa-avatar">
+          <image wx:if="{{item.avatar}}" class="pa-avatar__img" src="{{item.avatar}}" mode="aspectFill" />
+          <text wx:else>{{item.initial}}</text>
+        </view>
+        <view class="pa-name">{{item.teacherName}}</view>
+        <view class="pa-toggle">{{expandedId === item.teacherId ? '收起' : '所授课程'}}</view>
+      </view>
+
+      <view class="pa-body" wx:if="{{expandedId === item.teacherId}}">
+        <view class="pa-item" wx:for="{{item.courses}}" wx:for-item="course" wx:key="id" data-id="{{course.id}}" bindtap="onCourseTap">
+          <text class="pa-item__title">{{course.title}}</text>
+          <text class="pa-item__time">{{course.timeText}}</text>
+          <text class="pa-item__btn">{{course.canBook ? '预约' : course.stateText}}</text>
+        </view>
+        <view class="pa-empty" wx:if="{{item.courses.length === 0}}">这天没有私教课</view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{groups.length === 0}}">
+      <view class="empty__text">这天还没有私教课</view>
+    </view>
+  </view>
+
   <!-- 课程列表 -->
-  <view class="list pad">
+  <view class="list pad" wx:if="{{activeType !== 1}}">
     <view class="list__head">{{dateLabel}} · 共 {{courses.length}} 节</view>
 
     <view class="empty" wx:if="{{!loading && courses.length === 0}}">

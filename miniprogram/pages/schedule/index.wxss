@@ -531,3 +531,16 @@
 .filter__summary { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .roomrow { display: flex; padding: 12rpx 40rpx 0; }
+
+.pa-group { background: #fff; border-radius: 20rpx; margin-bottom: 16rpx; overflow: hidden; }
+.pa-head { display: flex; align-items: center; padding: 24rpx; }
+.pa-avatar { width: 72rpx; height: 72rpx; border-radius: 50%; overflow: hidden; background: var(--c-primary-bg); display: flex; align-items: center; justify-content: center; color: var(--c-primary); font-size: 28rpx; }
+.pa-avatar__img { width: 100%; height: 100%; }
+.pa-name { flex: 1; margin-left: 18rpx; font-size: 28rpx; font-weight: 500; }
+.pa-toggle { padding: 8rpx 22rpx; border-radius: 30rpx; background: var(--c-primary-bg); color: var(--c-primary); font-size: 21rpx; }
+.pa-body { padding: 0 24rpx 12rpx; }
+.pa-item { display: flex; align-items: center; padding: 20rpx 0; border-top: 1rpx solid var(--c-line); }
+.pa-item__title { flex: 1; font-size: 26rpx; }
+.pa-item__time { margin: 0 16rpx; font-size: 21rpx; color: var(--c-text3); }
+.pa-item__btn { padding: 8rpx 24rpx; border-radius: 30rpx; background: var(--c-primary); color: #fff; font-size: 21rpx; }
+.pa-empty { padding: 24rpx 0; font-size: 22rpx; color: var(--c-text3); text-align: center; }

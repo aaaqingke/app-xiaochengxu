@@ -56,6 +56,8 @@ Page({
     detail: null as any,
     booking: false,
     remindTpl: '',
+    groups: [] as any[],
+    expandedId: '',
   },
 
   onLoad() {
@@ -161,7 +163,7 @@ Page({
     call<any>('/courses', {
       date: activeDate,
       typeId,
-      teacherId,
+      teacherId: activeType === 1 ? '' : teacherId,
       period,
       onlyAvailable,
       room: this.data.room,
@@ -180,7 +182,18 @@ Page({
             stateText: ended ? '已结束' : started ? '进行中' : c.statusText,
           });
         });
-        this.setData({ courses: list, loading: false });
+        const groups = activeType === 1
+          ? this.data.teachers
+              .filter((x: any) => x.id)
+              .map((x: any) => ({
+                teacherId: x.id,
+                teacherName: x.name,
+                avatar: x.avatarUrl || '',
+                initial: (x.name || '').slice(0, 1).toUpperCase(),
+                courses: list.filter((c: any) => c.teacherId === x.id),
+              }))
+          : [];
+        this.setData({ courses: list, groups, loading: false });
       })
       .catch(() => {
         this.setData({ courses: [], loading: false });
@@ -245,6 +258,11 @@ Page({
     if (room === this.data.room) return;
     this.setData({ room });
     this.loadCourses();
+  },
+
+  onToggleGroup(e: any) {
+    const id = e.currentTarget.dataset.id;
+    this.setData({ expandedId: this.data.expandedId === id ? '' : id });
   },
 
   onTeacherChip(e: any) {
