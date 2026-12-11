@@ -240,6 +240,13 @@ Page({
     this.setData({ 'draft.typeId': e.currentTarget.dataset.key });
   },
 
+  onRoomChip(e: any) {
+    const room = e.currentTarget.dataset.room || '';
+    if (room === this.data.room) return;
+    this.setData({ room });
+    this.loadCourses();
+  },
+
   onTeacherChip(e: any) {
     const id = e.currentTarget.dataset.id || '';
     const t2 = this.data.teachers.find((x: any) => x.id === id);

@@ -529,3 +529,5 @@
 }
 .tchip.is-on { background: var(--c-primary-bg); border-color: transparent; color: var(--c-primary); font-weight: 500; }
 .filter__summary { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.roomrow { display: flex; padding: 12rpx 40rpx 0; }
