@@ -180,9 +180,9 @@ try {
   console.warn('[init] 清理旧 id 课程跳过', e && e.message);
 }
 
-// ---------- 课表：按周模板铺 14 天 ----------
+// ---------- 课表：按周模板铺 30 天 ----------
 const courseDocs = [];
-for (let offset = 0; offset < 14; offset++) {
+for (let offset = 0; offset < 30; offset++) {
   const day = dateInCST(offset);
   const dow = weekdayOf(day);
   const items = WEEKLY.filter((w) => w.day === dow);
