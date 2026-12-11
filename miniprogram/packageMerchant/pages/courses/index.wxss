@@ -127,7 +127,7 @@
 .export-btn {
   position: fixed;
   left: 40rpx;
-  bottom: 140rpx;
+  bottom: 210rpx;
   padding: 14rpx 30rpx;
   border-radius: 40rpx;
   background: #fff;

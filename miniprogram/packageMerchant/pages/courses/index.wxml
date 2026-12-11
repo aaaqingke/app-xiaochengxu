@@ -43,7 +43,7 @@
     </view>
   </view>
 
-  <view class="export-btn" bindtap="onExport">导出图片</view>
+  <view class="export-btn" bindtap="onExport">导出课表</view>
 
   <view class="fab" bindtap="onAdd">＋</view>
 

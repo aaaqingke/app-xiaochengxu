@@ -266,6 +266,65 @@ Page({
     this.loadCourses();
   },
 
+  loadSlots() {
+    const room = this.data.spaceRoom;
+    const date = this.data.activeDate;
+    this.setData({ selHours: [], selText: [] as any });
+    call<any>('/space/slots', { date, room })
+      .then((res: any) => this.setData({ slots: (res && res.list) || [] }))
+      .catch(() => this.setData({ slots: [] }));
+  },
+
+  onSpaceRoom(e: any) {
+    const room = e.currentTarget.dataset.room;
+    if (room === this.data.spaceRoom) return;
+    this.setData({ spaceRoom: room });
+    this.loadSlots();
+  },
+
+  onSlotTap(e: any) {
+    const ds = e.currentTarget.dataset;
+    const hour = Number(ds.hour);
+    const status = ds.status;
+    if (status === 'mine') { wx.showToast({ title: '这个时段已预约', icon: 'none' }); return; }
+    if (status !== 'free') { wx.showToast({ title: '该时段不可选', icon: 'none' }); return; }
+    const list = this.data.selHours.slice();
+    const i = list.indexOf(hour);
+    if (i >= 0) list.splice(i, 1); else list.push(hour);
+    list.sort((a, b) => a - b);
+    for (let k = 1; k < list.length; k++) {
+      if (list[k] - list[k - 1] !== 1) { wx.showToast({ title: '请选择连续时段', icon: 'none' }); return; }
+    }
+    const p = (h: number) => (h < 10 ? '0' + h : '' + h);
+    this.setData({ selHours: list, selText: list.map((h) => p(h) + ':00-' + p(h + 1) + ':00') });
+  },
+
+  onSpaceBook() {
+    const hours = this.data.selHours;
+    if (!hours.length) return;
+    wx.showModal({
+      title: '确认预约场地',
+      content: '「' + this.data.spaceRoom + '」' + this.data.activeDate + '\n共 ' + hours.length + ' 小时，扣 ' + hours.length + ' 课时。',
+      confirmText: '预约',
+      success: (r: any) => {
+        if (!r.confirm) return;
+        wx.showLoading({ title: '预约中', mask: true });
+        const key = Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+        call<any>('/space/book', { date: this.data.activeDate, room: this.data.spaceRoom, hours, idempotencyKey: key }, 'POST')
+          .then(() => {
+            wx.hideLoading();
+            wx.showToast({ title: '预约成功', icon: 'success' });
+            this.setData({ selHours: [], selText: [] as any });
+            this.loadSlots();
+          })
+          .catch((err: any) => {
+            wx.hideLoading();
+            wx.showModal({ title: '预约失败', content: (err && err.message) || '未知错误', showCancel: false });
+          });
+      },
+    });
+  },
+
   onToggleGroup(e: any) {
     const id = e.currentTarget.dataset.id;
     this.setData({ expandedId: this.data.expandedId === id ? '' : id });
