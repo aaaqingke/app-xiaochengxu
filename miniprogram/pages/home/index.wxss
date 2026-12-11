@@ -567,3 +567,20 @@
 .prod__price { font-size: 38rpx; }
 .prod__btn { padding: 10rpx 30rpx; font-size: 26rpx; }
 .prods { height: 196rpx !important; }
+
+/* 课程卡再放大 */
+.prod { width: 560rpx; padding: 12rpx; }
+.prod__cover { width: 188rpx; height: 188rpx; }
+.prod__name { font-size: 32rpx; }
+.prod__price { font-size: 40rpx; }
+.prod__btn { padding: 12rpx 34rpx; font-size: 28rpx; }
+.prods { height: 212rpx !important; }
+
+/* 课程卡满屏一屏一张 */
+.prod { width: 640rpx; padding: 14rpx; border-radius: 26rpx; }
+.prod__cover { width: 208rpx; height: 208rpx; }
+.prod__name { font-size: 34rpx; }
+.prod__validity { font-size: 24rpx; }
+.prod__price { font-size: 44rpx; }
+.prod__btn { padding: 12rpx 40rpx; font-size: 28rpx; }
+.prods { height: 236rpx !important; }
