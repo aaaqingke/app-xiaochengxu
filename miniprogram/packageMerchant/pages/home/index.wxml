@@ -110,6 +110,12 @@
           <text class="menu__sub">头像 · 简介 · 增删</text>
           <text class="menu__arrow">›</text>
         </view>
+        <view class="menu__row" hover-class="menu--press" bindtap="goProducts">
+          <image class="menu__icon" src="/assets/tabbar-m/ticket-on.png" mode="aspectFit" />
+          <text class="menu__text">课程卡管理</text>
+          <text class="menu__sub">价格 · 有效期 · 封面</text>
+          <text class="menu__arrow">›</text>
+        </view>
         <view class="menu__row" hover-class="menu--press" bindtap="goActivities">
           <image class="menu__icon" src="/assets/tabbar-m/ticket-on.png" mode="aspectFit" />
           <text class="menu__text">活动 / 轮播</text>

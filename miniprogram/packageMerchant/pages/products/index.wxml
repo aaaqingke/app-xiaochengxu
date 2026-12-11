@@ -1,0 +1,44 @@
+<view class="m-page">
+  <m-nav title="课程卡管理" showBack="{{true}}" />
+
+  <view class="m-pad">
+    <view class="m-empty" wx:if="{{!loading && list.length === 0}}">还没有课程卡，点右下角 ＋ 添加</view>
+
+    <view class="card m-card" wx:for="{{list}}" wx:key="_id">
+      <image class="card__cover" src="{{item.coverImage}}" mode="aspectFill" />
+      <view class="card__body">
+        <view class="card__name">{{item.name}}</view>
+        <view class="card__meta">¥{{item.price}} · 有效期 {{item.validity}} · {{item.hours}} 课时</view>
+      </view>
+      <view class="card__ops">
+        <text class="op" data-id="{{item._id}}" bindtap="onEdit">编辑</text>
+        <text class="op op--danger" data-id="{{item._id}}" bindtap="onDelete">删除</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="fab" bindtap="onAdd">＋</view>
+
+  <view class="m-mask {{sheetVisible ? 'is-show' : ''}}" bindtap="closeSheet"></view>
+  <view class="m-sheet {{sheetVisible ? 'is-open' : ''}}" catchtap="noop">
+    <view class="m-sheet__handle"></view>
+    <view class="m-sheet__body">
+      <view class="m-title">{{editingId ? '编辑课程卡' : '新建课程卡'}}</view>
+
+      <view class="upload" bindtap="onCover">
+        <image wx:if="{{form.coverImage}}" class="upload__img" src="{{form.coverImage}}" mode="aspectFill" />
+        <view wx:else class="upload__ph">＋ 上传封面</view>
+      </view>
+      <view class="up-hint">建议 1:1（400×400）· JPG / PNG · ≤2MB</view>
+
+      <view class="m-field"><text class="m-field__label">名称</text><input class="m-field__input" value="{{form.name}}" bindinput="onName" /></view>
+      <view class="m-field"><text class="m-field__label">价格</text><input class="m-field__input" type="digit" value="{{form.price}}" bindinput="onPrice" /></view>
+      <view class="m-field"><text class="m-field__label">有效期</text><input class="m-field__input" value="{{form.validity}}" placeholder="如 60天" bindinput="onValidity" /></view>
+      <view class="m-field"><text class="m-field__label">课时数</text><input class="m-field__input" type="number" value="{{form.hours}}" bindinput="onHours" /></view>
+      <view class="m-field"><text class="m-field__label">排序</text><input class="m-field__input" type="number" value="{{form.sort}}" bindinput="onSort" /></view>
+    </view>
+    <view class="m-sheet__foot">
+      <view class="m-btn m-btn--primary" bindtap="onSave">{{saving ? '保存中…' : '保存'}}</view>
+    </view>
+  </view>
+</view>

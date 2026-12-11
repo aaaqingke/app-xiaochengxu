@@ -265,6 +265,10 @@ Page({
     wx.navigateTo({ url: '/packageMerchant/pages/teachers/index' });
   },
 
+  goProducts() {
+    wx.navigateTo({ url: '/packageMerchant/pages/products/index' });
+  },
+
   goActivities() {
     wx.navigateTo({ url: '/packageMerchant/pages/activities/index' });
   },

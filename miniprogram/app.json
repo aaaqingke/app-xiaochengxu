@@ -26,7 +26,8 @@
         "pages/teachers/index",
         "pages/shop/index",
         "pages/bookings/index",
-        "pages/my-courses/index"
+        "pages/my-courses/index",
+        "pages/products/index"
       ]
     }
   ],

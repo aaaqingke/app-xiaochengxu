@@ -114,6 +114,56 @@ route('DELETE', '/admin/banners/:id', async ({ params, token }) => {
   return { ok: true };
 });
 
+/* ============================ 课程卡 ============================ */
+
+route('GET', '/admin/products', async ({ token }) => {
+  const admin = await requireAdmin(token);
+  requirePerm(admin, 'course');
+  const res = await col('course_product').limit(100).get().catch(() => ({ data: [] }));
+  const list = (res.data || []).sort((a, b) => (a.sort || 0) - (b.sort || 0));
+  return { list };
+});
+
+function productPayload(body) {
+  const name = String(body.name || '').trim();
+  if (!name) throw new BizError(4001, '请填写名称');
+  const price = Number(body.price);
+  if (!(price >= 0)) throw new BizError(4001, '价格不合法');
+  return {
+    name,
+    price,
+    validity: String(body.validity || '').trim(),
+    hours: Number(body.hours) || 0,
+    coverImage: String(body.coverImage || ''),
+    sort: Number(body.sort) || 0,
+    status: body.status === 0 ? 0 : 1,
+    updatedAt: new Date(),
+  };
+}
+
+route('POST', '/admin/products', async ({ data, token }) => {
+  const admin = await requireAdmin(token);
+  requirePerm(admin, 'course');
+  const payload = productPayload(data);
+  const added = await col('course_product').add({ data: payload });
+  return { id: added._id };
+});
+
+route('PUT', '/admin/products/:id', async ({ data, params, token }) => {
+  const admin = await requireAdmin(token);
+  requirePerm(admin, 'course');
+  const payload = productPayload(data);
+  await col('course_product').doc(params.id).update({ data: payload });
+  return { ok: true };
+});
+
+route('DELETE', '/admin/products/:id', async ({ params, token }) => {
+  const admin = await requireAdmin(token);
+  requirePerm(admin, 'course');
+  await col('course_product').doc(params.id).remove();
+  return { ok: true };
+});
+
 /* ============================ 门店资料 ============================ */
 
 async function readConfigValue(key, fallback) {

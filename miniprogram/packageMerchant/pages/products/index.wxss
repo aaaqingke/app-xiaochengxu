@@ -1,0 +1,18 @@
+@import '../../styles/theme.wxss';
+
+.card { display: flex; align-items: center; padding: 20rpx; margin-top: 16rpx; }
+.card__cover { width: 132rpx; height: 132rpx; border-radius: 14rpx; background: var(--m-primary-bg); flex: none; }
+.card__body { flex: 1; margin-left: 18rpx; min-width: 0; }
+.card__name { font-size: 27rpx; font-weight: 600; }
+.card__meta { margin-top: 8rpx; font-size: 21rpx; color: var(--m-text3); }
+.card__ops { display: flex; flex-direction: column; align-items: flex-end; }
+.op { font-size: 22rpx; color: var(--m-primary); padding: 6rpx 0; }
+.op--danger { color: var(--m-danger); }
+
+.upload {
+  margin-top: 20rpx; height: 260rpx; border-radius: 16rpx;
+  background: var(--m-primary-bg); display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.upload__img { width: 100%; height: 100%; }
+.upload__ph { font-size: 24rpx; color: var(--m-primary); }
+.up-hint { margin: 10rpx 0 20rpx; text-align: center; font-size: 20rpx; color: var(--m-text3); }
