@@ -47,7 +47,7 @@ Page({
     products: DEFAULT_PRODUCTS as any[],
     buyVisible: false,
     buyProduct: {} as any,
-    managerWechat: 'STAlive',
+    managerWechat: 'Maruko614',
     shopClosed: false,
     shopHours: '',
   },
