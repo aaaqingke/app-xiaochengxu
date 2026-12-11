@@ -3,7 +3,7 @@ import { ensureLogin } from '../../utils/auth';
 import { buildDateStrip, dateLabel, monthLabel } from '../../utils/format';
 import { COPY } from '../../utils/copy';
 
-const TYPE_IDS = ['group', 'private', 'space'];
+const TYPE_IDS = ['', 'private', 'space'];
 const TYPE_OPTIONS = [
   { key: '', label: '全部课程' },
   { key: 'group', label: '团课' },
@@ -184,7 +184,7 @@ Page({
         });
         const groups = activeType === 1
           ? this.data.teachers
-              .filter((x: any) => x.id)
+              .filter((x: any) => x.id && (!teacherId || x.id === teacherId))
               .map((x: any) => ({
                 teacherId: x.id,
                 teacherName: x.name,

@@ -22,7 +22,7 @@ export const COPY = {
   tabSchedule: '课程预约',
   tabMine: '个人中心',
 
-  courseTabs: ['团课', '私教', '场地'],
+  courseTabs: ['课程', '私教', '场地'],
   filters: ['全部课程', '全部教练', '全部时段'],
 
   teacherIntro: '教练简介',

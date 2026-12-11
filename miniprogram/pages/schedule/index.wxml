@@ -49,6 +49,13 @@
     <view class="filter" bindtap="openFilter">{{onlyAvailable ? '只看有位' : '全部课程'}} ▾</view>
   </view>
 
+  <!-- 私教教练筛选 -->
+  <scroll-view class="tchips" wx:if="{{activeType === 1}}" scroll-x enhanced show-scrollbar="{{false}}" enable-flex>
+    <view class="tchips__inner">
+      <view class="tchip {{teacherId === item.id ? 'is-on' : ''}}" wx:for="{{teachers}}" wx:key="id" data-id="{{item.id}}" bindtap="onTeacherChip">{{item.name}}</view>
+    </view>
+  </scroll-view>
+
   <!-- 私教：按教练分组 -->
   <view class="pad" wx:if="{{activeType === 1}}">
     <view class="pa-group" wx:for="{{groups}}" wx:key="teacherId">
