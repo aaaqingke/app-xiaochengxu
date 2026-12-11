@@ -105,7 +105,7 @@
     <view class="empty" wx:if="{{!loading && courses.length === 0}}">
       <view class="empty__mark"></view>
       <view class="empty__text">这天还没有符合条件的课程</view>
-      <view class="empty__hint">换个日期或重置筛选试试</view>
+      <view class="empty__hint">查询日期 {{activeDate}} · 返回 {{courses.length}} 条</view>
     </view>
 
     <view class="skeleton" wx:if="{{loading && courses.length === 0}}">
