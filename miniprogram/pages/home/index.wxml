@@ -64,6 +64,31 @@
       <view class="section__more" bindtap="onGoSchedule">去约课 ›</view>
     </view>
 
+    <view class="pad" wx:if="{{products.length === 0}}">
+      <view class="prod">
+        <image class="prod__cover" src="/assets/venue-1.jpg" mode="aspectFill" />
+        <view class="prod__body">
+          <view class="prod__name">一对一试教（1次卡）</view>
+          <view class="prod__validity">有效期：60天</view>
+          <view class="prod__foot">
+            <view class="prod__price"><text class="prod__cur">¥</text>680</view>
+            <view class="prod__btn" bindtap="onGoSchedule">预约</view>
+          </view>
+        </view>
+      </view>
+      <view class="prod">
+        <image class="prod__cover" src="/assets/venue-2.jpg" mode="aspectFill" />
+        <view class="prod__body">
+          <view class="prod__name">团课月卡（10次卡）</view>
+          <view class="prod__validity">有效期：30天</view>
+          <view class="prod__foot">
+            <view class="prod__price"><text class="prod__cur">¥</text>2200</view>
+            <view class="prod__btn" bindtap="onGoSchedule">预约</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
     <scroll-view class="prods" scroll-x enhanced show-scrollbar="{{false}}" enable-flex>
       <view class="prods__inner">
       <view class="prod" wx:for="{{products}}" wx:key="id">
