@@ -182,4 +182,18 @@
     <view class="btn btn--primary" bindtap="onGoSchedule">预约课程</view>
     <view class="footer__tip">开课前 2 小时可取消 · 每月限 1 次</view>
   </view>
+  <view class="mask2 {{buyVisible ? 'is-show' : ''}}" bindtap="closeBuy"></view>
+  <view class="buy-sheet {{buyVisible ? 'is-show' : ''}}" catchtap="noop">
+    <view class="buy-sheet__handle"></view>
+    <view class="buy-sheet__title">购买「{{buyProduct.name}}」</view>
+    <view class="buy-sheet__price">¥{{buyProduct.price}}<text class="buy-sheet__validity">有效期 {{buyProduct.validity}}</text></view>
+    <image class="buy-sheet__qr" src="/assets/manager-qr.png" mode="aspectFit" show-menu-by-longpress="{{true}}" />
+    <view class="buy-sheet__tip">长按识别二维码，或复制微信号添加店长</view>
+    <view class="buy-sheet__wx">{{managerWechat}}</view>
+    <view class="buy-sheet__btns">
+      <view class="buy-sheet__btn" bindtap="copyWechat">复制微信号</view>
+      <view class="buy-sheet__btn buy-sheet__btn--primary" bindtap="closeBuy">我知道了</view>
+    </view>
+  </view>
+
 </view>

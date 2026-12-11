@@ -45,6 +45,9 @@ Page({
     activities: FALLBACK.activities as any[],
     loading: true,
     products: DEFAULT_PRODUCTS as any[],
+    buyVisible: false,
+    buyProduct: {} as any,
+    managerWechat: 'STAlive',
     shopClosed: false,
     shopHours: '',
   },
@@ -133,21 +136,17 @@ Page({
 
   onBuyProduct(e: any) {
     const id = e && e.currentTarget && e.currentTarget.dataset.id;
-    const p = (this.data.products || []).find((x: any) => x.id === id) || {};
-    const name = p.name || '课程卡';
-    const price = p.price ? '¥' + p.price : '';
-    const validity = p.validity ? '有效期 ' + p.validity : '';
-
-    wx.showModal({
-      title: '购买「' + name + '」',
-      content: [price, validity, '在线支付未开通，请联系门店完成购买。'].filter(Boolean).join('\n'),
-      confirmText: '联系门店',
-      cancelText: '取消',
-      success: (r: any) => {
-        if (r.confirm) wx.makePhoneCall({ phoneNumber: '15601910296', fail: () => {} });
-      },
-    });
+    const p = (this.data.products || []).find((x: any) => x.id === id) || { name: '课程卡', price: 680, validity: '60天' };
+    this.setData({ buyVisible: true, buyProduct: p });
   },
+
+  closeBuy() { this.setData({ buyVisible: false }); },
+
+  copyWechat() {
+    wx.setClipboardData({ data: this.data.managerWechat });
+  },
+
+  noop() {},
 
   onBookProduct(e: any) {
     const id = e && e.currentTarget && e.currentTarget.dataset.id;
