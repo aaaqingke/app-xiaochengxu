@@ -109,3 +109,18 @@ view, text, scroll-view, swiper, swiper-item {
   font-size: 22rpx;
   line-height: 1;
 }
+
+/* ===== 全局背景：暖白 + 两处极淡光晕，替代纯色底 ===== */
+page {
+  background-color: #F9F6F1;
+  background-image:
+    radial-gradient(900rpx 700rpx at 8% -6%, #F1EDE3 0%, rgba(241, 237, 227, 0) 62%),
+    radial-gradient(760rpx 620rpx at 102% 8%, #E9EFE7 0%, rgba(233, 239, 231, 0) 58%),
+    linear-gradient(180deg, #FAF8F5 0%, #F6F2EB 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+/* 商家端同步一层暖底 */
+page {
+  --m-bg: #F6F3EE;
+}
