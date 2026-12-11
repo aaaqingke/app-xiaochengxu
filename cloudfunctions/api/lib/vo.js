@@ -19,6 +19,12 @@ function userVO(user) {
     totalDays: user.totalDays || 0,
     totalTimes: user.totalTimes || 0,
     month: user.month || { times: 0, days: 0, duration: 0 },
+    gender: user.gender || 0,
+    age: user.age || 0,
+    height: user.height || 0,
+    weight: user.weight || 0,
+    monthlyTarget: user.monthlyTarget || 0,
+    goal: user.goal || '',
   };
 }
 

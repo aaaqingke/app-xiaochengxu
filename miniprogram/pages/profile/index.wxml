@@ -1,0 +1,79 @@
+<view class="page">
+  <nav-bar showBack="{{true}}" title="个人资料" />
+
+  <view class="loading" wx:if="{{loading}}">
+    <view class="loading__avatar"></view>
+    <view class="loading__text">加载中…</view>
+  </view>
+
+  <block wx:else>
+    <view class="avatar-wrap" bindtap="onAvatar">
+      <view class="avatar">
+        <image wx:if="{{form.avatarUrl}}" class="avatar__img" src="{{form.avatarUrl}}" mode="aspectFill" />
+        <text wx:else class="avatar__initial">{{initial}}</text>
+      </view>
+      <view class="avatar__badge">换头像</view>
+    </view>
+
+    <view class="pad">
+      <view class="card">
+        <view class="field">
+          <text class="field__label">昵称</text>
+          <input class="field__input" value="{{form.nickname}}" maxlength="16" placeholder="怎么称呼你" bindinput="onNickname" />
+        </view>
+
+        <view class="field">
+          <text class="field__label">性别</text>
+          <view class="seg">
+            <view
+              class="seg__item {{form.gender === item.value ? 'is-on' : ''}}"
+              wx:for="{{genderOptions}}"
+              wx:key="value"
+              data-value="{{item.value}}"
+              bindtap="onGender"
+            >{{item.label}}</view>
+          </view>
+        </view>
+
+        <view class="field">
+          <text class="field__label">年龄</text>
+          <input class="field__input" type="number" value="{{form.age}}" placeholder="如 28" bindinput="onAge" />
+        </view>
+
+        <view class="field">
+          <text class="field__label">身高</text>
+          <input class="field__input" type="number" value="{{form.height}}" placeholder="cm" bindinput="onHeight" />
+        </view>
+
+        <view class="field">
+          <text class="field__label">体重</text>
+          <input class="field__input" type="number" value="{{form.weight}}" placeholder="kg" bindinput="onWeight" />
+        </view>
+
+        <view class="field">
+          <text class="field__label">每月运动次数</text>
+          <view class="stepper">
+            <view class="stepper__btn" data-delta="-1" bindtap="onTarget">－</view>
+            <text class="stepper__num">{{form.monthlyTarget}} 次</text>
+            <view class="stepper__btn" data-delta="1" bindtap="onTarget">＋</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="section-title">训练目标</view>
+      <view class="chips">
+        <view
+          class="chip {{form.goalList.indexOf(item) >= 0 ? 'is-on' : ''}}"
+          wx:for="{{goals}}"
+          wx:key="*this"
+          data-goal="{{item}}"
+          bindtap="onGoal"
+        >{{item}}</view>
+      </view>
+    </view>
+  </block>
+
+  <view class="foot">
+    <view class="btn {{saving ? 'btn--disabled' : 'btn--primary'}}" bindtap="onSave">{{saving ? '保存中…' : '保存'}}</view>
+  </view>
+</view>

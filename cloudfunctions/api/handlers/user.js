@@ -47,9 +47,43 @@ route('GET', '/user/hours/ledger', async ({ data, token }) => {
 route('PUT', '/user/profile', async ({ data, token }) => {
   const user = await requireUser(token);
   const patch = { updatedAt: new Date() };
-  if (typeof data.nickname === 'string') patch.nickname = data.nickname.slice(0, 32);
+
+  if (typeof data.nickname === 'string') {
+    const nickname = data.nickname.trim().slice(0, 16);
+    if (nickname.length < 1) throw new BizError(4001, '昵称不能为空');
+    patch.nickname = nickname;
+  }
   if (typeof data.avatarUrl === 'string') patch.avatarUrl = data.avatarUrl;
-  if (!patch.nickname && !patch.avatarUrl) throw new BizError(4001, '没有需要更新的内容');
+
+  if (data.gender !== undefined) {
+    const g = Number(data.gender);
+    if (![0, 1, 2].includes(g)) throw new BizError(4001, '性别参数有误');
+    patch.gender = g;
+  }
+  if (data.age !== undefined) {
+    const age = Number(data.age);
+    if (!(age >= 10 && age <= 99)) throw new BizError(4001, '年龄需在 10-99 之间');
+    patch.age = age;
+  }
+  if (data.height !== undefined) {
+    const h = Number(data.height);
+    if (h && !(h >= 120 && h <= 220)) throw new BizError(4001, '身高需在 120-220cm 之间');
+    patch.height = h || 0;
+  }
+  if (data.weight !== undefined) {
+    const w = Number(data.weight);
+    if (w && !(w >= 30 && w <= 200)) throw new BizError(4001, '体重需在 30-200kg 之间');
+    patch.weight = w || 0;
+  }
+  if (data.monthlyTarget !== undefined) {
+    const t = Number(data.monthlyTarget);
+    if (!(t >= 1 && t <= 31)) throw new BizError(4001, '每月次数需在 1-31 之间');
+    patch.monthlyTarget = t;
+  }
+  if (typeof data.goal === 'string') patch.goal = data.goal.trim().slice(0, 40);
+
+  if (Object.keys(patch).length <= 1) throw new BizError(4001, '没有需要更新的内容');
+
   await col('user').doc(user._id).update({ data: patch });
   return userVO(Object.assign({}, user, patch));
 });

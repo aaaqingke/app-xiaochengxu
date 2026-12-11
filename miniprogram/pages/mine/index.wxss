@@ -286,3 +286,9 @@
 .grid__item--press .grid__icon {
   background: #E3EAE1;
 }
+
+.profile__meta {
+  margin-top: 8rpx;
+  font-size: 21rpx;
+  color: var(--c-text3);
+}

@@ -70,6 +70,7 @@ Page({
       totalDays: user.totalDays || 0,
       totalTimes: user.totalTimes || 0,
       month: user.month || this.data.month,
+      profileMeta: this.buildMeta(user),
     });
   },
 
@@ -99,7 +100,7 @@ Page({
   },
 
   onEditProfile() {
-    wx.showToast({ title: '资料编辑即将开放', icon: 'none' });
+    wx.navigateTo({ url: '/pages/profile/index' });
   },
 
   onHours() {

@@ -11,7 +11,8 @@
     "pages/activity/index",
     "pages/groupbuy/index",
     "pages/member-card/index",
-    "pages/training/index"
+    "pages/training/index",
+    "pages/profile/index"
   ],
   "subPackages": [
     {
