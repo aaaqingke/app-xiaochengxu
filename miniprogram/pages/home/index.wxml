@@ -60,7 +60,7 @@
   <!-- 课程卡 / 会员卡 -->
   <view class="section">
     <view class="section__head pad">
-      <view class="section__title">课程卡 · 会员卡</view>
+      <view class="section__title">课程卡 · 会员卡（{{products.length}}）</view>
       <view class="section__more" bindtap="onGoSchedule">去约课 ›</view>
     </view>
 

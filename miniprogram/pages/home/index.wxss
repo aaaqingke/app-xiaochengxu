@@ -317,6 +317,7 @@
 /* 横向滚动容器 */
 .prods {
   width: 100%;
+  height: 290rpx;
   white-space: nowrap;
 }
 .prods__inner {

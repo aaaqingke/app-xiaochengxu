@@ -74,6 +74,16 @@ Page({
     });
   },
 
+  buildMeta(user: any) {
+    const parts: string[] = [];
+    if (user.gender === 1) parts.push('男');
+    if (user.gender === 2) parts.push('女');
+    if (user.age) parts.push(user.age + ' 岁');
+    if (user.monthlyTarget) parts.push('每月 ' + user.monthlyTarget + ' 次');
+    if (user.goal) parts.push(user.goal);
+    return parts.join(' · ');
+  },
+
   onRetry() {
     this.setData({ loading: true });
     this.refreshUser();
