@@ -17,6 +17,8 @@ const ROLE_PERMS: Record<number, string[]> = {
 };
 
 Page({
+  noop() {},
+
   data: {
     account: '',
     password: '',

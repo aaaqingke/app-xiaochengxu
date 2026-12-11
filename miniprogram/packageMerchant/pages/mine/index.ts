@@ -18,6 +18,8 @@ const PERM_LABEL: Record<string, string> = {
 };
 
 Page({
+  noop() {},
+
   data: {
     admin: null as any,
     permissions: [] as any[],

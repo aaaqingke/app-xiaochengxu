@@ -11,6 +11,8 @@ function cstToday() {
 }
 
 Page({
+  noop() {},
+
   data: {
     loading: true,
     error: '',
