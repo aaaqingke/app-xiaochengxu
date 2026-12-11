@@ -89,13 +89,17 @@ async function main() {
 }
 
 async function push(cfg, branch) {
+  if (!cfg.token) {
+    console.log('未配置 token，跳过推送（请在 D:/deploy-tools/github.json 填入 token）');
+    return;
+  }
   const res = await git.push({
     fs,
     http,
     dir: ROOT,
-    remote: 'origin',
+    url: cfg.url,
     ref: branch,
-    onAuth: () => ({ username: cfg.username || cfg.token, password: cfg.token }),
+    onAuth: () => ({ username: cfg.username || 'x-access-token', password: cfg.token }),
   });
   console.log('push:', JSON.stringify(res.ok ? 'ok' : res.error || res));
 }
