@@ -20,19 +20,14 @@
         <image wx:if="{{avatarUrl}}" class="hero2__img" src="{{avatarUrl}}" mode="aspectFill" />
         <text wx:else class="hero2__initial">{{avatarText}}</text>
       </view>
-
       <view class="hero2__name">{{nickname}}</view>
       <view class="hero2__meta" wx:if="{{profileMeta}}">{{profileMeta}}</view>
-
       <block wx:if="{{phoneAuthorized}}">
         <view class="hero2__phone">{{phoneMasked}}</view>
       </block>
       <button wx:else class="hero2__auth" open-type="getPhoneNumber" bindgetphonenumber="onGetPhone">授权手机号</button>
-
-      
-      </view>
     </view>
-    <!-- 课时卡 -->
+
     <view class="pad">
       <view class="hours" bindtap="onHours">
         <view class="hours__left">

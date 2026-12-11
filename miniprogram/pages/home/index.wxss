@@ -584,3 +584,32 @@
 .prod__price { font-size: 44rpx; }
 .prod__btn { padding: 12rpx 40rpx; font-size: 28rpx; }
 .prods { height: 236rpx !important; }
+
+/* 课程卡改为与场馆环境同尺寸（420×280，图在上信息在下） */
+.prod {
+  width: 420rpx;
+  height: 280rpx;
+  flex-direction: column;
+  padding: 0;
+  border-radius: 24rpx;
+  overflow: hidden;
+}
+.prod__cover { width: 420rpx; height: 176rpx; border-radius: 0; }
+.prod__body { margin-left: 0; padding: 12rpx 18rpx 14rpx; }
+.prod__name { font-size: 28rpx; }
+.prod__validity { margin-top: 4rpx; font-size: 20rpx; }
+.prod__foot { margin-top: auto; }
+.prod__price { font-size: 32rpx; }
+.prod__btn { padding: 8rpx 22rpx; font-size: 22rpx; }
+.prods { height: 296rpx !important; }
+.prods__inner { padding: 0 32rpx !important; }
+
+/* 课程卡：压缩图文比例，保证价格与按钮完整显示 */
+.prod { width: 420rpx; height: 280rpx; }
+.prod__cover { width: 420rpx; height: 148rpx; }
+.prod__body { flex: 1; padding: 10rpx 16rpx 12rpx; }
+.prod__name { font-size: 26rpx; line-height: 1.3; }
+.prod__validity { margin-top: 2rpx; font-size: 18rpx; }
+.prod__foot { margin-top: auto; padding-top: 6rpx; }
+.prod__price { font-size: 30rpx; line-height: 1.1; }
+.prod__btn { padding: 6rpx 20rpx; font-size: 20rpx; }
