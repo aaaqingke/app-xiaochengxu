@@ -37,7 +37,6 @@
   <!-- 场馆身份 -->
   <view class="venue pad">
     <view class="venue__name">{{venue.name}}</view>
-    <view class="venue__addr" wx:for="{{venue.addresses}}" wx:key="*this">{{item}}</view>
   </view>
 
   <!-- 场馆信息 -->
