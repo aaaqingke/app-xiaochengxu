@@ -188,8 +188,8 @@
     <view class="buy-sheet__title">购买「{{buyProduct.name}}」</view>
     <view class="buy-sheet__price">¥{{buyProduct.price}}<text class="buy-sheet__validity">有效期 {{buyProduct.validity}}</text></view>
     <image class="buy-sheet__qr" src="/assets/manager-qr.png" mode="aspectFit" show-menu-by-longpress="{{true}}" />
-    <view class="buy-sheet__tip">长按识别二维码，或复制微信号添加店长</view>
-    <view class="buy-sheet__wx">{{managerWechat}}</view>
+    <view class="buy-sheet__tip">长按识别二维码，或长按微信号复制</view>
+    <view class="buy-sheet__wx" user-select="{{true}}" bindlongpress="copyWechat">{{managerWechat}}</view>
     <view class="buy-sheet__btns">
       <view class="buy-sheet__btn" bindtap="copyWechat">复制微信号</view>
       <view class="buy-sheet__btn buy-sheet__btn--primary" bindtap="closeBuy">我知道了</view>

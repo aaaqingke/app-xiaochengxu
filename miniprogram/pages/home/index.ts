@@ -57,6 +57,12 @@ Page({
     this.loadHome();
   },
 
+  onHide() {
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().setData({ hidden: false });
+    }
+  },
+
   onShow() {
     if (typeof this.getTabBar === 'function' && this.getTabBar()) {
       this.getTabBar().setData({ selected: 0 });
@@ -138,9 +144,17 @@ Page({
     const id = e && e.currentTarget && e.currentTarget.dataset.id;
     const p = (this.data.products || []).find((x: any) => x.id === id) || { name: '课程卡', price: 680, validity: '60天' };
     this.setData({ buyVisible: true, buyProduct: p });
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().setData({ hidden: true });
+    }
   },
 
-  closeBuy() { this.setData({ buyVisible: false }); },
+  closeBuy() {
+    this.setData({ buyVisible: false });
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().setData({ hidden: false });
+    }
+  },
 
   copyWechat() {
     wx.setClipboardData({ data: this.data.managerWechat });

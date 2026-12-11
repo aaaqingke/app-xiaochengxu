@@ -405,13 +405,16 @@
   background: #fff; border-radius: 32rpx 32rpx 0 0;
   padding: 20rpx 40rpx calc(40rpx + env(safe-area-inset-bottom));
   transform: translateY(110%); transition: transform .28s cubic-bezier(0.22,0.61,0.36,1);
+  max-height: 86vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 .buy-sheet.is-show { transform: translateY(0); }
 .buy-sheet__handle { width: 72rpx; height: 8rpx; border-radius: 4rpx; background: #EDE9E3; margin: 0 auto 24rpx; }
 .buy-sheet__title { font-size: 32rpx; font-weight: 600; text-align: center; }
 .buy-sheet__price { margin-top: 12rpx; text-align: center; color: #C0615A; font-size: 40rpx; font-weight: 700; }
 .buy-sheet__validity { margin-left: 14rpx; font-size: 22rpx; color: #9E9891; font-weight: 400; }
-.buy-sheet__qr { display: block; width: 360rpx; height: 360rpx; margin: 28rpx auto 0; border-radius: 16rpx; background: #F7F4EE; }
+.buy-sheet__qr { display: block; width: 300rpx; height: 300rpx; margin: 28rpx auto 0; border-radius: 16rpx; background: #F7F4EE; }
 .buy-sheet__tip { margin-top: 20rpx; text-align: center; font-size: 22rpx; color: #9E9891; }
 .buy-sheet__wx { margin-top: 8rpx; text-align: center; font-size: 28rpx; font-weight: 600; letter-spacing: 1rpx; }
 .buy-sheet__btns { display: flex; margin-top: 32rpx; }
