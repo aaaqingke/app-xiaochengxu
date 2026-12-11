@@ -34,14 +34,12 @@
     </swiper-item>
   </swiper>
 
-  <!-- 场馆身份 -->
-  <view class="venue pad">
-    <view class="venue__name">{{venue.name}}</view>
-  </view>
-
   <!-- 场馆信息 -->
   <view class="pad">
     <view class="card info">
+      <text class="info__deco info__deco--a">✿</text>
+      <text class="info__deco info__deco--b">❀</text>
+      <view class="info__name">{{venue.name}}</view>
       <view class="info__title">场馆信息</view>
       <view class="info__row" bindtap="onMap">
         <text class="info__icon">◎</text>

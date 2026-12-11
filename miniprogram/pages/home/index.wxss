@@ -451,3 +451,34 @@
 .section { margin-top: 10rpx; }
 .section__head { padding-top: 0; padding-bottom: 4rpx; }
 .section__title { font-size: 27rpx; }
+
+/* 场馆卡片：名称 + 信息合并 */
+.info { padding: 24rpx 26rpx 8rpx; border-radius: 24rpx; box-shadow: 0 8rpx 24rpx rgba(46,43,40,.05); }
+.info__name { font-size: 32rpx; font-weight: 600; letter-spacing: .5rpx; }
+.info__title { padding: 14rpx 0 2rpx; font-size: 21rpx; color: var(--c-text3); letter-spacing: 1rpx; }
+.info__row { height: 64rpx; }
+
+/* 场馆卡：去掉分隔线 + 角落小花点缀 */
+.info { position: relative; overflow: hidden; border: none; }
+.info__row { border: none !important; }
+.info__row + .info__row { border-top: none !important; }
+.info__deco {
+  position: absolute;
+  color: var(--c-primary);
+  opacity: 0.10;
+  pointer-events: none;
+  line-height: 1;
+}
+.info__deco--a {
+  right: -12rpx;
+  top: -18rpx;
+  font-size: 150rpx;
+  transform: rotate(18deg);
+}
+.info__deco--b {
+  right: 96rpx;
+  top: 96rpx;
+  font-size: 54rpx;
+  opacity: 0.07;
+  transform: rotate(-12deg);
+}
