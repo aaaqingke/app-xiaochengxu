@@ -173,3 +173,20 @@ page {
 /* 兜底：任何弹层都必须在底部导航之上 */
 .m-mask { z-index: 1100; }
 .m-sheet { z-index: 1110; }
+
+/* 分段选择器（角色 / 类型 / 加减） */
+.seg { flex: 1; display: flex; justify-content: flex-end; align-items: center; }
+.seg__item {
+  min-width: 96rpx;
+  padding: 10rpx 24rpx;
+  margin-left: 12rpx;
+  border-radius: 30rpx;
+  background: #F4F1EB;
+  color: var(--m-text3);
+  font-size: 23rpx;
+  text-align: center;
+  transition: background .18s ease, color .18s ease, transform .14s ease-out;
+}
+.seg__item:active { transform: scale(0.94); }
+.seg__item.is-on { background: var(--m-primary); color: #fff; font-weight: 500; }
+.seg__item.is-danger.is-on { background: var(--m-danger); }
