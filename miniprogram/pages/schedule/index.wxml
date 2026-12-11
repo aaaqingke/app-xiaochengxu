@@ -34,11 +34,6 @@
     </view>
   </scroll-view>
 
-  <!-- 筛选 -->
-
-
-  </view>
-
   <!-- 团课筛选 -->
   <view class="filters pad" wx:if="{{activeType === 0}}">
     <view class="filter" bindtap="openFilter">{{filterTeacherLabel}} ▾</view>
@@ -68,6 +63,8 @@
   <view class="space-bar" wx:if="{{activeType === 2 && selHours.length > 0}}">
     <view class="space-bar__info">已选 {{selHours.length}} 小时 · 扣 {{selHours.length}} 课时</view>
     <view class="space-bar__btn" bindtap="onSpaceBook">预约</view>
+  </view>
+
   <!-- 私教教练筛选 -->
   <scroll-view class="tchips" wx:if="{{activeType === 1}}" scroll-x enhanced show-scrollbar="{{false}}" enable-flex>
     <view class="tchips__inner">
