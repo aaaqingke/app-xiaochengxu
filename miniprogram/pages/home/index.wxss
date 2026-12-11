@@ -502,3 +502,18 @@
 .prod { padding: 10rpx; }
 .prod__cover { width: 156rpx; height: 156rpx; }
 .teachers { margin-top: 2rpx; }
+
+/* banner 文案缩小 */
+.banner__slogan { font-size: 40rpx !important; letter-spacing: 1rpx; line-height: 1.25; }
+.banner__sub { margin-top: 8rpx; font-size: 18rpx !important; letter-spacing: 3rpx; opacity: .85; }
+
+/* banner 与下方卡片留白 + 工作室名更显眼 */
+.pad:first-of-type { margin-top: 14rpx; }
+.info { margin-top: 0; }
+.info__name {
+  font-size: 38rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+  color: var(--c-text1);
+}
+.info__title { margin-top: 6rpx; }
