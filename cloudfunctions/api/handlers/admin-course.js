@@ -453,7 +453,7 @@ route('POST', '/admin/courses/:id/cancel', async ({ data, params, token }) => {
 /**
  * 一键生成课表：服务端调用 init 的 only:courses 模式
  */
-route('POST', '/admin/seed-courses', async ({ token }) => {
+route('POST', '/admin/seed-courses', async ({ data, token }) => {
   const admin = await requireAdmin(token);
   requirePerm(admin, 'course');
 
@@ -461,7 +461,7 @@ route('POST', '/admin/seed-courses', async ({ token }) => {
   try {
     res = await cloud.callFunction({
       name: 'init',
-      data: { only: 'courses', secret: process.env.INIT_SECRET || '' },
+      data: { only: 'courses', start: Number(data.start) || 0, secret: process.env.INIT_SECRET || '' },
     });
   } catch (e) {
     throw new BizError(5001, '调用 init 失败：' + ((e && e.message) || '未部署 init 云函数'));

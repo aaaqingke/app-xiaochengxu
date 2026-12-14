@@ -141,11 +141,16 @@ Page({
       success: (r: any) => {
         if (!r.confirm) return;
         wx.showLoading({ title: '生成中', mask: true });
-        mcall<any>('/admin/seed-courses', {}, 'POST')
+        const week = Number(wx.getStorageSync('seedWeek') || 0) % 4;
+        mcall<any>('/admin/seed-courses', { start: week * 7 }, 'POST')
           .then((res: any) => {
             wx.hideLoading();
             const data = (res && res.data) || res || {};
-            wx.showToast({ title: '已生成 ' + (data.courses || 0) + ' 节', icon: 'none' });
+            wx.setStorageSync('seedWeek', week + 1);
+            wx.showToast({
+              title: '第 ' + (week + 1) + ' 周：' + (data.courses || 0) + ' 节',
+              icon: 'none',
+            });
             // 生成后回到本周今天，避免停在没有课的日期看着像没生成
             this.buildWeek(0);
           })

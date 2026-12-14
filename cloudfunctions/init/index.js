@@ -144,10 +144,10 @@ async function inChunks(list, size, fn) {
   }
 }
 
-async function seedCourses(now) {
+async function seedCourses(now, start = 0) {
 
 const courseDocs = [];
-for (let offset = 0; offset < 14; offset++) {
+for (let offset = start; offset < start + 7; offset++) {
   const day = dateInCST(offset);
   const dow = weekdayOf(day);
   const items = WEEKLY.filter((w) => w.day === dow);
@@ -204,7 +204,7 @@ exports.main = async (event = {}) => {
   const today = dateInCST(0);
 
   // 课程优先写入，避免后续步骤耗时导致课表没落库
-  const seeded = await seedCourses(now);
+  const seeded = await seedCourses(now, Number(event.start) || 0);
   if (event.only === 'courses') {
     return { code: 0, message: '课表已写入', data: { date: today, courses: seeded.total, failed: seeded.failed } };
   }
