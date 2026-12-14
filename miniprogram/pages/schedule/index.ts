@@ -185,18 +185,19 @@ Page({
 
   loadCourses() {
     const { activeDate, typeId, teacherId, period, onlyAvailable } = this.data;
+    const activeType = this.data.activeType;
     this.setData({ loading: true, loadError: '' });
     if ((this as any).__loadTimer) clearTimeout((this as any).__loadTimer);
     (this as any).__loadTimer = setTimeout(() => {
-      if (this.data.loading) this.setData({ loading: false, loadError: '请求超时（20 秒无响应）' });
-    }, 20000);
+      if (this.data.loading) this.setData({ loading: false, loadError: '请求超时（30 秒无响应）' });
+    }, 30000);
     call<any>('/courses', {
       date: activeDate,
-      typeId,
-      teacherId: activeType === 1 ? '' : teacherId,
-      period,
-      onlyAvailable,
-      room: this.data.room,
+      typeId: '',
+      teacherId: '',
+      period: 'all',
+      onlyAvailable: false,
+      room: '',
     })
       .then((res: any) => {
         if ((this as any).__loadTimer) clearTimeout((this as any).__loadTimer);
