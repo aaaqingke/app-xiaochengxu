@@ -145,12 +145,6 @@ async function inChunks(list, size, fn) {
 }
 
 async function seedCourses(now) {
-// 清掉上一轮种子课程（只删带 seed 标记的，商家自己排的课不受影响）
-try {
-  await db.collection('course').where({ seed: true }).remove();
-} catch (e) {
-  console.warn('[init] 清理上轮种子课跳过', e && e.message);
-}
 
 const courseDocs = [];
 for (let offset = 0; offset < 14; offset++) {
@@ -187,13 +181,13 @@ for (let offset = 0; offset < 14; offset++) {
 }
 
 let failed = 0;
-await inChunks(courseDocs, 50, async (c) => {
-  try {
-    await setDoc('course', c.id, c.data);
-  } catch (e) {
-    failed += 1;
-  }
-});
+const CONCURRENCY = 50;
+for (let i = 0; i < courseDocs.length; i += CONCURRENCY) {
+  const slice = courseDocs.slice(i, i + CONCURRENCY);
+  const results = await Promise.all(
+    slice.map((c) => setDoc('course', c.id, c.data).catch(() => { failed += 1; }))
+  );
+}
 
 return { total: courseDocs.length, failed };
 }
@@ -204,7 +198,8 @@ exports.main = async (event = {}) => {
     return { code: 3003, message: '初始化密钥不正确', data: null };
   }
 
-  const created = await ensureCollections();
+  // 只铺课时跳过建集合（已存在），省掉 1 秒左右
+  const created = event.only === 'courses' ? [] : await ensureCollections();
   const now = new Date();
   const today = dateInCST(0);
 
