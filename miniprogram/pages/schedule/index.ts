@@ -56,6 +56,7 @@ Page({
     detail: null as any,
     booking: false,
     remindTpl: '',
+    loadError: '',
     dateItemW: 0,
     groups: [] as any[],
     spaceRooms: ['四明别墅教室', '愚园坊教室'],
@@ -184,7 +185,11 @@ Page({
 
   loadCourses() {
     const { activeDate, typeId, teacherId, period, onlyAvailable } = this.data;
-    this.setData({ loading: true });
+    this.setData({ loading: true, loadError: '' });
+    if ((this as any).__loadTimer) clearTimeout((this as any).__loadTimer);
+    (this as any).__loadTimer = setTimeout(() => {
+      if (this.data.loading) this.setData({ loading: false, loadError: '请求超时（8 秒无响应）' });
+    }, 8000);
     call<any>('/courses', {
       date: activeDate,
       typeId,
@@ -194,6 +199,7 @@ Page({
       room: this.data.room,
     })
       .then((res: any) => {
+        if ((this as any).__loadTimer) clearTimeout((this as any).__loadTimer);
         const now = Date.now();
         const list = ((res && res.list) || []).map((c: any) => {
           const ended = new Date(c.endAt).getTime() <= now;
