@@ -188,8 +188,8 @@ Page({
     this.setData({ loading: true, loadError: '' });
     if ((this as any).__loadTimer) clearTimeout((this as any).__loadTimer);
     (this as any).__loadTimer = setTimeout(() => {
-      if (this.data.loading) this.setData({ loading: false, loadError: '请求超时（8 秒无响应）' });
-    }, 8000);
+      if (this.data.loading) this.setData({ loading: false, loadError: '请求超时（20 秒无响应）' });
+    }, 20000);
     call<any>('/courses', {
       date: activeDate,
       typeId,
@@ -226,8 +226,12 @@ Page({
           : [];
         this.setData({ courses: list, groups, loading: false });
       })
-      .catch(() => {
-        this.setData({ courses: [], loading: false });
+      .catch((err: any) => {
+        this.setData({
+          courses: [],
+          loading: false,
+          loadError: (err && (err.message || err.code)) || '接口无响应',
+        });
       });
   },
 
